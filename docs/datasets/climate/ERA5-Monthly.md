@@ -1,6 +1,6 @@
 > **CLAUDE-GENERATED DOCUMENT** — automated LLM-generated content. Verify before relying on it.
 
-> **Review status:** reviewed (Miko, 2026-11-26), as published at `major-tom/climate/ERA5-Monthly/README.md`. Figures and validation from docs/evidence/climate_figures.py and monthly_validate.py; variables table from docs/evidence/era5_monthly_variables.py. Links on the source, provider and access route reviewed (Miko, 2026-11-27).
+> **Review status:** reviewed (Miko, 2026-11-26), as published at `major-tom/climate/ERA5-Monthly/README.md`. Figures and validation from docs/evidence/climate_figures.py and monthly_validate.py; variables table from docs/evidence/era5_monthly_variables.py. Links on the source, provider and access route reviewed (Miko, 2026-11-27). 2026-11-30 (reviewed, Miko): reading code leads with Polars; pandas alternative with `cache_type="none"`, and `partitioning=None` for `series/` (docs/evidence/python_cell_read.py).
 
 <img src="https://data.source.coop/major-tom/climate/brand/mt-climate-banner.svg" alt="Major TOM Climate" width="100%">
 
@@ -254,20 +254,29 @@ Every single-level variable ERA5 offers as a monthly mean, except exact duplicat
 | `overviews/year=YYYY/MM.parquet` | one row per block of 4 × 4 cells, for maps of the whole globe: `block_row` = (`grid_row_u` + 1002) // 4, `block_col` = (`grid_col_r` + 2004) // 4, `n_cells`, and the mean of every variable (212–216 MB per file: read only the columns needed) |
 | `climatology_overviews/MM.parquet` | one row per block of 4 × 4 cells with a value and calendar month MM: `block_row`, `block_col`, `n_cells`, and the block mean of each `<column>_mean` of the climatology (the normals; `_std` and `n_years` left out) |
 
-Which files to read: `series/` for one month over many cells, `by_cell/` for one place over time, `overviews/` for the whole globe from one small file. `series/` and `by_cell/` hold the same values. One cell's record from `by_cell/` with pandas (Loch Lomond, band 16, 1,032 months; from source.coop, median of 3 runs, 2026-11-04): `era5_t2m` alone, 12 requests, 23.2 MB, 3.3 s; all 201 variables, 24 requests, 523 MB, 16.3 s. pandas reads the whole row group holding the cell (1,024 cells). The same one-variable record from `series/` costs 2.96 GB, 1.80 GB of it the footers of the 1,032 monthly files (1.74 MB each).
+Which files to read: `series/` for one month over many cells, `by_cell/` for one place over time, `overviews/` for the whole globe from one small file. `series/` and `by_cell/` hold the same values. One cell's record from `by_cell/` with pandas (Loch Lomond, band 16, 1,032 months; from source.coop, median of 3 runs, 2026-11-04): `era5_t2m` alone, 12 requests, 23.2 MB, 3.3 s; all 201 variables, 24 requests, 523 MB, 16.3 s. pandas reads the row group holding the cell (1,024 cells) for the columns it needs, plus fsspec's 5 MiB read-ahead (`cache_type="none"` removes it). Readers compared on CPC: [top-level README](https://source.coop/major-tom/climate). The same one-variable record from `series/` costs 2.96 GB, 1.80 GB of it the footers of the 1,032 monthly files (1.74 MB each).
+
+```python
+import polars as pl
+
+url = "https://data.source.coop/major-tom/climate/ERA5-Monthly"
+here = (pl.col("grid_row_u") == 624) & (pl.col("grid_col_r") == -29)              # Loch Lomond, 624U_29L
+july = pl.scan_parquet(f"{url}/series/year=2024/07.parquet").select("grid_cell", "era5_t2m", "era5_tp").collect()
+normals = (pl.scan_parquet(f"{url}/climatology/band=16.parquet").filter(here)
+           .select("grid_cell", "month", "era5_t2m_mean", "era5_t2m_std").collect())                  # 12 months
+history = pl.scan_parquet(f"{url}/by_cell/band=16.parquet").filter(here).select("year", "month", "era5_t2m").collect()  # 1,032 months
+```
+
+`.to_pandas()` gives a pandas DataFrame. With pandas itself, pass `cache_type="none"` (fsspec otherwise reads 5 MiB past each range) and, for `series/`, `partitioning=None` (pandas otherwise adds a `year` column from the `year=YYYY` folder, which clashes with the file's own):
 
 ```python
 import fsspec
 import pandas as pd
 
-https = fsspec.filesystem("https")      # reads only the parts of a file a query needs
-url = "https://data.source.coop/major-tom/climate/ERA5-Monthly"
-july = pd.read_parquet(f"{url}/series/year=2024/07.parquet", filesystem=https, columns=["grid_cell", "era5_t2m", "era5_tp"])
-normals = pd.read_parquet(f"{url}/climatology/band=16.parquet", filesystem=https,
-                          columns=["grid_cell", "month", "era5_t2m_mean", "era5_t2m_std"],
-                          filters=[("grid_row_u", "=", 624), ("grid_col_r", "=", -29)])   # Loch Lomond, 12 months
+https = fsspec.filesystem("https", cache_type="none")
+july = pd.read_parquet(f"{url}/series/year=2024/07.parquet", filesystem=https, partitioning=None, columns=["grid_cell", "era5_t2m"])
 history = pd.read_parquet(f"{url}/by_cell/band=16.parquet", filesystem=https, columns=["year", "month", "era5_t2m"],
-                          filters=[("grid_row_u", "=", 624), ("grid_col_r", "=", -29)])   # Loch Lomond, 1,032 months
+                          filters=[("grid_row_u", "=", 624), ("grid_col_r", "=", -29)])
 ```
 
 The band of a cell is (row + 1002) × 20 // 2004, with row the signed number in its name (`624U_29L`: 624, band 16). Filter on `grid_row_u` and `grid_col_r`, the numbers in a cell's name (U and R positive, D and L negative): the row-group statistics then let a reader skip the rest of the file. A filter on `grid_cell` reads the whole file. Select columns: a monthly file holds 201 variables.

@@ -1,6 +1,6 @@
 > **CLAUDE-GENERATED DOCUMENT** — automated LLM-generated content. Verify before relying on it.
 
-> **Review status:** reviewed (Miko, 2026-11-27), as published at `major-tom/climate/ERA5Land-Monthly/README.md`. Citations checked 2026-11-27 (DataCite and CDS catalogue: doi:10.24381/cds.68d2bb30, licence CC-BY; Crossref: doi:10.5194/essd-13-4349-2021). Variables table from docs/evidence/era5_monthly_variables.py; validation from docs/evidence/monthly_validate.py. Links on the source, provider and access route reviewed (Miko, 2026-11-27).
+> **Review status:** reviewed (Miko, 2026-11-27), as published at `major-tom/climate/ERA5Land-Monthly/README.md`. Citations checked 2026-11-27 (DataCite and CDS catalogue: doi:10.24381/cds.68d2bb30, licence CC-BY; Crossref: doi:10.5194/essd-13-4349-2021). Variables table from docs/evidence/era5_monthly_variables.py; validation from docs/evidence/monthly_validate.py. Links on the source, provider and access route reviewed (Miko, 2026-11-27). 2026-11-30 (reviewed, Miko): reading code leads with Polars; pandas alternative with `cache_type="none"`, and `partitioning=None` for `series/` (docs/evidence/python_cell_read.py).
 
 <img src="https://data.source.coop/major-tom/climate/brand/mt-climate-banner.svg" alt="Major TOM Climate" width="100%">
 
@@ -102,17 +102,27 @@ Every time-varying variable ERA5-Land offers as a monthly mean. Columns are `era
 Which files to read: `series/` for one month over many cells; `by_cell/` for one place over time; `overviews/` for a view of the whole globe from one small file. `series/` and `by_cell/` hold the same values.
 
 ```python
+import polars as pl
+
+url = "https://data.source.coop/major-tom/climate/ERA5Land-Monthly"
+here = (pl.col("grid_row_u") == 624) & (pl.col("grid_col_r") == -29)              # Loch Lomond, 624U_29L
+july = pl.scan_parquet(f"{url}/series/year=2024/07.parquet").select("grid_cell", "era5land_t2m", "era5land_swvl1").collect()
+normals = (pl.scan_parquet(f"{url}/climatology/band=16.parquet").filter(here)
+           .select("grid_cell", "month", "era5land_t2m_mean", "era5land_t2m_std").collect())          # 12 months
+history = (pl.scan_parquet(f"{url}/by_cell/band=16.parquet").filter(here)
+           .select("year", "month", "era5land_tp", "era5land_swvl1").collect())                      # 912 months
+```
+
+`.to_pandas()` gives a pandas DataFrame. With pandas itself, pass `cache_type="none"` (fsspec otherwise reads 5 MiB past each range) and, for `series/`, `partitioning=None` (pandas otherwise adds a `year` column from the `year=YYYY` folder, which clashes with the file's own):
+
+```python
 import fsspec
 import pandas as pd
 
-https = fsspec.filesystem("https")      # reads only the parts of a file a query needs
-url = "https://data.source.coop/major-tom/climate/ERA5Land-Monthly"
-here = [("grid_row_u", "=", 624), ("grid_col_r", "=", -29)]                     # Loch Lomond, 624U_29L
-july = pd.read_parquet(f"{url}/series/year=2024/07.parquet", filesystem=https, columns=["grid_cell", "era5land_t2m", "era5land_swvl1"])
-normals = pd.read_parquet(f"{url}/climatology/band=16.parquet", filesystem=https, filters=here,
-                          columns=["grid_cell", "month", "era5land_t2m_mean", "era5land_t2m_std"])          # 12 months
-history = pd.read_parquet(f"{url}/by_cell/band=16.parquet", filesystem=https, filters=here,
-                          columns=["year", "month", "era5land_tp", "era5land_swvl1"])                      # 912 months
+https = fsspec.filesystem("https", cache_type="none")
+july = pd.read_parquet(f"{url}/series/year=2024/07.parquet", filesystem=https, partitioning=None, columns=["grid_cell", "era5land_t2m"])
+history = pd.read_parquet(f"{url}/by_cell/band=16.parquet", filesystem=https, filters=[("grid_row_u", "=", 624), ("grid_col_r", "=", -29)],
+                          columns=["year", "month", "era5land_tp"])
 ```
 
 The band of a cell is (row + 1002) × 20 // 2004, with row the signed number in its name (`624U_29L`: 624, band 16). Filter on `grid_row_u` and `grid_col_r`, the numbers in a cell's name (U and R positive, D and L negative): the row-group statistics then let a reader skip the rest of the file. A filter on `grid_cell` reads the whole file.

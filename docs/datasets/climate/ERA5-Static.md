@@ -1,6 +1,6 @@
 > **CLAUDE-GENERATED DOCUMENT** — automated LLM-generated content. Verify before relying on it.
 
-> **Review status:** reviewed (Miko, 2026-11-27), as published at `major-tom/climate/ERA5-Static/README.md`, including the product link, Kind row and the source, provider and access-route links. Citations checked 2026-11-27 (DataCite: doi:10.24381/cds.adbb2d47; Crossref: doi:10.1002/qj.3803; ARCO-ERA5's "How to cite"). The credit line is ECMWF's recommended wording, not a licence requirement. 2026-11-27 (reviewed, Miko): `overviews/static.parquet` in Files (majortom/release/tables/overviews.py, `--static`).
+> **Review status:** reviewed (Miko, 2026-11-27), as published at `major-tom/climate/ERA5-Static/README.md`, including the product link, Kind row and the source, provider and access-route links. Citations checked 2026-11-27 (DataCite: doi:10.24381/cds.adbb2d47; Crossref: doi:10.1002/qj.3803; ARCO-ERA5's "How to cite"). The credit line is ECMWF's recommended wording, not a licence requirement. 2026-11-27 (reviewed, Miko): `overviews/static.parquet` in Files (majortom/release/tables/overviews.py, `--static`). 2026-11-30 (reviewed, Miko): reading code leads with Polars; pandas alternative with `cache_type="none"` (docs/evidence/python_cell_read.py).
 
 <img src="https://data.source.coop/major-tom/climate/brand/mt-climate-banner.svg" alt="Major TOM Climate" width="100%">
 
@@ -52,12 +52,14 @@ The fixed surface fields of [ERA5](https://cds.climate.copernicus.eu/datasets/re
 | `overviews/static.parquet` | one row per block of 4 × 4 cells, for maps of the whole globe: `block_row` = (`grid_row_u` + 1002) // 4, `block_col` = (`grid_col_r` + 2004) // 4, `n_cells`, each column's mean; the class fields take the block's most common class instead (ties: the lower code); 320,719 blocks, 8.9 MB |
 
 ```python
-import fsspec
-import pandas as pd
+import polars as pl
 
-static = pd.read_parquet("https://data.source.coop/major-tom/climate/ERA5-Static/static.parquet", filesystem=fsspec.filesystem("https"))
-height = static.set_index("grid_cell").era5_z / 9.80665
+static = pl.scan_parquet("https://data.source.coop/major-tom/climate/ERA5-Static/static.parquet").collect()
+height = static.select("grid_cell", pl.col("era5_z") / 9.80665)                    # metres; .to_pandas() for pandas
+here = static.filter((pl.col("grid_row_u") == 624) & (pl.col("grid_col_r") == -29))  # Loch Lomond, 624U_29L
 ```
+
+With pandas: `pd.read_parquet(url, filesystem=fsspec.filesystem("https", cache_type="none"))` (fsspec otherwise reads 5 MiB past each range).
 
 ## Notes
 

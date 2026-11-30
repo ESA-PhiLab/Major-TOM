@@ -1,6 +1,6 @@
 > **CLAUDE-GENERATED DOCUMENT** — automated LLM-generated content. Verify before relying on it.
 
-> **Review status:** reviewed (Miko, 2026-11-27), as published at `major-tom/climate/IMERG-Monthly/README.md`, including the source, provider and access-route links. Citation checked 2026-11-27 (DataCite: doi:10.5067/GPM/IMERG/3B-MONTH/07). Artifact counts from docs/evidence/monthly_artifacts.py.
+> **Review status:** reviewed (Miko, 2026-11-27), as published at `major-tom/climate/IMERG-Monthly/README.md`, including the source, provider and access-route links. Citation checked 2026-11-27 (DataCite: doi:10.5067/GPM/IMERG/3B-MONTH/07). Artifact counts from docs/evidence/monthly_artifacts.py. 2026-11-30 (reviewed, Miko): reading code leads with Polars; pandas alternative with `cache_type="none"`, and `partitioning=None` for `series/` (docs/evidence/python_cell_read.py).
 
 <img src="https://data.source.coop/major-tom/climate/brand/mt-climate-banner.svg" alt="Major TOM Climate" width="100%">
 
@@ -55,14 +55,24 @@ Which files to read: `series/` for one month over many cells (maps, monthly anal
 Series values are the monthly values defined in Variables: `imerg_precip` is the month's mean precipitation rate (mm/h). The climatology gives, per cell and calendar month over 1998–2024, the mean (`_mean`) and the year-to-year sample standard deviation (`_std`), and `n_years`, the years with data.
 
 ```python
+import polars as pl
+
+url = "https://data.source.coop/major-tom/climate/IMERG-Monthly"
+here = (pl.col("grid_row_u") == -35) & (pl.col("grid_col_r") == -667)            # near Manaus, 35D_667L
+jan = pl.scan_parquet(f"{url}/series/year=2024/01.parquet").collect()
+normals = pl.scan_parquet(f"{url}/climatology/band=09.parquet").filter(here).collect()
+history = pl.scan_parquet(f"{url}/by_cell/band=09.parquet").filter(here).collect()   # 324 months; .to_pandas() for pandas
+```
+
+With pandas, pass `cache_type="none"` (fsspec otherwise reads 5 MiB past each range) and, for `series/`, `partitioning=None` (pandas otherwise adds a `year` column from the `year=YYYY` folder, which clashes with the file's own):
+
+```python
 import fsspec
 import pandas as pd
 
-https = fsspec.filesystem("https")      # reads only the parts of a file a query needs
-url = "https://data.source.coop/major-tom/climate/IMERG-Monthly"
-jan = pd.read_parquet(f"{url}/series/year=2024/01.parquet", filesystem=https)
-normals = pd.read_parquet(f"{url}/climatology/band=09.parquet", filesystem=https, filters=[("grid_row_u", "=", -35), ("grid_col_r", "=", -667)])   # near Manaus
-history = pd.read_parquet(f"{url}/by_cell/band=09.parquet", filesystem=https, filters=[("grid_row_u", "=", -35), ("grid_col_r", "=", -667)])   # 324 months
+https = fsspec.filesystem("https", cache_type="none")
+jan = pd.read_parquet(f"{url}/series/year=2024/01.parquet", filesystem=https, partitioning=None)
+history = pd.read_parquet(f"{url}/by_cell/band=09.parquet", filesystem=https, filters=[("grid_row_u", "=", -35), ("grid_col_r", "=", -667)])
 ```
 
 The band of a cell is (row + 1002) × 20 // 2004, with row the signed number in its name (`35D_667L`: −35, band 09). Filter on `grid_row_u` and `grid_col_r`, the numbers in a cell's name (U and R positive, D and L negative): the row-group statistics then let a reader skip the rest of the file (a cell's series from `by_cell/`: under a second). A filter on `grid_cell` reads the whole file.

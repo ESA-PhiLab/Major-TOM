@@ -1,6 +1,6 @@
 > **CLAUDE-GENERATED DOCUMENT** — automated LLM-generated content. Verify before relying on it.
 
-> **Review status:** reviewed (Miko, 2026-11-27), as published at `major-tom/climate/CAMS-Monthly/README.md`, including the source, provider and access-route links. Citations checked 2026-11-27 (DataCite and ADS catalogue: doi:10.24381/fd75fff2, licence CC-BY; Crossref: doi:10.5194/acp-19-3515-2019). The credit line is ECMWF's recommended wording, not a licence requirement. Core-Weather link in the Grid note reviewed (Miko, 2026-11-27).
+> **Review status:** reviewed (Miko, 2026-11-27), as published at `major-tom/climate/CAMS-Monthly/README.md`, including the source, provider and access-route links. Citations checked 2026-11-27 (DataCite and ADS catalogue: doi:10.24381/fd75fff2, licence CC-BY; Crossref: doi:10.5194/acp-19-3515-2019). The credit line is ECMWF's recommended wording, not a licence requirement. Core-Weather link in the Grid note reviewed (Miko, 2026-11-27). 2026-11-30 (reviewed, Miko): reading code leads with Polars; pandas alternative with `cache_type="none"`, and `partitioning=None` for `series/` (docs/evidence/python_cell_read.py).
 
 <img src="https://data.source.coop/major-tom/climate/brand/mt-climate-banner.svg" alt="Major TOM Climate" width="100%">
 
@@ -59,13 +59,23 @@ Which files to read: `series/` for one month over many cells (maps, monthly anal
 Series values are CAMS's monthly means of each variable. The climatology gives, per cell and calendar month over 2003–2025, the mean (`_mean`) and the year-to-year sample standard deviation (`_std`) of each column, and `n_years`, the years with data (23 everywhere, as CAMS has no gaps).
 
 ```python
+import polars as pl
+
+url = "https://data.source.coop/major-tom/climate/CAMS-Monthly"
+here = (pl.col("grid_row_u") == 624) & (pl.col("grid_col_r") == -29)              # Loch Lomond, 624U_29L
+sep = pl.scan_parquet(f"{url}/series/year=2024/09.parquet").select("grid_cell", "cams_aod550", "cams_pm2p5").collect()
+history = pl.scan_parquet(f"{url}/by_cell/band=16.parquet").filter(here).collect()   # 276 months; .to_pandas() for pandas
+```
+
+With pandas, pass `cache_type="none"` (fsspec otherwise reads 5 MiB past each range) and, for `series/`, `partitioning=None` (pandas otherwise adds a `year` column from the `year=YYYY` folder, which clashes with the file's own):
+
+```python
 import fsspec
 import pandas as pd
 
-https = fsspec.filesystem("https")      # reads only the parts of a file a query needs
-url = "https://data.source.coop/major-tom/climate/CAMS-Monthly"
-sep = pd.read_parquet(f"{url}/series/year=2024/09.parquet", filesystem=https, columns=["grid_cell", "cams_aod550", "cams_pm2p5"])
-history = pd.read_parquet(f"{url}/by_cell/band=16.parquet", filesystem=https, filters=[("grid_row_u", "=", 624), ("grid_col_r", "=", -29)])   # 276 months
+https = fsspec.filesystem("https", cache_type="none")
+sep = pd.read_parquet(f"{url}/series/year=2024/09.parquet", filesystem=https, partitioning=None, columns=["grid_cell", "cams_aod550", "cams_pm2p5"])
+history = pd.read_parquet(f"{url}/by_cell/band=16.parquet", filesystem=https, filters=[("grid_row_u", "=", 624), ("grid_col_r", "=", -29)])
 ```
 
 The band of a cell is (row + 1002) × 20 // 2004, with row the signed number in its name (`624U_29L`: 624, band 16). Filter on `grid_row_u` and `grid_col_r`, the numbers in a cell's name (U and R positive, D and L negative): the row-group statistics then let a reader skip the rest of the file (a cell's series from `by_cell/`: under a second). A filter on `grid_cell` reads the whole file.

@@ -1,0 +1,292 @@
+{
+ "file": "CPC-Monthly/by_cell/band=16.parquet",
+ "cell": "625U_30L",
+ "reference_rows": 564,
+ "measured": "2026-11-30",
+ "readers": [
+  {
+   "reader": "pandas",
+   "requests": 11,
+   "bytes": 7345065,
+   "log": [
+    {
+     "method": "HEAD",
+     "range": null,
+     "bytes": 0,
+     "aborted": false
+    },
+    {
+     "method": "HEAD",
+     "range": null,
+     "bytes": 0,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": null,
+     "bytes": 65536,
+     "aborted": true
+    },
+    {
+     "method": "HEAD",
+     "range": null,
+     "bytes": 0,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": "bytes=699956782-700022317",
+     "bytes": 65536,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": "bytes=699860008-699956781",
+     "bytes": 96774,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": null,
+     "bytes": 196608,
+     "aborted": true
+    },
+    {
+     "method": "HEAD",
+     "range": null,
+     "bytes": 0,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": "bytes=699956782-700022317",
+     "bytes": 65536,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": "bytes=699860008-699956781",
+     "bytes": 96774,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": "bytes=236941419-243699719",
+     "bytes": 6758301,
+     "aborted": false
+    }
+   ],
+   "rows": 564,
+   "same_values": true,
+   "error": null,
+   "remote_error": null,
+   "remote_seconds": [
+    4.756447900086641,
+    1.72221003100276,
+    2.5694069899618626,
+    1.57234238833189,
+    1.7014604471623898
+   ],
+   "remote_same_values": true,
+   "remote_median_seconds": 1.72221003100276
+  },
+  {
+   "reader": "pandas-nocache",
+   "requests": 11,
+   "bytes": 2364313,
+   "log": [
+    {
+     "method": "HEAD",
+     "range": null,
+     "bytes": 0,
+     "aborted": false
+    },
+    {
+     "method": "HEAD",
+     "range": null,
+     "bytes": 0,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": null,
+     "bytes": 196608,
+     "aborted": true
+    },
+    {
+     "method": "HEAD",
+     "range": null,
+     "bytes": 0,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": "bytes=699956782-700022317",
+     "bytes": 65536,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": "bytes=699860008-700022309",
+     "bytes": 162302,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": null,
+     "bytes": 196608,
+     "aborted": true
+    },
+    {
+     "method": "HEAD",
+     "range": null,
+     "bytes": 0,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": "bytes=699956782-700022317",
+     "bytes": 65536,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": "bytes=699860008-700022309",
+     "bytes": 162302,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": "bytes=236941419-238456839",
+     "bytes": 1515421,
+     "aborted": false
+    }
+   ],
+   "rows": 564,
+   "same_values": true,
+   "error": null,
+   "remote_error": null,
+   "remote_seconds": [
+    1.8953904956579208,
+    1.5512797199189663,
+    1.5725371018052101,
+    1.347479436546564,
+    1.5750926733016968
+   ],
+   "remote_same_values": true,
+   "remote_median_seconds": 1.5725371018052101
+  },
+  {
+   "reader": "duckdb",
+   "requests": 6,
+   "bytes": 343598,
+   "log": [
+    {
+     "method": "HEAD",
+     "range": null,
+     "bytes": 0,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": "bytes=699756544-700022317",
+     "bytes": 265774,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": "bytes=689573888-689582079",
+     "bytes": 8192,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": "bytes=696012800-696033279",
+     "bytes": 20480,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": "bytes=236941312-236974079",
+     "bytes": 32768,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": "bytes=237842432-237858815",
+     "bytes": 16384,
+     "aborted": false
+    }
+   ],
+   "rows": 564,
+   "same_values": true,
+   "error": null,
+   "remote_error": null,
+   "remote_seconds": [
+    1.0801713690161705,
+    1.2899767570197582,
+    1.2043438144028187,
+    0.9517346508800983,
+    1.033015176653862
+   ],
+   "remote_same_values": true,
+   "remote_median_seconds": 1.0801713690161705
+  },
+  {
+   "reader": "polars",
+   "requests": 2,
+   "bytes": 1777565,
+   "log": [
+    {
+     "method": "GET",
+     "range": "bytes=-262144",
+     "bytes": 262144,
+     "aborted": false
+    },
+    {
+     "method": "GET",
+     "range": "bytes=236941419-238456839",
+     "bytes": 1515421,
+     "aborted": false
+    }
+   ],
+   "rows": 564,
+   "same_values": true,
+   "error": null,
+   "remote_error": null,
+   "remote_seconds": [
+    0.6912972964346409,
+    0.5085427835583687,
+    0.8790081851184368,
+    1.0838370360434055,
+    0.7226272597908974
+   ],
+   "remote_same_values": true,
+   "remote_median_seconds": 0.7226272597908974
+  },
+  {
+   "reader": "datafusion",
+   "requests": 0,
+   "bytes": 0,
+   "log": [],
+   "rows": 0,
+   "same_values": false,
+   "error": "Exception: DataFusion error: Object Store error: Generic HTTP error: Error performing HEAD http://127.0.0.1:45767/CPC-Monthly/by_cell/band=16.parquet in 41.652\u00b5s - HTTP error: builder error",
+   "remote_error": null,
+   "remote_seconds": [
+    1.3649499528110027,
+    0.9042914547026157,
+    0.8101341687142849,
+    1.2030395939946175,
+    0.7775039970874786
+   ],
+   "remote_same_values": true,
+   "remote_median_seconds": 0.9042914547026157
+  }
+ ],
+ "datafusion_metrics": {
+  "bytes_scanned": "12.55 K",
+  "row_groups_pruned_statistics": "134 total \u2192 1 matched",
+  "page_index_rows_pruned": "577.5 K total \u2192 3.95 K matched"
+ }
+}

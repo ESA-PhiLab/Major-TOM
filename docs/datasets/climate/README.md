@@ -1,6 +1,6 @@
 > **CLAUDE-GENERATED DOCUMENT** — automated LLM-generated content. Verify before relying on it.
 
-> **Review status:** reviewed (Miko, 2026-11-27), as published at `major-tom/climate/README.md`. Read measurements from docs/evidence/climate_bycell_bench.py and docs/reports/2026-10-30-climate-globe-read-experiments.md. 2026-11-27 (reviewed, Miko): ERA5-Static size 0.13 GB with its overview. 2026-11-28 (text reviewed before editing, Miko): Format choices section.
+> **Review status:** reviewed (Miko, 2026-11-27), as published at `major-tom/climate/README.md`. Read measurements from docs/evidence/climate_bycell_bench.py and docs/reports/2026-10-30-climate-globe-read-experiments.md. 2026-11-27 (reviewed, Miko): ERA5-Static size 0.13 GB with its overview. 2026-11-28 (text reviewed before editing, Miko): Format choices section. 2026-11-30 (reviewed, Miko): reading code leads with Polars; pandas alternative with `cache_type="none"`, and `partitioning=None` for `series/` (docs/evidence/python_cell_read.py).
 
 <img src="https://data.source.coop/major-tom/climate/brand/mt-climate-banner.svg" alt="Major TOM Climate" width="100%">
 
@@ -88,7 +88,8 @@ A cell's rows in `climatology/` and `by_cell/` follow from its rank: the band ho
 whose row is in the band, in the same order. With `rank` the cell's place among them, its rows are
 `rank × 12` to `rank × 12 + 11` in `climatology/` and `rank × months` onwards in `by_cell/`. A reader that knows
 the rows and uses the page index reads the footer, the page index of each column it needs, and the pages that hold
-those rows. A reader without the page index (pandas, pyarrow) uses the statistics and reads the whole row group.
+those rows (DuckDB, DataFusion, hyparquet). A reader without the page index (pandas, pyarrow, Polars) uses the
+statistics and reads the whole row group of the columns it needs.
 
 Settings per folder:
 
@@ -163,13 +164,26 @@ Lomond's CPC record (564 months), read from source.coop:
 | Read | From `series/` | From `by_cell/` |
 |---|---|---|
 | One cell, every month (in a browser, through the page index) | 1,140 requests, 153 MB, 10.2 s | 10 requests, 0.18 MB, 0.8 s |
-| One cell, every month (pandas, the example below: the cell's row group) | one request per file, 564 files | 1.5 s |
 | 1,000 cells chosen at random, every month (pyarrow, 16 reads at once, whole row groups) | 261 s, 2.3 GB | 60 s, 1.1 GB |
 | 1,000 neighbouring cells, every month | | 1.1 s, 2.3 MB |
 
-pandas and pyarrow, with a filter on `grid_row_u` and `grid_col_r` as in the dataset READMEs, read the whole row
-group holding the cell (1,024 cells); readers that use the page index read only the cell's pages
-([File layout](#file-layout)).
+The same cell's record from `by_cell/` with Python readers (Loch Lomond's neighbour `625U_30L`, `cpc_precip`, 564
+months; requests and bytes from a local server that logs each request, time the median of 5 runs from source.coop,
+2026-11-30; every reader returned the same values; `docs/evidence/python_cell_read.py`):
+
+| Reader | Requests | Bytes | Time |
+|---|---|---|---|
+| Polars (`scan_parquet`, the example below) | 2 | 1.78 MB | 0.72 s |
+| DataFusion | not logged | 12.55 KB of data pages, plus footer and page index | 0.90 s |
+| DuckDB | 6 | 0.34 MB | 1.08 s |
+| pandas, fsspec with `cache_type="none"` | 11 | 2.36 MB | 1.57 s |
+| pandas, fsspec defaults | 11 | 7.35 MB | 1.72 s |
+
+Time follows the number of requests, each a round trip to source.coop, more than the bytes. Polars reads the footer
+in one request and the needed columns of the cell's row group (1,024 cells) in a second. DuckDB and DataFusion use
+the page index and read only the cell's pages, but fetch the footer, the page index and the pages one after the
+other. pandas reads the footer twice and probes the file with HEAD requests; fsspec's default cache adds 5 MiB of
+read-ahead to the row group read. Times vary between runs with the network (Polars 0.51–1.08 s).
 
 For training on series, read `by_cell/` a row group at a time (each holds whole series of neighbouring cells) and
 shuffle row groups, or download a dataset's `by_cell/` folder first.
@@ -203,15 +217,25 @@ Climatology files are split into 20 bands of grid rows, so a cell's 12 months ar
 ## Reading
 
 ```python
+import polars as pl
+
+url = "https://data.source.coop/major-tom/climate"
+july = pl.scan_parquet(f"{url}/CPC-Monthly/series/year=2020/07.parquet").collect()               # one month, every cell
+here = (pl.col("grid_row_u") == 624) & (pl.col("grid_col_r") == -29)                              # Loch Lomond, 624U_29L
+normals = pl.scan_parquet(f"{url}/CPC-Monthly/climatology/band=16.parquet").filter(here).collect().to_pandas()  # 12 months
+series = pl.scan_parquet(f"{url}/CPC-Monthly/by_cell/band=16.parquet").filter(here).collect().to_pandas()      # 564 months
+```
+
+With pandas, pass `cache_type="none"` (fsspec otherwise reads 5 MiB past each range) and, for `series/`, `partitioning=None` (pandas otherwise adds a `year` column from the `year=YYYY` folder, which clashes with the file's own):
+
+```python
 import fsspec
 import pandas as pd
 
-https = fsspec.filesystem("https")                                                   # reads only the parts needed
-url = "https://data.source.coop/major-tom/climate"
-july = pd.read_parquet(f"{url}/CPC-Monthly/series/year=2020/07.parquet", filesystem=https)       # one month, every cell
-here = [("grid_row_u", "=", 624), ("grid_col_r", "=", -29)]                                       # Loch Lomond, 624U_29L
-normals = pd.read_parquet(f"{url}/CPC-Monthly/climatology/band=16.parquet", filesystem=https, filters=here)  # 12 months
-series = pd.read_parquet(f"{url}/CPC-Monthly/by_cell/band=16.parquet", filesystem=https, filters=here)      # 564 months
+https = fsspec.filesystem("https", cache_type="none")
+july = pd.read_parquet(f"{url}/CPC-Monthly/series/year=2020/07.parquet", filesystem=https, partitioning=None)
+series = pd.read_parquet(f"{url}/CPC-Monthly/by_cell/band=16.parquet", filesystem=https,
+                         filters=[("grid_row_u", "=", 624), ("grid_col_r", "=", -29)])
 ```
 
 ```sql

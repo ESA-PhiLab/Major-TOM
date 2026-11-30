@@ -1,6 +1,6 @@
 > **CLAUDE-GENERATED DOCUMENT** — automated LLM-generated content. Verify before relying on it.
 
-> **Review status:** reviewed (Miko, 2026-11-26), as published at `major-tom/core-weather/README.md`; plain-language opening paragraph, Sources section, licence, source citations and Read from links reviewed (Miko, 2026-11-27). Figures from docs/evidence/core_weather_figures.py; validation from docs/evidence/core_weather_validate.py. 2026-11-28 (text reviewed before editing, Miko): pointer to Climate's Format choices under Tables.
+> **Review status:** reviewed (Miko, 2026-11-26), as published at `major-tom/core-weather/README.md`; plain-language opening paragraph, Sources section, licence, source citations and Read from links reviewed (Miko, 2026-11-27). Figures from docs/evidence/core_weather_figures.py; validation from docs/evidence/core_weather_validate.py. 2026-11-28 (text reviewed before editing, Miko): pointer to Climate's Format choices under Tables. 2026-11-30 (reviewed, Miko): reading code leads with Polars; pandas alternative with `cache_type="none"` (docs/evidence/python_cell_read.py).
 
 # Core-Weather
 
@@ -40,19 +40,29 @@ Format choices for both products (keyed tables, measured duplication of coarse s
 The files are at `https://data.source.coop/major-tom/core-weather/`. Find a sample's acquisition in `acquisitions.parquet`, then read its rows from that day's file:
 
 ```python
+import polars as pl
+
+url = "https://data.source.coop/major-tom/core-weather"
+links = pl.scan_parquet(f"{url}/acquisitions.parquet").filter(pl.col("grid_cell") == "624U_29L").collect()
+pick = links.filter(pl.col("dataset") == "Core-S2L2A").row(0, named=True)  # Loch Lomond, 2022-12-11 11:45:01 UTC
+day = f"year={pick['acquired']:%Y}/{pick['acquired']:%Y-%m-%d}.parquet"   # files are split by acquisition day
+here = (pl.col("grid_cell") == pick["grid_cell"]) & (pl.col("acquired") == pick["acquired"])
+hourly = (pl.scan_parquet(f"{url}/hourly/{day}").filter(here)
+          .select("step_h", "era5_t2m", "era5land_t2m", "imerg_precip").collect())                     # 49 hours
+daily = (pl.scan_parquet(f"{url}/daily/{day}").filter(here)
+         .select("step_d", "era5land_t2m_mean", "cpc_precip", "cams_pm2p5_mean", "s5p_no2").collect())  # 61 days
+```
+
+`.to_pandas()` gives a pandas DataFrame. With pandas itself, pass `cache_type="none"` (fsspec otherwise reads 5 MiB past each range):
+
+```python
 import fsspec
 import pandas as pd
 
-https = fsspec.filesystem("https")
-url = "https://data.source.coop/major-tom/core-weather"
-links = pd.read_parquet(f"{url}/acquisitions.parquet", filesystem=https, filters=[("grid_cell", "=", "624U_29L")])
-pick = links[links.dataset == "Core-S2L2A"].iloc[0]                      # Loch Lomond, 2022-12-11 11:45:01 UTC
-day = f"year={pick.acquired:%Y}/{pick.acquired:%Y-%m-%d}.parquet"     # files are split by acquisition day
-here = [("grid_cell", "=", pick.grid_cell), ("acquired", "=", pick.acquired)]
-hourly = pd.read_parquet(f"{url}/hourly/{day}", filesystem=https, filters=here,
-                         columns=["step_h", "era5_t2m", "era5land_t2m", "imerg_precip"])              # 49 hours
-daily = pd.read_parquet(f"{url}/daily/{day}", filesystem=https, filters=here,
-                        columns=["step_d", "era5land_t2m_mean", "cpc_precip", "cams_pm2p5_mean", "s5p_no2"])  # 61 days
+https = fsspec.filesystem("https", cache_type="none")
+hourly = pd.read_parquet(f"{url}/hourly/{day}", filesystem=https,
+                         filters=[("grid_cell", "=", pick["grid_cell"]), ("acquired", "=", pick["acquired"])],
+                         columns=["step_h", "era5_t2m", "era5land_t2m", "imerg_precip"])
 ```
 
 ## Examples

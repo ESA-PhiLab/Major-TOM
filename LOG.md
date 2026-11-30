@@ -1,5 +1,6 @@
 # Log
 
+- 2026-11-30 READMEs: read with Polars first; pandas with cache_type="none" and partitioning=None (fixes series/ year clash); Python reader benchmark (docs/evidence/python_cell_read.py)
 - 2026-11-28 Climate README: Format choices section (keyed tables, measured duplication, two layouts, geometry); Core-Weather points to it; both uploaded
 - 2026-11-28 Measure duplication of coarse sources on Major TOM cells and what compression recovers (docs/evidence/climate_compression.py)
 - 2026-11-27 Climate Globe: ERA5-Static block, 16 fixed fields, ECMWF class legend for vegetation and soil types
