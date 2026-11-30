@@ -1,4 +1,4 @@
-"""Intro animation for Major TOM Climate and Major TOM Core-Weather, version 2: 66 s at 30 fps, as a square
+"""Intro animation for Major TOM Climate and Major TOM Core-Weather, version 2: 89.3 s at 30 fps, as a square
 (1080 x 1080, the main version) and a wide (1920 x 1080) MP4 from one code path.
 
     logos   SVGs (docs/brand, apps/climate-globe) -> transparent PNGs, rasterised by Chromium     (python-last env)
@@ -6,18 +6,21 @@
               ERA5-Monthly climatology_overviews/MM.parquet -> 12 monthly 2 m temperature normals, 4 x 4-cell blocks
               ERA5-Monthly by_cell/ -> monthly 2 m temperature 1940-2025 at Loch Lomond (cell 625U_30L)
               Core-S2L2A metadata + thumbnail + Core-Weather hourly/ -> the Loch Lomond sample of 2022-08-10
-              source.coop CPC-Monthly by_cell/, read three times with pandas + fsspec -> bytes, requests, seconds
+              source.coop CPC-Monthly by_cell/, read three times with pandas + fsspec -> the file's size, the series
+              (the read scene's figures: Polars, docs/evidence/python_cell_read.json)
               Basemap coastlines (longitude, latitude) for the globe
     shapes  Natural Earth 1:10m land and European lakes around Loch Lomond -> WORK/data/region.npz   (python-last env)
+    clips   app recordings (capture_apps.py) -> WORK/data/clips/<app>-<layout>/%05d.png at 30 fps
     render  frame(i, layout) -> WORK/frames-<layout>/%05d.png (one process per CPU) -> ffmpeg (H.264, yuv420p)
 
 Scenes (seconds): the flag fills large and centred, cell by cell (observations, then the fill), moves into the
 logo, "Major TOM" and "climate" fade in 0-7.6; globe zooming into Loch Lomond, where 21 rows of Major TOM cells
 (majortom/cells.py) fill column by column and cell 625U_30L is picked out 7.6-15.2; card "Dataset 1 of 2"
 15.2-19.2; ERA5 temperature normals on the globe, then six normals on six globes, 0.3 s a month, and the release's
-variable count 19.2-26.7; monthly ERA5 temperature at Loch Lomond 1940-2025 26.7-31.1; card "Dataset 2 of 2" 31.1-35.1; a Sentinel-2 image and its hourly weather 35.1-43.1; sources
-by kind of data, with emojis 43.1-50.1; reading one cell's series over HTTPS 50.1-57.2; size and access 57.2-62.7;
-end card 62.7-66.
+variable count 19.2-26.7; monthly ERA5 temperature at Loch Lomond 1940-2025 26.7-31.1; the Climate Globe app
+(recording) 31.1-42.6; card "Dataset 2 of 2" 42.6-46.6; a Sentinel-2 image and its hourly weather 46.6-54.6; the
+Raster Viewer app (recording) 54.6-66.4; sources by kind of data, with emojis 66.4-73.4; reading one cell's series
+with Polars 73.4-80.5; size and access 80.5-86.0; end card 86.0-89.3.
 
 Every position comes from LAYOUTS (one table per layout), so square and wide share all drawing code.
 
@@ -27,8 +30,10 @@ Usage (from the repository root, through Slurm):
   srun -c 4 --mem=16G /home/miko/miniconda3/envs/miko-torch/bin/python docs/animations/intro_climate_weather.py prep
   srun -c 1 --mem=2G /home/miko/miniconda3/envs/miko-torch/bin/python docs/animations/intro_climate_weather.py emojis
   srun -c 2 --mem=8G /home/miko/miniconda3/envs/miko-torch/bin/python docs/animations/intro_climate_weather.py six
+  srun -c 8 --mem=16G /home/miko/miniconda3/envs/python-last/bin/python docs/animations/capture_apps.py
+  srun -c 2 --mem=4G /home/miko/miniconda3/envs/miko-torch/bin/python docs/animations/intro_climate_weather.py clips
   srun -c 16 --mem=32G /home/miko/miniconda3/envs/miko-torch/bin/python docs/animations/intro_climate_weather.py render
-  (render square|wide renders one layout; render square 400 one frame, for checking)
+  (render square|wide renders one layout; render square 400 one frame; preview globe square one scene, for checking)
 """
 from __future__ import annotations
 
@@ -59,8 +64,9 @@ FPS = 30
 LOGO_SVG = REPO / "docs" / "brand" / "mt-climate.svg"
 
 SCENES = {"flag": (0.0, 7.6), "grid": (7.6, 15.2), "card1": (15.2, 19.2), "normals": (19.2, 26.7),
-          "series": (26.7, 31.1), "card2": (31.1, 35.1), "weather": (35.1, 43.1), "sources": (43.1, 50.1),
-          "access": (50.1, 57.2), "size": (57.2, 62.7), "end": (62.7, 66.0)}
+          "series": (26.7, 31.1), "globe": (31.1, 42.6), "card2": (42.6, 46.6), "weather": (46.6, 54.6),
+          "raster": (54.6, 66.4), "sources": (66.4, 73.4), "access": (73.4, 80.5), "size": (80.5, 86.0),
+          "end": (86.0, 89.3)}
 # Explanatory text stays fully visible for at least 2.5 s (cards 3 s) before its scene fades out.
 FADE = 0.3                                              # through the page colour, at both ends of each scene
 PLACE, CELL, ROW, COL = "Loch Lomond", "625U_30L", 625, -30
@@ -107,6 +113,7 @@ LAYOUTS = {
         "size_blocks": [(48, 230), (48, 510)], "size_formats": (48, 790), "size_icon": (790, 190, 200),
         "end_logo": (190, 120, 700), "end_lines": (540, 400, 100), "end_rule": 640, "end_logos": (150, 690),
         "end_credit": (540, 845), "end_foot": 1020,
+        "app_window": (125, 150, 815), "app_note": 1003,
     },
     "wide": {
         "size": (1920, 1080), "margin": 96,
@@ -125,6 +132,7 @@ LAYOUTS = {
         "size_blocks": [(96, 300), (1000, 300)], "size_formats": (96, 680), "size_icon": (560, 240, 200),
         "end_logo": (510, 110, 900), "end_lines": (960, 400, 100), "end_rule": 640, "end_logos": (560, 690),
         "end_credit": (960, 845), "end_foot": 1020,
+        "app_window": (213, 160, 840), "app_note": 1030,
     },
 }
 L: dict = {}                                            # the layout being drawn (set per frame)
@@ -328,6 +336,7 @@ class Assets:
         self.hourly = pd.read_parquet(DATA / "sample-hourly.parquet")
         self.sample = json.loads((DATA / "sample.json").read_text())
         self.access = json.loads((DATA / "access.json").read_text())
+        self.polars = next(r for r in json.loads(READ_BENCH.read_text())["readers"] if r["reader"] == "polars")
         self.history = pd.read_parquet(DATA / "access-history.parquet")
         self.thumb = np.asarray(Image.open(DATA / "sample-thumbnail.png").convert("RGB"))
         self.wordmark = np.asarray(Image.open(DATA / "wordmark.png"))
@@ -804,13 +813,13 @@ def _card(number: int, name: str, what: str, facts: str, s: float):
 
 
 def scene_card1(s: float):
-    return _card(1, "Major TOM Climate", "Monthly climate records and 1991–2020 normals for every cell",
+    return _card(1, "Major TOM Climate", "Monthly climate records and climate normals for every cell",
                  "1940–2025  ·  6 datasets  ·  reanalysis, satellites, rain gauges", s)
 
 
 def scene_card2(s: float):
     return _card(2, "Major TOM Core-Weather", "Hourly and daily weather around each Major TOM Core image",
-                 "2015–2024  ·  3,704,013 acquisitions  ·  ±24 hours, ±30 days", s)
+                 "2015–2024  ·  5,961,727 Core samples  ·  ±24 hours, ±30 days", s)
 
 
 def _temperature_norm():
@@ -1093,7 +1102,7 @@ SOURCES = {
     "Reanalysis": ("reanalysis", "models fitted to observations", [
         ("ERA5", "ECMWF, Copernicus", "0.25°  ·  1940–2025",
          [("temperature", "temperature"), ("precipitation", "precipitation"), ("wind", "wind"), ("snow", "snow"),
-          ("soil water", "soil water")], "201 variables · Climate, Core-Weather"),
+          ("soil water", "soil water")], "Climate 201, Core-Weather 207 variables"),
         ("ERA5-Land", "ECMWF, Copernicus", "0.1°  ·  1950–2025",
          [("temperature", "temperature"), ("soil water", "soil water"), ("snow", "snow")],
          "49 variables · Climate, Core-Weather"),
@@ -1183,16 +1192,16 @@ def scene_sources(s: float):
     return fig
 
 
-CODE = [
-    "import fsspec",
-    "import pandas as pd",
+CODE = [                                                # as the dataset READMEs (Polars first)
+    "import polars as pl",
     "",
     'url = "https://data.source.coop/major-tom/climate/CPC-Monthly"',
-    "history = pd.read_parquet(",
-    f'    f"{{url}}/by_cell/band={BAND}.parquet", filesystem=fsspec.filesystem("https"),',
-    '    columns=["year", "month", "cpc_precip"],',
-    f'    filters=[("grid_row_u", "=", {ROW}), ("grid_col_r", "=", {COL})])',
+    f'here = (pl.col("grid_row_u") == {ROW}) & (pl.col("grid_col_r") == {COL})',
+    f'history = (pl.scan_parquet(f"{{url}}/by_cell/band={BAND}.parquet").filter(here)',
+    '           .select("year", "month", "cpc_precip").collect())',
 ]
+READ_BENCH = REPO / "docs" / "evidence" / "python_cell_read.json"      # bytes and requests: local server log;
+                                                                         # seconds: median of 5 runs from source.coop
 
 
 def scene_access(s: float):
@@ -1202,8 +1211,9 @@ def scene_access(s: float):
 
     a = ASSETS
     acc = a.access
+    read = a.polars
     fig, ax = _canvas()
-    _head(ax, "Reading one cell", "47 years of one cell, read live from source.coop")
+    _head(ax, "Reading one cell", "47 years of one cell, read from source.coop with Polars")
     x, y, w, h = L["code"]
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=10", facecolor="#f1f0ec",
                                 edgecolor="#dddbd5", zorder=1))
@@ -1216,7 +1226,7 @@ def scene_access(s: float):
         ax.text(x + 22, y + 40 + i * 33, shown, fontsize=code_size, color=INK, va="baseline", family="IBM Plex Mono")
     # the read: the chart fills and the counters run for the measured time (median of three reads)
     start = 2.6
-    u = float(np.clip((s - start) / acc["seconds"], 0, 1))
+    u = float(np.clip((s - start) / read["remote_median_seconds"], 0, 1))
     p = _axes(fig, L["access_chart"])
     hist = a.history
     _chart_style(p, "Monthly precipitation, CPC rain gauges, mm")
@@ -1230,9 +1240,10 @@ def scene_access(s: float):
     p.set_xticks(range(1980, 2030, 10))
     cx, cy = L["access_counts"]
     if s >= start:
-        counts = [(f"{u * acc['seconds']:.2f} s", "median of 3 runs"), (f"{round(u * acc['requests'])}", "HTTP requests"),
-                  (f"{u * acc['bytes'] / 1e6:.1f} MB", f"of a {acc['file_bytes'] / 1e6:,.0f} MB file"),
-                  (f"{round(u * acc['rows'])}", "months")]
+        counts = [(f"{u * read['remote_median_seconds']:.2f} s", "median of 5 runs"),
+                  (f"{round(u * read['requests'])}", "HTTP requests"),
+                  (f"{u * read['bytes'] / 1e6:.1f} MB", f"of a {acc['file_bytes'] / 1e6:,.0f} MB file"),
+                  (f"{round(u * read['rows'])}", "months")]
         wide = L["size"][0] >= 1500                                    # wide: 2 x 2 under the code; square: a row
         cw = 450 if wide else (L["size"][0] - 2 * L["margin"]) / 4
         for i, (value, label) in enumerate(counts):
@@ -1253,7 +1264,7 @@ def scene_size(s: float):
     _head(ax, "Size and access", "Both datasets on source.coop", phase(s, 0.0, 0.4))
     climate_tb = sum(acc["climate_gb"].values()) / 1000
     blocks = [("Major TOM Climate", f"{{:.2f}} TB", climate_tb, "6 datasets, 1940–2025"),
-              ("Major TOM Core-Weather", f"{{:.1f}} GB", acc["weather_gb"], "3,704,013 acquisitions, 2015–2024")]
+              ("Major TOM Core-Weather", f"{{:.1f}} GB", acc["weather_gb"], "5,961,727 Core samples, 2015–2024")]
     for i, (name, fmt, value, what) in enumerate(blocks):
         bx, by = L["size_blocks"][i]
         lv = phase(s, 0.3 + 0.5 * i, 0.8 + 0.5 * i)
@@ -1267,7 +1278,7 @@ def scene_size(s: float):
             _image(ax, ASSETS.climate_icon, ix, iy, ih, alpha=lv)
     fx, fy = L["size_formats"]
     for j, (key, line) in enumerate([("parquet", "Parquet"), ("https", "HTTPS range reads, no account needed"),
-                                     ("python", "pandas + fsspec in Python, hyparquet in the browser")]):
+                                     ("python", "Polars or pandas in Python, hyparquet in the browser")]):
         lv = phase(s, 1.8 + 0.25 * j, 2.3 + 0.25 * j)
         x = fx + _emoji(ax, key, fx, fy + j * 58, T_SUB + 1, lv)
         ax.text(x, fy + j * 58, line, fontsize=T_SUB + 1, color=_lvl(lv, INK), va="baseline")
@@ -1316,9 +1327,133 @@ def scene_end(s: float):
     return fig
 
 
+# ---------- the two apps, from screen recordings (docs/animations/capture_apps.py) ----------
+
+# Per app: stretches of the recording, each (from step, offset s, to step, offset s, output seconds). Step times come
+# from DATA/app-<app>-<layout>.json; a fixed output length per stretch gives both layouts the same timing. Waits for
+# map tiles play fast (about 10x), not cut.
+SEGMENTS = {
+    "globe": [("first view", -0.3, "click live", 0.2, 1.2), ("click live", 0.2, "live globe", 0.5, 1.2),
+              ("fly", 0.0, "fly", 3.2, 2.4), ("fly", 3.2, "click cell", -0.6, 0.6),
+              ("click cell", -0.6, "click series", -0.6, 2.8), ("click series", -0.6, "series shown", 1.6, 3.0)],
+    "raster": [("first view", -0.3, "fly", 0.0, 1.5), ("fly", 0.0, "fly", 3.2, 2.4),
+               ("fly", 3.2, "click cell", -0.6, 0.6), ("click cell", -0.6, "scroll to weather", -0.5, 4.0),
+               ("scroll to weather", -0.5, "end", -0.3, 3.0)],
+}
+APPS = {
+    "globe": ("Major TOM Climate Globe", "Reads the Parquet files on source.coop in the browser, with HTTP range "
+              "requests  ·  huggingface.co/spaces/Major-TOM/MajorTOM-Climate-Globe"),
+    "raster": ("Major TOM Raster Viewer", "Reads Major TOM Core on Hugging Face and Core-Weather on source.coop in "
+               "the browser  ·  huggingface.co/spaces/Major-TOM/MajorTOM-Raster-Viewer"),
+}
+CLIP_LENGTH = {app: sum(seg[-1] for seg in segs) for app, segs in SEGMENTS.items()}       # 11.2 s, 11.5 s
+CLIP_FRAMES: dict[Path, int] = {}                       # frame count per clip folder, per worker
+POINTER = np.array([(0, 0), (0, 17), (4.2, 13.2), (7.2, 20), (10, 18.8), (7.1, 12.1), (12.5, 12.1)])  # px at 1x
+
+
+def clips() -> None:
+    """Each recording as PNG frames at 30 fps (DATA/clips/<app>-<layout>/00001.png: source time 0)."""
+    for app in SEGMENTS:
+        for layout in LAYOUTS:
+            out = DATA / "clips" / f"{app}-{layout}"
+            if out.exists():
+                shutil.move(str(out), f"/RUBBISH/intro-v2-clip-{app}-{layout}-{os.getpid()}")
+            out.mkdir(parents=True)
+            subprocess.run(["/usr/bin/ffmpeg", "-y", "-loglevel", "error", "-i", str(DATA / f"app-{app}-{layout}.webm"),
+                            "-vf", f"fps={FPS}", str(out / "%05d.png")], check=True)
+            print(app, layout, len(list(out.glob("*.png"))), "frames", flush=True)
+
+
+def _clip_timeline(app: str, layout: str) -> tuple[list[tuple[float, float, float, float]], list[tuple]]:
+    """The stretches as (output start, output end, source start, source end) and the clicks as
+    (output time, x, y in recording px), from the recording's step log."""
+    log = json.loads((DATA / f"app-{app}-{layout}.json").read_text())["steps"]
+    when = {step["step"]: step["t"] for step in log}
+    stretches, t = [], 0.0
+    for a, da, b, db, length in SEGMENTS[app]:
+        stretches.append((t, t + length, when[a] + da, when[b] + db))
+        t += length
+
+    def out_time(src: float) -> float | None:
+        for o0, o1, s0, s1 in stretches:
+            if s0 <= src <= s1:
+                return o0 + (src - s0) / (s1 - s0) * (o1 - o0)
+        return None
+
+    clicks = [(out_time(step["t"]), step["x"], step["y"]) for step in log if "x" in step]
+    return stretches, [c for c in clicks if c[0] is not None]
+
+
+def _pointer(s: float, clicks: list[tuple], start: tuple[float, float]) -> tuple[float, float, float]:
+    """Pointer position at output time s: it rests, moves over 0.7 s to each click, and stays there; the third
+    value is the time since the last click (for the ring)."""
+    from style import ease
+
+    x, y, since = *start, np.inf
+    for t, cx, cy in clicks:
+        if s >= t:
+            x, y, since = cx, cy, s - t
+        elif s >= t - 0.7:
+            u = ease((s - (t - 0.7)) / 0.7)
+            return x + (cx - x) * u, y + (cy - y) * u, since
+        else:
+            break
+    if clicks and s >= clicks[-1][0] + 0.5:                            # after the last click: aside, off the result
+        u = ease((s - clicks[-1][0] - 0.5) / 0.6)
+        return x + (start[0] - x) * u, y + (start[1] - y) * u, since
+    return x, y, since
+
+
+def _app_scene(app: str, s: float):
+    from climate_figures import INK_2
+    from matplotlib.patches import Circle, FancyBboxPatch, Polygon
+    from PIL import Image
+
+    layout = "wide" if L["size"][0] >= 1500 else "square"
+    title, note = APPS[app]
+    stretches, clicks = _clip_timeline(app, layout)
+    o0, o1, s0, s1 = next((st for st in stretches if st[0] <= s < st[1]), stretches[-1])
+    src = s0 + np.clip((s - o0) / (o1 - o0), 0, 1) * (s1 - s0)
+    frames = DATA / "clips" / f"{app}-{layout}"
+    if frames not in CLIP_FRAMES:
+        CLIP_FRAMES[frames] = len(list(frames.glob("*.png")))
+    k = int(np.clip(round(src * FPS) + 1, 1, CLIP_FRAMES[frames]))     # frame 1 is source time 0
+    img = np.asarray(Image.open(frames / f"{k:05d}.png").convert("RGB"))
+
+    fig, ax = _canvas()
+    _head(ax, title, "Static web page, no server")
+    x, y, h = L["app_window"]
+    scale = h / img.shape[0]
+    w = img.shape[1] * scale
+    ax.add_patch(FancyBboxPatch((x - 1, y - 1), w + 2, h + 2, boxstyle="round,pad=0,rounding_size=6",
+                                facecolor="none", edgecolor="#c3c2b7", linewidth=1.2, zorder=4))
+    ax.imshow(img, extent=(x, x + w, y + h, y), interpolation="antialiased", zorder=3)
+    px, py, since = _pointer(s, clicks, (img.shape[1] * 0.62, img.shape[0] * 0.6))
+    if since < 0.5:                                                   # a ring at the click, growing and fading
+        ax.add_patch(Circle((x + px * scale, y + py * scale), (10 + 50 * since) * scale, facecolor="none",
+                            edgecolor=(0.94, 0.35, 0.14, 1 - since / 0.5), linewidth=2.5, zorder=5))
+    size = 1.6 * scale / 0.84                                         # the pointer at about 1.6x its usual size
+    ax.add_patch(Polygon(np.c_[x + px * scale + POINTER[:, 0] * size, y + py * scale + POINTER[:, 1] * size],
+                         closed=True, facecolor="#111111", edgecolor="white", linewidth=1.4, zorder=6))
+    what, link = note.split("  ·  ")                                   # the Space link on a line of its own
+    lines = textwrap.wrap(what, 140 if layout == "wide" else 74) + [link]
+    for j, line in enumerate(lines):
+        ax.text(L["margin"], L["app_note"] + 28 * j, line, fontsize=T_SMALL, color=INK_2, va="baseline")
+    return fig
+
+
+def scene_globe(s: float):
+    return _app_scene("globe", s)
+
+
+def scene_raster(s: float):
+    return _app_scene("raster", s)
+
+
 DRAW = {"flag": scene_flag, "grid": scene_grid, "card1": scene_card1, "normals": scene_normals,
-        "series": scene_series, "card2": scene_card2, "weather": scene_weather, "sources": scene_sources,
-        "access": scene_access, "size": scene_size, "end": scene_end}
+        "series": scene_series, "globe": scene_globe, "card2": scene_card2, "weather": scene_weather,
+        "raster": scene_raster, "sources": scene_sources, "access": scene_access, "size": scene_size,
+        "end": scene_end}
 
 
 def frame(job: tuple[int, str]) -> Path:
@@ -1352,8 +1487,28 @@ def frame(job: tuple[int, str]) -> Path:
 
 
 KEY_FRAMES = {"flag-fill": 1.2, "flag-centre": 2.55, "flag": 7.1, "grid-zoom": 9.1, "grid": 14.8, "card1": 17.6,
-              "normals": 20.6, "normals-six": 26.2, "series": 30.7, "card2": 34.0, "weather": 42.7, "sources": 49.7, "access": 56.8,
-              "size": 62.3, "end": 65.8}
+              "normals": 20.6, "normals-six": 26.2, "series": 30.7, "globe": 42.2, "card2": 45.5, "weather": 54.2,
+              "raster": 66.0, "sources": 73.0, "access": 80.1, "size": 85.6, "end": 89.1}
+
+
+def preview(scene: str, layout: str) -> None:
+    """One scene of one layout as its own MP4 (WORK/preview-<scene>-<layout>.mp4), for checking before a render."""
+    start, end = SCENES[scene]
+    frames = WORK / f"preview-{scene}-{layout}"
+    if frames.exists():
+        shutil.move(str(frames), f"/RUBBISH/intro-v2-preview-{scene}-{layout}-{os.getpid()}")
+    frames.mkdir(parents=True)
+    (WORK / f"frames-{layout}").mkdir(exist_ok=True)                    # where frame() writes
+    todo = [(i, layout) for i in range(int(round(start * FPS)), int(round(end * FPS)))]
+    with ProcessPoolExecutor(len(os.sched_getaffinity(0))) as pool:
+        made = list(pool.map(frame, todo, chunksize=4))
+    for k, path in enumerate(made):                                     # 00000.png onwards, for ffmpeg
+        shutil.move(str(path), frames / f"{k:05d}.png")
+    out = WORK / f"preview-{scene}-{layout}.mp4"
+    subprocess.run(["/usr/bin/ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i",
+                    str(frames / "%05d.png"), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", str(out)],
+                   check=True)
+    print(out, len(made), "frames", flush=True)
 
 
 def render(layout: str | None = None, only: str | None = None) -> None:
@@ -1383,4 +1538,5 @@ def render(layout: str | None = None, only: str | None = None) -> None:
 
 if __name__ == "__main__":
     what = sys.argv[1]
-    {"logos": logos, "shapes": shapes, "emojis": emojis, "six": six, "prep": prep, "render": lambda: render(*sys.argv[2:4])}[what]()
+    {"logos": logos, "shapes": shapes, "emojis": emojis, "six": six, "prep": prep, "clips": clips,
+     "preview": lambda: preview(*sys.argv[2:4]), "render": lambda: render(*sys.argv[2:4])}[what]()
