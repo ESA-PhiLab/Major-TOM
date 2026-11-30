@@ -595,9 +595,9 @@ md(f"""## 9. More
 - Apps, each a Hugging Face Space ([apps/README.md]({BLOB}/apps/README.md)):
   - [Core Viewer](https://huggingface.co/spaces/Major-TOM/MajorTOM-Core-Viewer): one Core sample at a place or found
     by a text prompt; Sentinel-2, Sentinel-1, DEM, AlphaEarth, VIIRS.
-  - [Raster Viewer](https://huggingface.co/spaces/Major-TOM/MajorTOM-Raster-Viewer) (private for now): where each Core
+  - [Raster Viewer](https://huggingface.co/spaces/Major-TOM/Raster-Viewer) (private for now): where each Core
     dataset has samples, on a globe; a clicked cell's sample, VIIRS tile, AlphaEarth embedding and Core-Weather.
-  - [Climate Globe](https://huggingface.co/spaces/Major-TOM/MajorTOM-Climate-Globe) (private for now): the monthly
+  - [Climate Globe](https://huggingface.co/spaces/Major-TOM/Climate-Globe) (private for now): the monthly
     climate datasets on a globe; monthly maps, normals, one cell's series.
 - [skills/major-tom]({BLOB}/skills/major-tom/SKILL.md): an agent skill for working with Major TOM."""),
 ]

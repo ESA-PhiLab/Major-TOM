@@ -1385,9 +1385,9 @@ SEGMENTS = {
 }
 APPS = {
     "globe": ("Major TOM Climate Globe", "Reads the Parquet files on source.coop in the browser, with HTTP range "
-              "requests  ·  huggingface.co/spaces/Major-TOM/MajorTOM-Climate-Globe"),
+              "requests  ·  huggingface.co/spaces/Major-TOM/Climate-Globe"),
     "raster": ("Major TOM Raster Viewer", "Reads Major TOM Core on Hugging Face and Core-Weather on source.coop in "
-               "the browser  ·  huggingface.co/spaces/Major-TOM/MajorTOM-Raster-Viewer"),
+               "the browser  ·  huggingface.co/spaces/Major-TOM/Raster-Viewer"),
 }
 CLIP_LENGTH = {app: sum(seg[-1] for seg in segs) for app, segs in SEGMENTS.items()}       # 11.2 s, 11.5 s
 CLIP_FRAMES: dict[Path, int] = {}                       # frame count per clip folder, per worker

@@ -22,8 +22,8 @@ from pathlib import Path
 from playwright.sync_api import Page, sync_playwright
 
 DATA = Path("/data/Major-TOM/animations/intro-v2/data")
-URLS = {"globe": "https://major-tom-majortom-climate-globe.static.hf.space/index.html",
-        "raster": "https://major-tom-majortom-raster-viewer.static.hf.space/index.html"}
+URLS = {"globe": "https://major-tom-climate-globe.static.hf.space/index.html",
+        "raster": "https://major-tom-raster-viewer.static.hf.space/index.html"}
 VIEWPORTS = {"wide": (1600, 900), "square": (1000, 1000)}
 ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]   # as apps/*/tests
 LOCH_LOMOND = (-4.62, 56.10)                                                                  # 624U_29L

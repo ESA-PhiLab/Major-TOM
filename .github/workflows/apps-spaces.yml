@@ -17,8 +17,8 @@ jobs:
       matrix:
         include:                           # one line per app: its folder and its Space
           - { folder: apps/viewer, space: Major-TOM/MajorTOM-Core-Viewer }
-          - { folder: apps/climate-globe, space: Major-TOM/MajorTOM-Climate-Globe }
-          - { folder: apps/raster-viewer, space: Major-TOM/MajorTOM-Raster-Viewer }
+          - { folder: apps/climate-globe, space: Major-TOM/Climate-Globe }
+          - { folder: apps/raster-viewer, space: Major-TOM/Raster-Viewer }
     steps:
       - uses: actions/checkout@v4
         with:

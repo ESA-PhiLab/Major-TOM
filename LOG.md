@@ -1,5 +1,6 @@
 # Log
 
+- 2026-11-30 Spaces renamed to Major-TOM/Climate-Globe and Major-TOM/Raster-Viewer: deploy workflow, apps README, notebook 00, animation links
 - 2026-11-30 Intro animation: six large-type slides introducing each segment; normals and series slowed; 103.7 s
 - 2026-11-30 Intro animation: Climate Globe and Raster Viewer scenes from recordings of the live apps (docs/animations/capture_apps.py); Polars read figures; 5,961,727 Core samples
 - 2026-11-30 READMEs: read with Polars first; pandas with cache_type="none" and partitioning=None (fixes series/ year clash); Python reader benchmark (docs/evidence/python_cell_read.py)
