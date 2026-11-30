@@ -1,4 +1,4 @@
-"""Intro animation for Major TOM Climate and Major TOM Core-Weather, version 2: 89.3 s at 30 fps, as a square
+"""Intro animation for Major TOM Climate and Major TOM Core-Weather, version 2: 103.7 s at 30 fps, as a square
 (1080 x 1080, the main version) and a wide (1920 x 1080) MP4 from one code path.
 
     logos   SVGs (docs/brand, apps/climate-globe) -> transparent PNGs, rasterised by Chromium     (python-last env)
@@ -13,14 +13,16 @@
     clips   app recordings (capture_apps.py) -> WORK/data/clips/<app>-<layout>/%05d.png at 30 fps
     render  frame(i, layout) -> WORK/frames-<layout>/%05d.png (one process per CPU) -> ffmpeg (H.264, yuv420p)
 
-Scenes (seconds): the flag fills large and centred, cell by cell (observations, then the fill), moves into the
-logo, "Major TOM" and "climate" fade in 0-7.6; globe zooming into Loch Lomond, where 21 rows of Major TOM cells
-(majortom/cells.py) fill column by column and cell 625U_30L is picked out 7.6-15.2; card "Dataset 1 of 2"
-15.2-19.2; ERA5 temperature normals on the globe, then six normals on six globes, 0.3 s a month, and the release's
-variable count 19.2-26.7; monthly ERA5 temperature at Loch Lomond 1940-2025 26.7-31.1; the Climate Globe app
-(recording) 31.1-42.6; card "Dataset 2 of 2" 42.6-46.6; a Sentinel-2 image and its hourly weather 46.6-54.6; the
-Raster Viewer app (recording) 54.6-66.4; sources by kind of data, with emojis 66.4-73.4; reading one cell's series
-with Polars 73.4-80.5; size and access 80.5-86.0; end card 86.0-89.3.
+Scenes, in the order of ORDER (durations, seconds; SCENES adds them up): the flag fills large and centred, cell by
+cell (observations, then the fill), moves into the logo, "Major TOM" and "climate" fade in 7.6; slide 2.5; globe
+zooming into Loch Lomond, where 21 rows of Major TOM cells (majortom/cells.py) fill column by column and cell
+625U_30L is picked out 7.6; slide 2.5; card "Dataset 1 of 2" 4.0; ERA5 temperature normals on the globe, then six
+normals on six globes and the release's variable count 9.0 (drawn 1.2x slower: 0.36 s a month); slide 2.0; monthly
+ERA5 temperature at Loch Lomond 1940-2025 6.0 (1.36x slower); slide 2.0; the Climate Globe app (recording) 11.5;
+card "Dataset 2 of 2" 4.0; a Sentinel-2 image and its hourly weather 8.0; slide 2.5; the Raster Viewer app
+(recording) 11.8; slide 2.5; sources by kind of data, with emojis 5.5; reading one cell's series with Polars 5.9;
+size and access 5.5; end card 3.3. In all 103.7 s. Slides: one phrase in large type (SLIDES), introducing the
+next scene.
 
 Every position comes from LAYOUTS (one table per layout), so square and wide share all drawing code.
 
@@ -63,10 +65,13 @@ SHOTS = REPO / "screenshots"
 FPS = 30
 LOGO_SVG = REPO / "docs" / "brand" / "mt-climate.svg"
 
-SCENES = {"flag": (0.0, 7.6), "grid": (7.6, 15.2), "card1": (15.2, 19.2), "normals": (19.2, 26.7),
-          "series": (26.7, 31.1), "globe": (31.1, 42.6), "card2": (42.6, 46.6), "weather": (46.6, 54.6),
-          "raster": (54.6, 66.4), "sources": (66.4, 73.4), "access": (73.4, 80.5), "size": (80.5, 86.0),
-          "end": (86.0, 89.3)}
+ORDER = [("flag", 7.6), ("slide-grid", 2.5), ("grid", 7.6), ("slide-datasets", 2.5), ("card1", 4.0),
+         ("normals", 9.0), ("slide-series", 2.0), ("series", 6.0), ("slide-globe", 2.0), ("globe", 11.5),
+         ("card2", 4.0), ("weather", 8.0), ("slide-raster", 2.5), ("raster", 11.8), ("slide-sources", 2.5),
+         ("sources", 5.5), ("access", 5.9), ("size", 5.5), ("end", 3.3)]           # (scene, duration in s)
+SCENES = {name: (round(end - d, 2), round(end, 2))                                # (start, end), 103.7 s in all
+          for (name, d), end in zip(ORDER, np.cumsum([d for _, d in ORDER]))}
+STRETCH = {"normals": 9.0 / 7.5, "series": 6.0 / 4.4}   # these scenes' animation runs slower than drawn (s / STRETCH)
 # Explanatory text stays fully visible for at least 2.5 s (cards 3 s) before its scene fades out.
 FADE = 0.3                                              # through the page colour, at both ends of each scene
 PLACE, CELL, ROW, COL = "Loch Lomond", "625U_30L", 625, -30
@@ -114,6 +119,7 @@ LAYOUTS = {
         "end_logo": (190, 120, 700), "end_lines": (540, 400, 100), "end_rule": 640, "end_logos": (150, 690),
         "end_credit": (540, 845), "end_foot": 1020,
         "app_window": (125, 150, 815), "app_note": 1003,
+        "slide_px": {"big": 96, "small": 64},
     },
     "wide": {
         "size": (1920, 1080), "margin": 96,
@@ -133,6 +139,7 @@ LAYOUTS = {
         "end_logo": (510, 110, 900), "end_lines": (960, 400, 100), "end_rule": 640, "end_logos": (560, 690),
         "end_credit": (960, 845), "end_foot": 1020,
         "app_window": (213, 160, 840), "app_note": 1030,
+        "slide_px": {"big": 120, "small": 84},
     },
 }
 L: dict = {}                                            # the layout being drawn (set per frame)
@@ -822,6 +829,42 @@ def scene_card2(s: float):
                  "2015–2024  ·  5,961,727 Core samples  ·  ±24 hours, ±30 days", s)
 
 
+SLIDE_BIG, SLIDE_SMALL = "big", "small"                  # px of each per layout: LAYOUTS[...]["slide_px"]
+SLIDES = {                                               # phrases by Miko; each introduces the next scene
+    "slide-grid": [("You know the drill.", SLIDE_SMALL), ("Major TOM grid", SLIDE_BIG)],
+    "slide-datasets": [("Two more datasets just dropped.", SLIDE_SMALL), ("Climate and Weather.", SLIDE_BIG)],
+    "slide-series": [("Every cell with decades of time series", SLIDE_BIG)],
+    "slide-globe": [("View it now in the browser app", SLIDE_BIG), ("Climate Globe", SLIDE_SMALL)],
+    "slide-raster": [("This one you can also explore in another new app", SLIDE_BIG), ("Raster Viewer", SLIDE_SMALL)],
+    "slide-sources": [("Reanalysis, satellite and rain gauges.", SLIDE_BIG), ("Got them all!", SLIDE_SMALL)],
+}
+
+
+def _slide(lines: list[tuple[str, int]], s: float):
+    """Large type, centred: each phrase wrapped to the page width at its size; rows fade in 0.15 s apart."""
+    from climate_figures import INK, INK_2
+    from style import phase
+
+    fig, ax = _canvas()
+    w, h = L["size"]
+    rows = []
+    for text, size in lines:
+        px = L["slide_px"][size]                                       # IBM Plex Mono: 0.6 em advance
+        most = int((w - 2 * L["margin"]) / (0.6 * px))                # characters that fit on a line
+        n = len(textwrap.wrap(text, most))
+        width = next(c for c in range(1, most + 1) if len(textwrap.wrap(text, c)) == n)   # balanced lines
+        rows += [(row, px) for row in textwrap.wrap(text, width)]
+    gaps = [0.0] + [0.6 * max(px, prev) if px != prev else 0.0 for (_, prev), (_, px) in zip(rows, rows[1:])]
+    y = (h - sum(1.2 * px for _, px in rows) - sum(gaps)) / 2   # top of the block, centred vertically
+    for k, ((text, px), gap) in enumerate(zip(rows, gaps)):
+        y += gap + 1.2 * px
+        big = px == L["slide_px"][SLIDE_BIG]
+        ax.text(w / 2, y - 0.25 * px, text, fontsize=px * 0.72, ha="center", va="baseline",
+                fontweight="bold" if big else "normal",
+                color=_lvl(phase(s, 0.15 * k, 0.15 * k + 0.4), INK if big else INK_2))
+    return fig
+
+
 def _temperature_norm():
     import matplotlib.colors as mc
 
@@ -1454,6 +1497,7 @@ DRAW = {"flag": scene_flag, "grid": scene_grid, "card1": scene_card1, "normals":
         "series": scene_series, "globe": scene_globe, "card2": scene_card2, "weather": scene_weather,
         "raster": scene_raster, "sources": scene_sources, "access": scene_access, "size": scene_size,
         "end": scene_end}
+DRAW.update({name: (lambda lines: lambda s: _slide(lines, s))(lines) for name, lines in SLIDES.items()})
 
 
 def frame(job: tuple[int, str]) -> Path:
@@ -1471,7 +1515,7 @@ def frame(job: tuple[int, str]) -> Path:
     t = i / FPS
     name, (start, end) = next((k, v) for k, v in SCENES.items() if v[0] <= t < v[1] or k == "end")
     s = t - start
-    fig = DRAW[name](s)
+    fig = DRAW[name](s / STRETCH.get(name, 1.0))
     veil = 1 - min(1.0, s / FADE, (end - t) / FADE)
     if name == "flag":
         veil = 1 - min(1.0, (end - t) / FADE)                         # the first frame starts on the flag
@@ -1486,9 +1530,11 @@ def frame(job: tuple[int, str]) -> Path:
     return out
 
 
-KEY_FRAMES = {"flag-fill": 1.2, "flag-centre": 2.55, "flag": 7.1, "grid-zoom": 9.1, "grid": 14.8, "card1": 17.6,
-              "normals": 20.6, "normals-six": 26.2, "series": 30.7, "globe": 42.2, "card2": 45.5, "weather": 54.2,
-              "raster": 66.0, "sources": 73.0, "access": 80.1, "size": 85.6, "end": 89.1}
+KEY_FRAMES = {"flag-fill": ("flag", 1.2), "flag-centre": ("flag", 2.55), "flag": ("flag", 7.1),
+              "grid-zoom": ("grid", 1.5), "card1": ("card1", 2.4), "normals": ("normals", 1.7),
+              "normals-six": ("normals", 8.5), "card2": ("card2", 2.9)}   # (scene, s into it); the other scenes and slides: 0.4 s
+KEY_FRAMES.update({name: (name, d - 0.4) for name, d in ORDER if name not in KEY_FRAMES and name != "flag"})
+KEY_FRAMES["end"] = ("end", ORDER[-1][1] - 0.2)
 
 
 def preview(scene: str, layout: str) -> None:
@@ -1531,8 +1577,9 @@ def render(layout: str | None = None, only: str | None = None) -> None:
                         "slow", "-movflags", "+faststart", str(out)], check=True)
         SHOTS.mkdir(exist_ok=True)
         shutil.copy(out, SHOTS / out.name)
-        for scene, t in KEY_FRAMES.items():
-            shutil.copy(frames / f"{int(t * FPS):05d}.png", SHOTS / f"intro2-{name}-{scene}.png")
+        for key, (scene, s) in KEY_FRAMES.items():
+            i = int((SCENES[scene][0] + s) * FPS)
+            shutil.copy(frames / f"{i:05d}.png", SHOTS / f"intro2-{name}-{key}.png")
         print(out, f"{out.stat().st_size / 1e6:.1f} MB, {n} frames", flush=True)
 
 
