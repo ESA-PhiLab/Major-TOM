@@ -1,28 +1,28 @@
-"""Intro animation for Major TOM Climate and Major TOM Core-Weather, version 2: 103.7 s at 30 fps, as a square
-(1080 x 1080, the main version) and a wide (1920 x 1080) MP4 from one code path.
+"""Intro animation for Major TOM Climate and Major TOM Core-Weather, version 2: 128.15 s at 30 fps, as a square
+(1080 x 1080, the main version) and a wide (1920 x 1080) MP4 from one code path, plus a square thumbnail.
 
     logos   SVGs (docs/brand, apps/climate-globe) -> transparent PNGs, rasterised by Chromium     (python-last env)
     prep    release files and one live read -> small arrays in WORK/data                          (miko-torch env)
               ERA5-Monthly climatology_overviews/MM.parquet -> 12 monthly 2 m temperature normals, 4 x 4-cell blocks
               ERA5-Monthly by_cell/ -> monthly 2 m temperature 1940-2025 at Loch Lomond (cell 625U_30L)
               Core-S2L2A metadata + thumbnail + Core-Weather hourly/ -> the Loch Lomond sample of 2022-08-10
-              source.coop CPC-Monthly by_cell/, read three times with pandas + fsspec -> the file's size, the series
-              (the read scene's figures: Polars, docs/evidence/python_cell_read.json)
+              source.coop CPC-Monthly by_cell/ -> the file's size and series (the access slide's figures: Polars,
+              docs/evidence/python_cell_read.json)
               Basemap coastlines (longitude, latitude) for the globe
     shapes  Natural Earth 1:10m land and European lakes around Loch Lomond -> WORK/data/region.npz   (python-last env)
-    clips   app recordings (capture_apps.py) -> WORK/data/clips/<app>-<layout>/%05d.png at 30 fps
+    clips   app recordings (capture_apps.py, from the live Spaces) -> WORK/data/clips/<app>-<layout>/%05d.png, 30 fps
     render  frame(i, layout) -> WORK/frames-<layout>/%05d.png (one process per CPU) -> ffmpeg (H.264, yuv420p)
+    thumbnail  the flag logo, six January normals on six globes, "Two more datasets just dropped." -> WORK/thumbnail-square.png
 
-Scenes, in the order of ORDER (durations, seconds; SCENES adds them up): the flag fills large and centred, cell by
-cell (observations, then the fill), moves into the logo, "Major TOM" and "climate" fade in 7.6; slide 2.5; globe
-zooming into Loch Lomond, where 21 rows of Major TOM cells (majortom/cells.py) fill column by column and cell
-625U_30L is picked out 7.6; slide 2.5; card "Dataset 1 of 2" 4.0; ERA5 temperature normals on the globe, then six
-normals on six globes and the release's variable count 9.0 (drawn 1.2x slower: 0.36 s a month); slide 2.0; monthly
-ERA5 temperature at Loch Lomond 1940-2025 6.0 (1.36x slower); slide 2.0; the Climate Globe app (recording) 11.5;
-card "Dataset 2 of 2" 4.0; a Sentinel-2 image and its hourly weather 8.0; slide 2.5; the Raster Viewer app
-(recording) 11.8; slide 2.5; sources by kind of data, with emojis 5.5; reading one cell's series with Polars 5.9;
-size and access 5.5; end card 3.3. In all 103.7 s. Slides: one phrase in large type (SLIDES), introducing the
-next scene.
+Scenes, in the order of ORDER (durations, seconds; SCENES adds them up): the flag fills, cell by cell, and becomes
+the logo 7.6; the globe zooms into Loch Lomond while two lines ask about weather and climate context 10.5 (1.3x
+slower); slide 3.5; card "Dataset 1 of 2" 3.5; ERA5 temperature normals, then six normals on six globes and the
+variable count 12.0 (0.48 s a month); slide 3.0; monthly ERA5 temperature at Loch Lomond 1940-2025 8.0; slide 3.0;
+the Climate Globe app (recording, 1.5x slower) 17.2; card "Dataset 2 of 2" 3.5; a Sentinel-2 image and its hourly
+weather 10.0; slide 3.5; the Raster Viewer app (recording, 1.5x slower; zooms into the weather charts with an orange
+outline) 19.85; slide 3.5; sources by kind of data, names only 5.5; slide with the measured cell read 4.0; size 6.0;
+end card 4.0. Slides: a phrase in large type (SLIDES), introducing the next scene. Small explanatory text was
+removed for phones: titles 38 pt (T_HEAD), chart labels 26 pt (T_LABEL); the Space links stay.
 
 Every position comes from LAYOUTS (one table per layout), so square and wide share all drawing code.
 
@@ -35,7 +35,8 @@ Usage (from the repository root, through Slurm):
   srun -c 8 --mem=16G /home/miko/miniconda3/envs/python-last/bin/python docs/animations/capture_apps.py
   srun -c 2 --mem=4G /home/miko/miniconda3/envs/miko-torch/bin/python docs/animations/intro_climate_weather.py clips
   srun -c 16 --mem=32G /home/miko/miniconda3/envs/miko-torch/bin/python docs/animations/intro_climate_weather.py render
-  (render square|wide renders one layout; render square 400 one frame; preview globe square one scene, for checking)
+  (render square|wide renders one layout; render square 400 one frame; preview globe square one scene, for checking;
+   thumbnail writes WORK/thumbnail-square.png)
 """
 from __future__ import annotations
 
@@ -65,13 +66,14 @@ SHOTS = REPO / "screenshots"
 FPS = 30
 LOGO_SVG = REPO / "docs" / "brand" / "mt-climate.svg"
 
-ORDER = [("flag", 7.6), ("slide-grid", 2.5), ("grid", 7.6), ("slide-datasets", 2.5), ("card1", 4.0),
-         ("normals", 9.0), ("slide-series", 2.0), ("series", 6.0), ("slide-globe", 2.0), ("globe", 11.5),
-         ("card2", 4.0), ("weather", 8.0), ("slide-raster", 2.5), ("raster", 11.8), ("slide-sources", 2.5),
-         ("sources", 5.5), ("access", 5.9), ("size", 5.5), ("end", 3.3)]           # (scene, duration in s)
-SCENES = {name: (round(end - d, 2), round(end, 2))                                # (start, end), 103.7 s in all
+ORDER = [("flag", 7.6), ("grid", 10.5), ("slide-datasets", 3.5), ("card1", 3.5), ("normals", 12.0),
+         ("slide-series", 3.0), ("series", 8.0), ("slide-globe", 3.0), ("globe", 17.2), ("card2", 3.5),
+         ("weather", 10.0), ("slide-raster", 3.5), ("raster", 19.85), ("slide-sources", 3.5), ("sources", 5.5),
+         ("slide-access", 4.0), ("size", 6.0), ("end", 4.0)]                     # (scene, duration in s)
+SCENES = {name: (round(end - d, 2), round(end, 2))                                # (start, end), 128.15 s in all
           for (name, d), end in zip(ORDER, np.cumsum([d for _, d in ORDER]))}
-STRETCH = {"normals": 9.0 / 7.5, "series": 6.0 / 4.4}   # these scenes' animation runs slower than drawn (s / STRETCH)
+STRETCH = {"grid": 1.3, "normals": 12.0 / 7.5, "series": 8.0 / 4.4, "weather": 1.25}   # animation runs slower (s / STRETCH)
+APP_SLOW = 1.5                                           # app recordings: each stretch of SEGMENTS lasts 1.5x longer
 # Explanatory text stays fully visible for at least 2.5 s (cards 3 s) before its scene fades out.
 FADE = 0.3                                              # through the page colour, at both ends of each scene
 PLACE, CELL, ROW, COL = "Loch Lomond", "625U_30L", 625, -30
@@ -98,24 +100,25 @@ FLAG_BARS = [
 # Text sizes in points (1 pt = 1.39 px at dpi 100). The square is seen about 360 px wide on a phone, a third of its
 # size, so nothing but the licence line is below 16 pt (7 px on the phone).
 T_TITLE, T_SUB, T_BODY, T_SMALL, T_FOOT = 30, 19, 18, 16, 12
+T_HEAD, T_LABEL = 38, 26                       # scene titles; chart ticks and labels (readable on a phone)
 
 # One table per layout: canvas size and every box a scene draws in, in pixels (x, y from the top left).
 LAYOUTS = {
     "square": {
         "size": (1080, 1080), "margin": 48,
         "logo": (90, 400, 900), "logo_sub": 690,
-        "grid_view": (48, 150, 984, 805), "grid_r": 375, "grid_text": (540, 992),
+        "grid_view": (48, 48, 984, 620), "grid_r": 290, "grid_text": (48, 720, 984, 320),
         "card": (540, 470),
         "normals_globe": (540, 535, 345), "normals_month": (540, 965), "normals_bar": (290, 1000, 500),
         "normals_slots": [(212, 345, 140), (540, 345, 140), (868, 345, 140), (212, 735, 140), (540, 735, 140),
                           (868, 735, 140)], "normals_month_six": 975, "normals_total": (540, 1040),
-        "series_chart": (100, 230, 840, 680), "series_note": 1040,
-        "weather_image": (48, 160, 420), "weather_info": (500, 180, 74),
-        "weather_t": (100, 650, 800, 140), "weather_c": (100, 880, 800, 110), "weather_note": 1050,
-        "sources_cols": [["Reanalysis"], ["Satellite", "Rain gauges"]], "sources_box": (48, 165, 984, 820),
-        "sources_note": 1045, "tile_h": 196,
+        "series_chart": (100, 230, 840, 680),
+        "weather_image": (48, 160, 420), "weather_info": (520, 200, 150),
+        "weather_t": (100, 655, 740, 135), "weather_c": (100, 905, 740, 100),
+        "sources_cols": [["Reanalysis", "Satellite", "Rain gauges"]], "sources_box": (48, 165, 984, 820),
+        "sources_pt": (46, 40),
         "code": (48, 160, 984, 300), "access_chart": (100, 540, 900, 300), "access_counts": (48, 960),
-        "size_blocks": [(48, 230), (48, 510)], "size_formats": (48, 790), "size_icon": (790, 190, 200),
+        "size_blocks": [(48, 300), (48, 660)], "size_icon": (790, 230, 200),
         "end_logo": (190, 120, 700), "end_lines": (540, 400, 100), "end_rule": 640, "end_logos": (150, 690),
         "end_credit": (540, 845), "end_foot": 1020,
         "app_window": (125, 150, 815), "app_note": 1003,
@@ -124,18 +127,18 @@ LAYOUTS = {
     "wide": {
         "size": (1920, 1080), "margin": 96,
         "logo": (360, 360, 1200), "logo_sub": 700,
-        "grid_view": (840, 60, 1000, 960), "grid_r": 420, "grid_text": (96, 520),
+        "grid_view": (840, 60, 1000, 960), "grid_r": 420, "grid_text": (60, 240, 760, 600),
         "card": (960, 470),
         "normals_globe": (1320, 560, 440), "normals_month": (96, 640), "normals_bar": (96, 760, 600),
         "normals_slots": [(900, 335, 170), (1280, 335, 170), (1660, 335, 170), (900, 795, 170), (1280, 795, 170),
                           (1660, 795, 170)], "normals_month_six": 640, "normals_total": (96, 760),
-        "series_chart": (130, 200, 1660, 700), "series_note": 1040,
-        "weather_image": (96, 180, 520), "weather_info": (96, 735, 40),
-        "weather_t": (870, 220, 860, 300), "weather_c": (870, 640, 860, 240), "weather_note": 1000,
-        "sources_cols": [["Reanalysis"], ["Satellite"], ["Rain gauges"]], "sources_box": (96, 165, 1728, 820),
-        "sources_note": 1040, "tile_h": 196,
+        "series_chart": (130, 200, 1660, 700),
+        "weather_image": (96, 180, 520), "weather_info": (96, 745, 0),
+        "weather_t": (870, 220, 800, 300), "weather_c": (870, 640, 800, 240),
+        "sources_cols": [["Reanalysis"], ["Satellite"], ["Rain gauges"]], "sources_box": (96, 330, 1728, 600),
+        "sources_pt": (46, 38),
         "code": (96, 180, 900, 300), "access_chart": (1100, 200, 720, 420), "access_counts": (96, 600),
-        "size_blocks": [(96, 300), (1000, 300)], "size_formats": (96, 680), "size_icon": (560, 240, 200),
+        "size_blocks": [(96, 420), (1000, 420)], "size_icon": (620, 330, 200),
         "end_logo": (510, 110, 900), "end_lines": (960, 400, 100), "end_rule": 640, "end_logos": (560, 690),
         "end_credit": (960, 845), "end_foot": 1020,
         "app_window": (213, 160, 840), "app_note": 1030,
@@ -423,12 +426,14 @@ def _lvl(level: float, colour: str) -> str:
     return mix(PAGE, colour, float(np.clip(level, 0, 1)))
 
 
-def _head(ax, title: str, subtitle: str, level: float = 1.0) -> None:
+def _head(ax, title: str, subtitle: str = "", level: float = 1.0) -> None:
+    """Scene title (T_HEAD); the subtitle only where a scene still passes one (scene_access, unused)."""
     from climate_figures import INK, INK_2
 
     m = L["margin"]
-    ax.text(m, 82, title, fontsize=T_TITLE, fontweight="bold", color=_lvl(level, INK), va="baseline")
-    ax.text(m, 124, subtitle, fontsize=T_SUB, color=_lvl(level, INK_2), va="baseline")
+    ax.text(m, 90, title, fontsize=T_HEAD, fontweight="bold", color=_lvl(level, INK), va="baseline")
+    if subtitle:
+        ax.text(m, 136, subtitle, fontsize=T_SUB, color=_lvl(level, INK_2), va="baseline")
 
 
 def _flag(ax, x0: float, y0: float, scale: float, lit: int, level: float = 1.0) -> None:
@@ -771,32 +776,20 @@ def scene_grid(s: float):
             x0, y0 = t[:, 0].max(), t[:, 1].min()                      # leader from the cell's top right corner
             lx, ly = x0 + 120, y0 - 90
             ax.plot([x0, lx], [y0, ly], color=_lvl(settle, INK), linewidth=1.5, zorder=5)
-            ax.text(lx + 6, ly, f"{a.target.name}\nLoch Lomond", fontsize=T_BODY, fontweight="bold",
+            ax.text(lx + 6, ly, f"{a.target.name}\nLoch Lomond", fontsize=T_BODY + 8, fontweight="bold",
                     color=_lvl(settle, INK), va="bottom", zorder=6,
                     bbox=dict(boxstyle="round,pad=0.3", facecolor=_lvl(settle, PAGE), edgecolor="none"))
-    # text
-    level = phase(s, 0.2, 0.8)
-    m = L["margin"]
-    tx, ty = L["grid_text"]
-    if L["size"][0] < 1500:
-        _head(ax, "Major TOM grid", "5,113,745 cells of 10 × 10 km", level)
-        lv = phase(s, 2.7, 3.3)
-        ax.text(m, ty, "Rows are 10 km apart; each row has its own number of columns,", fontsize=T_SMALL,
-                color=_lvl(lv, INK_2))
-        ax.text(m, ty + 28, "so columns shift from row to row.", fontsize=T_SMALL, color=_lvl(lv, INK_2))
-        lv = phase(s, 4.3, 4.8)
-        ax.text(m, ty + 64, "Cell 625U_30L returns in the Core-Weather example.", fontsize=T_SMALL,
-                fontweight="bold", color=_lvl(lv, INK))
-    else:
-        ax.text(tx, ty - 130, "Major TOM grid", fontsize=T_TITLE + 6, fontweight="bold", color=_lvl(level, INK))
-        ax.text(tx, ty - 80, "5,113,745 cells of 10 × 10 km", fontsize=T_SUB, color=_lvl(level, INK_2))
-        lv = phase(s, 2.7, 3.3)
-        for i, line in enumerate(["Rows are 10 km apart; each row", "has its own number of columns,",
-                                  "so columns shift from row to row."]):
-            ax.text(tx, ty + i * 30, line, fontsize=T_SMALL, color=_lvl(lv, INK_2))
-        lv = phase(s, 4.3, 4.8)
-        for i, line in enumerate(["Cell 625U_30L returns in", "the Core-Weather example."]):
-            ax.text(tx, ty + 130 + i * 30, line, fontsize=T_SMALL, fontweight="bold", color=_lvl(lv, INK))
+    # the two lines, one after the other, centred in the text box (x, y, w, h)
+    tx, ty, tw, th = L["grid_text"]
+    px = 72 if L["size"][0] < 1500 else 68
+    for text, level in ((GRID_LINES[0], phase(s, 0.3, 0.7) * (1 - phase(s, 3.9, 4.2))), (GRID_LINES[1], phase(s, 4.3, 4.7))):
+        if level <= 0:
+            continue
+        rows = _balanced(text, int(tw / (0.6 * px)))
+        y = ty + (th - 1.25 * px * len(rows)) / 2
+        for k, row in enumerate(rows):
+            ax.text(tx + tw / 2, y + 1.25 * px * (k + 0.8), row, fontsize=px * 0.72, fontweight="bold", ha="center",
+                    va="baseline", color=_lvl(level, INK))
     return fig
 
 
@@ -811,11 +804,10 @@ def _card(number: int, name: str, what: str, facts: str, s: float):
     scale = 1.6
     _flag(ax, cx - 448 * scale, cy - 230, scale, lit, level=phase(s, 0.0, 0.4))
     level = phase(s, 0.1, 0.6)
-    ax.text(cx, cy, f"Dataset {number} of 2", fontsize=T_SUB, ha="center", color=_lvl(level, INK_2))
-    ax.text(cx, cy + 70, name, fontsize=T_TITLE + 10, fontweight="bold", ha="center", color=_lvl(level, INK))
-    for i, line in enumerate(textwrap.wrap(what, 44 if w < 1500 else 70)):
-        ax.text(cx, cy + 140 + i * 42, line, fontsize=T_SUB + 3, ha="center", color=_lvl(phase(s, 0.2, 0.6), INK))
-    ax.text(cx, cy + 260, facts, fontsize=T_BODY, ha="center", color=_lvl(phase(s, 0.4, 0.7), INK_2))
+    ax.text(cx, cy, f"Dataset {number} of 2", fontsize=30, ha="center", color=_lvl(level, INK_2))
+    ax.text(cx, cy + 90, name, fontsize=46, fontweight="bold", ha="center", color=_lvl(level, INK))
+    for i, line in enumerate(_balanced(what, 40 if w < 1500 else 60)):          # facts: in the post, not here
+        ax.text(cx, cy + 175 + i * 52, line, fontsize=30, ha="center", color=_lvl(phase(s, 0.2, 0.6), INK))
     return fig
 
 
@@ -831,13 +823,22 @@ def scene_card2(s: float):
 
 SLIDE_BIG, SLIDE_SMALL = "big", "small"                  # px of each per layout: LAYOUTS[...]["slide_px"]
 SLIDES = {                                               # phrases by Miko; each introduces the next scene
-    "slide-grid": [("You know the drill.", SLIDE_SMALL), ("Major TOM grid", SLIDE_BIG)],
     "slide-datasets": [("Two more datasets just dropped.", SLIDE_SMALL), ("Climate and Weather.", SLIDE_BIG)],
     "slide-series": [("Every cell with decades of time series", SLIDE_BIG)],
     "slide-globe": [("View it now in the browser app", SLIDE_BIG), ("Climate Globe", SLIDE_SMALL)],
     "slide-raster": [("This one you can also explore in another new app", SLIDE_BIG), ("Raster Viewer", SLIDE_SMALL)],
     "slide-sources": [("Reanalysis, satellite and rain gauges.", SLIDE_BIG), ("Got them all!", SLIDE_SMALL)],
+    "slide-access": [("One cell, 47 years of monthly rain", SLIDE_SMALL), ("{seconds:.2f} s from source.coop", SLIDE_BIG),
+                     ("{requests} HTTP requests, {mb:.1f} MB, with Polars", SLIDE_SMALL)],   # python_cell_read.json
 }
+GRID_LINES = ("Major TOM has a lot of visual data in the Core dataset.",       # over the grid scene, one after the other
+              "But what about Weather and Climate context?")
+
+
+def _balanced(text: str, most: int) -> list[str]:
+    """`text` wrapped to at most `most` characters a line, on as few lines as that allows, with lines of even length."""
+    n = len(textwrap.wrap(text, most))
+    return textwrap.wrap(text, next(c for c in range(1, most + 1) if len(textwrap.wrap(text, c)) == n))
 
 
 def _slide(lines: list[tuple[str, int]], s: float):
@@ -850,10 +851,10 @@ def _slide(lines: list[tuple[str, int]], s: float):
     rows = []
     for text, size in lines:
         px = L["slide_px"][size]                                       # IBM Plex Mono: 0.6 em advance
-        most = int((w - 2 * L["margin"]) / (0.6 * px))                # characters that fit on a line
-        n = len(textwrap.wrap(text, most))
-        width = next(c for c in range(1, most + 1) if len(textwrap.wrap(text, c)) == n)   # balanced lines
-        rows += [(row, px) for row in textwrap.wrap(text, width)]
+        if "{" in text:                                                # figures from the read benchmark
+            r = next(r for r in json.loads(READ_BENCH.read_text())["readers"] if r["reader"] == "polars")
+            text = text.format(seconds=r["remote_median_seconds"], requests=r["requests"], mb=r["bytes"] / 1e6)
+        rows += [(row, px) for row in _balanced(text, int((w - 2 * L["margin"]) / (0.6 * px)))]
     gaps = [0.0] + [0.6 * max(px, prev) if px != prev else 0.0 for (_, prev), (_, px) in zip(rows, rows[1:])]
     y = (h - sum(1.2 * px for _, px in rows) - sum(gaps)) / 2   # top of the block, centred vertically
     for k, ((text, px), gap) in enumerate(zip(rows, gaps)):
@@ -876,14 +877,14 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
 
 
 # The six normals: key, label, dataset, column, factor to the shown unit (2 m temperature is the first, in normals.npz).
-# Labels of at most 21 characters fit the square's 328 px columns; soil water is the top layer (swvl1, 0-7 cm),
-# cloud cover the total (tcc).
-SIX = [("t2m", "2 m temperature, ERA5", None, None, None),
-       ("precip", "Precipitation, IMERG", "IMERG-Monthly", "imerg_precip_mean", 24.0),          # mm/h -> mm/day
-       ("pm25", "Surface PM2.5, CAMS", "CAMS-Monthly", "cams_pm2p5_mean", 1e9),                # kg m-3 -> ug m-3
-       ("snow", "Snow cover, ERA5-Land", "ERA5Land-Monthly", "era5land_snowc_mean", 1.0),       # %
-       ("soil", "Soil water, ERA5-Land", "ERA5Land-Monthly", "era5land_swvl1_mean", 1.0),   # m3 m-3
-       ("cloud", "Cloud cover, ERA5", "ERA5-Monthly", "era5_tcc_mean", 100.0)]            # 0-1 -> %
+# Labels of at most 13 characters fit the square's 328 px columns at T_LABEL; soil water is the top layer
+# (swvl1, 0-7 cm), cloud cover the total (tcc).
+SIX = [("t2m", "Temperature", None, None, None),
+       ("precip", "Precipitation", "IMERG-Monthly", "imerg_precip_mean", 24.0),          # mm/h -> mm/day
+       ("pm25", "PM2.5", "CAMS-Monthly", "cams_pm2p5_mean", 1e9),                # kg m-3 -> ug m-3
+       ("snow", "Snow cover", "ERA5Land-Monthly", "era5land_snowc_mean", 1.0),       # %
+       ("soil", "Soil water", "ERA5Land-Monthly", "era5land_swvl1_mean", 1.0),   # m3 m-3
+       ("cloud", "Cloud cover", "ERA5-Monthly", "era5_tcc_mean", 100.0)]            # 0-1 -> %
 
 
 def _six_scales() -> dict:
@@ -965,9 +966,9 @@ def scene_normals(s: float):
     shrink = ease((s - 1.8) / 0.7)
     one, many = 1 - phase(s, 1.8, 2.2), phase(s, 2.2, 2.6)
     if one > 0:
-        _head(ax, "2 m air temperature, ERA5", "Monthly normal 1991–2020, Major TOM Climate (ERA5-Monthly)", one)
+        _head(ax, "Temperature normals 1991–2020", level=one)
     if many > 0:
-        _head(ax, "Monthly normals 1991–2020", "Six of the variables in Major TOM Climate", many)
+        _head(ax, "Monthly normals 1991–2020", level=many)
     # globes: the first moves from the big position into its slot; the other five fade in
     bx, by, br_ = L["normals_globe"]
     slots = L["normals_slots"]
@@ -984,33 +985,32 @@ def scene_normals(s: float):
         _globe(ax, centre, rgb_for(key), lon0=lon0, level=level)
         lv = phase(s, 2.3 + 0.08 * k, 2.8 + 0.08 * k)
         if lv > 0:
-            ax.text(sx, sy - sr - 16, label, fontsize=T_SMALL, fontweight="bold", ha="center", color=_lvl(lv, INK))
+            ax.text(sx, sy - sr - 18, label, fontsize=T_LABEL, fontweight="bold", ha="center", color=_lvl(lv, INK))
     # month, shared
     month = MONTHS[m1 if frac > 0.5 else m0]
     x, y = L["normals_month"]
     if not wide:                                                       # square: below the big globe, then the grid
         y = y + (L["normals_month_six"] - y) * shrink
-    ax.text(x, y, month, fontsize=T_TITLE + 6, fontweight="bold", ha="left" if wide else "center", color=INK)
+    ax.text(x, y, month, fontsize=T_HEAD + 4, fontweight="bold", ha="left" if wide else "center", color=INK)
     bar = 1 - phase(s, 1.6, 2.0)                                      # the temperature scale goes with the big globe
     if bar > 0:
         cbx, cby, cbw = L["normals_bar"]
         ticks = [-40, -20, 0, 20, 40]
         colour_bar(fig, [cbx / W, 1 - (cby + 16) / H, cbw / W, 16 / H], COLD_HOT, _temperature_norm(), ticks,
-                   [f"{v:+d}".replace("+0", "0") for v in ticks], "°C", size=T_SMALL)
+                   [f"{v:+d}".replace("+0", "0") for v in ticks], "°C", size=T_LABEL)
         if bar < 1:                                                   # fade: cover with the page colour
             from climate_figures import PAGE
             from matplotlib.patches import Rectangle
-            ax.add_patch(Rectangle((cbx - 30, cby - 4), cbw + 60, 70, facecolor=PAGE, alpha=1 - bar, zorder=10))
-    if wide and one > 0:
-        ax.text(x, y + 50, "Normals: the mean of each calendar", fontsize=T_BODY, color=_lvl(one, INK_2))
-        ax.text(x, y + 82, "month over 30 years, per cell", fontsize=T_BODY, color=_lvl(one, INK_2))
+            ax.add_patch(Rectangle((cbx - 30, cby - 4), cbw + 60, 100, facecolor=PAGE, alpha=1 - bar, zorder=10))
     # the total, counting up
     lv = phase(s, 3.6, 3.9)
     if lv > 0:
         total = sum(a.variables.values())
         n = int(round(ease((s - 3.6) / 0.6) * total))
         tx, ty = L["normals_total"]
-        ax.text(tx, ty, f"{n} variables in {len(a.variables)} datasets", fontsize=T_BODY + 4, fontweight="bold",
+        sep = "\n" if wide else " "                                    # wide: two lines, clear of the globes
+        ax.text(tx, ty, f"{n} variables{sep}in {len(a.variables)} datasets", fontsize=T_HEAD - 4, fontweight="bold",
+                linespacing=1.3,
                 ha="left" if wide else "center", color=_lvl(lv, INK))
     return fig
 
@@ -1024,9 +1024,9 @@ def _chart_style(p, title: str | None = None) -> None:
     p.spines["bottom"].set_color("#c3c2b7")
     p.grid(axis="y", color="#e1e0d9", linewidth=0.8)
     p.set_axisbelow(True)
-    p.tick_params(colors=INK_2, labelsize=T_SMALL, length=0, pad=8)
+    p.tick_params(colors=INK_2, labelsize=T_LABEL, length=0, pad=10)
     if title:
-        p.set_title(title, fontsize=T_BODY, color=INK, loc="left", fontweight="bold", pad=14)
+        p.set_title(title, fontsize=T_LABEL, color=INK, loc="left", fontweight="bold", pad=16)
 
 
 def scene_series(s: float):
@@ -1037,7 +1037,7 @@ def scene_series(s: float):
     fig, ax = _canvas()
     t = a.series
     first, last = int(t.year.min()), int(t.year.max())
-    _head(ax, "2 m air temperature, ERA5", f"{PLACE} (cell {CELL}), every month {first}–{last}")
+    _head(ax, f"Air temperature, {PLACE}")
     v = t.era5_t2m.to_numpy()
     mean12 = pd.Series(v).rolling(12, center=True).mean().to_numpy()
     n = len(v)
@@ -1056,14 +1056,12 @@ def scene_series(s: float):
     p.set_ylim(np.floor(lo) - 1, np.ceil(hi) + 1)
     p.set_xticks(range(1940, last + 1, 20))
     if k >= n - 1:                                                     # direct labels once complete
-        p.text(last + 1.2, mean12[np.isfinite(mean12)][-1], "12-month\nmean", fontsize=T_SMALL, color=INK,
+        p.text(last + 1.2, mean12[np.isfinite(mean12)][-1], "12-month\nmean", fontsize=T_LABEL, color=INK,
                va="center")
-        p.text(last + 1.2, np.nanmax(v[-36:]), "monthly", fontsize=T_SMALL, color=INK_2, va="center")
+        p.text(last + 1.2, np.nanmax(v[-36:]), "monthly", fontsize=T_LABEL, color=INK_2, va="center")
     cx, cy, cw, _ = L["series_chart"]
     ax.text(cx + cw, cy - 22, str(int(t.year[k])), fontsize=T_TITLE, fontweight="bold", ha="right", color=INK_2,
             va="baseline")
-    ax.text(L["margin"], L["series_note"], f"{n:,} months of one cell, read from one by_cell/ Parquet file",
-            fontsize=T_SMALL, color=INK_2)
     return fig
 
 
@@ -1082,36 +1080,32 @@ def scene_weather(s: float):
 
     a = ASSETS
     fig, ax = _canvas()
-    _head(ax, f"{PLACE}, {a.sample['acquired'][:10]}", "One Core image and the weather around it")
+    _head(ax, f"{PLACE}, {a.sample['acquired'][:10]}")
     x, y, size = L["weather_image"]
     _image(ax, a.thumb, x, y, size, alpha=phase(s, 0.0, 0.6))
     ix, iy, step = L["weather_info"]
     wide = L["size"][0] >= 1500
-    info = [("Image", "Sentinel-2 L2A (Core-S2L2A)"), ("Acquired", f"{a.sample['acquired']} UTC"),
-            ("Cell", f"{a.sample['cell']}, 10 × 10 km"), ("Cloud cover", f"{a.sample['cloud_cover']:.1f} % (Sentinel-2)")]
-    for i, (k, v) in enumerate(info):
+    info = [("Sentinel-2", "Core image"), (f"{a.sample['acquired'][11:16]} UTC", "acquired")]
+    for i, (v, k) in enumerate(info):
         lv = phase(s, 0.4 + 0.15 * i, 0.9 + 0.15 * i)
-        if wide:
-            cx, cy = ix + (i % 2) * 380, iy + (i // 2) * 2 * step
-        else:
-            cx, cy = ix, iy + i * step * 1.25
-        ax.text(cx, cy, k, fontsize=T_SMALL, color=_lvl(lv, INK_2), va="top")
-        ax.text(cx, cy + 28, v, fontsize=T_BODY if not wide else T_SMALL, color=_lvl(lv, INK), va="top")
+        cx, cy = (ix + i * 300, iy) if wide else (ix, iy + i * step)
+        ax.text(cx, cy, v, fontsize=T_HEAD - 4, fontweight="bold", color=_lvl(lv, INK), va="top")
+        ax.text(cx, cy + 56, k, fontsize=T_LABEL, color=_lvl(lv, INK_2), va="top")
     h = a.hourly
     until = -24 + float(np.clip((s - 1.4) / 4.0, 0, 1)) * 48          # hours drawn so far
     shown = h[h.index <= until]
     t_ax = _axes(fig, L["weather_t"])
-    _chart_style(t_ax, "Hourly 2 m temperature, °C")
+    _chart_style(t_ax, "Temperature, °C")
     for col, key in (("era5_t2m", "ERA5"), ("era5land_t2m", "ERA5-Land")):
         t_ax.plot(shown.index, shown[col] - 273.15, color=COLOUR[key], linewidth=2.4)
     temps = np.r_[h.era5_t2m, h.era5land_t2m] - 273.15
     t_ax.set_ylim(np.floor(np.nanmin(temps)) - 1, np.ceil(np.nanmax(temps)) + 1)
     c_ax = _axes(fig, L["weather_c"])
-    _chart_style(c_ax, "Hourly total cloud cover, ERA5, %")
+    _chart_style(c_ax, "Cloud cover, %")
     c_ax.fill_between(shown.index, shown.era5_tcc * 100, color=mix_page(COLOUR["ERA5"], 0.55), linewidth=0, step="mid")
     c_ax.step(shown.index, shown.era5_tcc * 100, color=COLOUR["ERA5"], linewidth=2, where="mid")
     c_ax.set_ylim(0, 105)
-    c_ax.set_yticks([0, 50, 100])
+    c_ax.set_yticks([0, 50, 100] if wide else [0, 100])            # square: two ticks fit the 100 px chart
     for p in (t_ax, c_ax):
         p.set_xlim(-24.5, 24.5)
         p.set_xticks([-24, -12, 0, 12, 24], ["−24 h", "−12 h", "image", "+12 h", "+24 h"])
@@ -1125,11 +1119,7 @@ def scene_weather(s: float):
             ys = {("ERA5" if end_e >= end_l else "ERA5-Land"): hi_ + gap / 2,
                   ("ERA5-Land" if end_e >= end_l else "ERA5"): lo_ - gap / 2}
         for key, yv in ys.items():
-            t_ax.text(25.3, yv, key, fontsize=T_SMALL, color=INK_2, va="center")
-    lv = phase(s, 4.7, 5.2)
-    if lv > 0:
-        ax.text(L["margin"], L["weather_note"], "No precipitation in these 48 hours (ERA5, IMERG).",
-                fontsize=T_SMALL, color=_lvl(lv, INK_2))
+            t_ax.text(25.3, yv, key, fontsize=T_LABEL, color=INK_2, va="center")
     return fig
 
 
@@ -1188,50 +1178,31 @@ def _quantities(ax, items, x: float, y: float, width: float, size: float, colour
 
 
 def scene_sources(s: float):
-    from climate_figures import INK, INK_2, INK_MUTED
-    from matplotlib.patches import FancyBboxPatch
+    """The three kinds of data, each with its emoji, and the names of its sources, fading in one by one."""
+    from climate_figures import INK, INK_2
     from style import ease
 
     fig, ax = _canvas()
-    _head(ax, "Sources", "Each main quantity from more than one kind of data")
-    bx, by, bw, bh = L["sources_box"]
+    _head(ax, "Sources")
+    bx, by, bw, _ = L["sources_box"]
     columns = L["sources_cols"]
-    gap = 24
-    cw = (bw - gap * (len(columns) - 1)) / len(columns)
-    th = L["tile_h"]
+    g_pt, n_pt = L["sources_pt"]                                       # group and source names, pt
+    cw = bw / len(columns)
     k = 0
     for c, groups in enumerate(columns):
-        x = bx + c * (cw + gap)
-        y = by
+        x, y = bx + c * cw, by + 60
         for group in groups:
-            icon, about, tiles = SOURCES[group]
+            icon, _about, tiles = SOURCES[group]
             lv = ease((s - 0.3 - 0.3 * k) / 0.5)
-            gx = x + _emoji(ax, icon, x, y + 24, T_BODY + 2, lv)
-            ax.text(gx, y + 24, group, fontsize=T_BODY + 2, fontweight="bold", color=_lvl(lv, INK), va="baseline")
-            ax.text(x, y + 54, about, fontsize=T_SMALL, color=_lvl(lv, INK_2), va="baseline")
-            y += 72
-            for name, producer, grid, items, used in tiles:
+            gx = x + _emoji(ax, icon, x, y, g_pt, lv)
+            ax.text(gx, y, group, fontsize=g_pt, fontweight="bold", color=_lvl(lv, INK), va="baseline")
+            y += g_pt * 1.39 * 1.5                                    # px per pt at dpi 100 is 1.39
+            for name, *_rest in tiles:
                 u = ease((s - 0.3 - 0.3 * k) / 0.5)
                 k += 1
-                dy = 18 * (1 - u)
-                ax.add_patch(FancyBboxPatch((x, y + dy), cw, th - 14, boxstyle="round,pad=0,rounding_size=10",
-                                            facecolor=_lvl(u, "#f1f0ec"), edgecolor=_lvl(u, "#dddbd5"), zorder=1))
-                ty = y + dy + 34
-                ax.text(x + 18, ty, name, fontsize=T_BODY + 2, fontweight="bold", color=_lvl(u, INK), va="baseline")
-                ax.text(x + cw - 18, ty, producer, fontsize=T_SMALL, color=_lvl(u, INK_2), ha="right", va="baseline")
-                ax.text(x + 18, ty + 34, grid, fontsize=T_SMALL, color=_lvl(u, INK), va="baseline")
-                _quantities(ax, items, x + 18, ty + 72, cw - 36, T_SMALL, _lvl(u, INK_2), u)
-                ax.text(x + 18, ty + 136, used, fontsize=T_SMALL - 2, color=_lvl(u, INK_MUTED),
-                        va="baseline")
-                y += th
-            y += 10
-    lv = ease((s - 0.3 - 0.3 * k) / 0.5)
-    note = "Precipitation from gauges (CPC), satellites (IMERG) and reanalysis (ERA5, ERA5-Land): compare or choose " \
-           "per region."
-    lines = textwrap.wrap(note, 140 if L["size"][0] >= 1500 else 70)
-    for j, line in enumerate(lines):
-        ax.text(L["margin"], L["sources_note"] - 28 * (len(lines) - 1 - j), line, fontsize=T_SMALL,
-                color=_lvl(lv, INK_2))
+                ax.text(x + 8, y + 12 * (1 - u), name, fontsize=n_pt, color=_lvl(u, INK_2), va="baseline")
+                y += n_pt * 1.39 * 1.25
+            y += n_pt * 1.39 * 0.9
     return fig
 
 
@@ -1298,13 +1269,13 @@ def scene_access(s: float):
 
 def scene_size(s: float):
     """The two datasets' sizes, counting up (the Major TOM Climate icon beside its number; Core-Weather has no
-    mark of its own), then three lines on how they are read, each with an emoji."""
+    mark of its own)."""
     from climate_figures import INK, INK_2
     from style import ease, phase
 
     acc = ASSETS.access
     fig, ax = _canvas()
-    _head(ax, "Size and access", "Both datasets on source.coop", phase(s, 0.0, 0.4))
+    _head(ax, "Size on source.coop", level=phase(s, 0.0, 0.4))
     climate_tb = sum(acc["climate_gb"].values()) / 1000
     blocks = [("Major TOM Climate", f"{{:.2f}} TB", climate_tb, "6 datasets, 1940–2025"),
               ("Major TOM Core-Weather", f"{{:.1f}} GB", acc["weather_gb"], "5,961,727 Core samples, 2015–2024")]
@@ -1312,19 +1283,13 @@ def scene_size(s: float):
         bx, by = L["size_blocks"][i]
         lv = phase(s, 0.3 + 0.5 * i, 0.8 + 0.5 * i)
         u = ease((s - 0.3 - 0.5 * i) / 1.4)                           # count up over 1.4 s
-        ax.text(bx, by, name, fontsize=T_BODY + 2, fontweight="bold", color=_lvl(lv, INK), va="baseline")
-        ax.text(bx, by + 96, fmt.format(u * value), fontsize=T_TITLE + 34, fontweight="bold", color=_lvl(lv, INK),
+        ax.text(bx, by, name, fontsize=T_HEAD - 6, fontweight="bold", color=_lvl(lv, INK), va="baseline")
+        ax.text(bx, by + 112, fmt.format(u * value), fontsize=T_TITLE + 40, fontweight="bold", color=_lvl(lv, INK),
                 va="baseline")
-        ax.text(bx, by + 142, what, fontsize=T_BODY, color=_lvl(lv, INK_2), va="baseline")
+        ax.text(bx, by + 172, what, fontsize=T_LABEL, color=_lvl(lv, INK_2), va="baseline")
         if i == 0:
             ix, iy, ih = L["size_icon"]
             _image(ax, ASSETS.climate_icon, ix, iy, ih, alpha=lv)
-    fx, fy = L["size_formats"]
-    for j, (key, line) in enumerate([("parquet", "Parquet"), ("https", "HTTPS range reads, no account needed"),
-                                     ("python", "Polars or pandas in Python, hyparquet in the browser")]):
-        lv = phase(s, 1.8 + 0.25 * j, 2.3 + 0.25 * j)
-        x = fx + _emoji(ax, key, fx, fy + j * 58, T_SUB + 1, lv)
-        ax.text(x, fy + j * 58, line, fontsize=T_SUB + 1, color=_lvl(lv, INK), va="baseline")
     return fig
 
 
@@ -1381,7 +1346,7 @@ SEGMENTS = {
               ("click cell", -0.6, "click series", -0.6, 2.8), ("click series", -0.6, "series shown", 1.6, 3.0)],
     "raster": [("first view", -0.3, "fly", 0.0, 1.5), ("fly", 0.0, "fly", 3.2, 2.4),
                ("fly", 3.2, "click cell", -0.6, 0.6), ("click cell", -0.6, "scroll to weather", -0.5, 4.0),
-               ("scroll to weather", -0.5, "end", -0.3, 3.0)],
+               ("scroll to weather", -0.5, "weather box", 0.0, 1.5), ("weather box", 0.0, "end", -0.3, 3.0)],
 }
 APPS = {
     "globe": ("Major TOM Climate Globe", "Reads the Parquet files on source.coop in the browser, with HTTP range "
@@ -1389,7 +1354,9 @@ APPS = {
     "raster": ("Major TOM Raster Viewer", "Reads Major TOM Core on Hugging Face and Core-Weather on source.coop in "
                "the browser  ·  huggingface.co/spaces/Major-TOM/Raster-Viewer"),
 }
-CLIP_LENGTH = {app: sum(seg[-1] for seg in segs) for app, segs in SEGMENTS.items()}       # 11.2 s, 11.5 s
+CLIP_LENGTH = {app: APP_SLOW * sum(seg[-1] for seg in segs) for app, segs in SEGMENTS.items()}   # 16.8 s, 19.5 s
+ZOOM = 0.8                                               # s: the raster view easing into the weather charts
+ORANGE = "#f15a24"                                       # Major TOM orange: the outline around the charts
 CLIP_FRAMES: dict[Path, int] = {}                       # frame count per clip folder, per worker
 POINTER = np.array([(0, 0), (0, 17), (4.2, 13.2), (7.2, 20), (10, 18.8), (7.1, 12.1), (12.5, 12.1)])  # px at 1x
 
@@ -1407,15 +1374,15 @@ def clips() -> None:
             print(app, layout, len(list(out.glob("*.png"))), "frames", flush=True)
 
 
-def _clip_timeline(app: str, layout: str) -> tuple[list[tuple[float, float, float, float]], list[tuple]]:
-    """The stretches as (output start, output end, source start, source end) and the clicks as
-    (output time, x, y in recording px), from the recording's step log."""
+def _clip_timeline(app: str, layout: str) -> tuple[list[tuple[float, float, float, float]], list[tuple], list[tuple]]:
+    """The stretches as (output start, output end, source start, source end), the clicks as (output time, x, y in
+    recording px) and the logged boxes as (output time, x, y, w, h), from the recording's step log."""
     log = json.loads((DATA / f"app-{app}-{layout}.json").read_text())["steps"]
     when = {step["step"]: step["t"] for step in log}
     stretches, t = [], 0.0
     for a, da, b, db, length in SEGMENTS[app]:
-        stretches.append((t, t + length, when[a] + da, when[b] + db))
-        t += length
+        stretches.append((t, t + APP_SLOW * length, when[a] + da, when[b] + db))
+        t += APP_SLOW * length
 
     def out_time(src: float) -> float | None:
         for o0, o1, s0, s1 in stretches:
@@ -1423,8 +1390,9 @@ def _clip_timeline(app: str, layout: str) -> tuple[list[tuple[float, float, floa
                 return o0 + (src - s0) / (s1 - s0) * (o1 - o0)
         return None
 
-    clicks = [(out_time(step["t"]), step["x"], step["y"]) for step in log if "x" in step]
-    return stretches, [c for c in clicks if c[0] is not None]
+    clicks = [(out_time(step["t"]), step["x"], step["y"]) for step in log if "x" in step and "w" not in step]
+    boxes = [(out_time(step["t"]), step["x"], step["y"], step["w"], step["h"]) for step in log if "w" in step]
+    return stretches, [c for c in clicks if c[0] is not None], [b for b in boxes if b[0] is not None]
 
 
 def _pointer(s: float, clicks: list[tuple], start: tuple[float, float]) -> tuple[float, float, float]:
@@ -1448,13 +1416,14 @@ def _pointer(s: float, clicks: list[tuple], start: tuple[float, float]) -> tuple
 
 
 def _app_scene(app: str, s: float):
-    from climate_figures import INK_2
+    from climate_figures import INK, INK_2
     from matplotlib.patches import Circle, FancyBboxPatch, Polygon
     from PIL import Image
+    from style import ease, mix
 
     layout = "wide" if L["size"][0] >= 1500 else "square"
     title, note = APPS[app]
-    stretches, clicks = _clip_timeline(app, layout)
+    stretches, clicks, boxes = _clip_timeline(app, layout)
     o0, o1, s0, s1 = next((st for st in stretches if st[0] <= s < st[1]), stretches[-1])
     src = s0 + np.clip((s - o0) / (o1 - o0), 0, 1) * (s1 - s0)
     frames = DATA / "clips" / f"{app}-{layout}"
@@ -1464,13 +1433,33 @@ def _app_scene(app: str, s: float):
     img = np.asarray(Image.open(frames / f"{k:05d}.png").convert("RGB"))
 
     fig, ax = _canvas()
-    _head(ax, title, "Static web page, no server")
+    ax.text(L["margin"], 70, title, fontsize=T_TITLE, fontweight="bold", color=INK, va="baseline")
+    ax.text(L["margin"], 122, "Static web page, no server", fontsize=T_TITLE - 4, color=INK_2, va="baseline")
     x, y, h = L["app_window"]
     scale = h / img.shape[0]
     w = img.shape[1] * scale
     ax.add_patch(FancyBboxPatch((x - 1, y - 1), w + 2, h + 2, boxstyle="round,pad=0,rounding_size=6",
                                 facecolor="none", edgecolor="#c3c2b7", linewidth=1.2, zorder=4))
-    ax.imshow(img, extent=(x, x + w, y + h, y), interpolation="antialiased", zorder=3)
+    # the part of the recording shown: all of it, then (from a logged box) easing into the box, padded to the
+    # window's shape; an orange outline marks the box
+    ih, iw = img.shape[:2]
+    view, u = np.array([0.0, 0.0, iw, ih]), 0.0
+    if boxes and s > boxes[0][0]:
+        t_box, bx, by, bw, bh = boxes[0]
+        u = ease((s - t_box) / ZOOM)
+        th = max(bh + 48, (bw + 48) * ih / iw)
+        tw = th * iw / ih
+        target = [np.clip(bx + bw / 2 - tw / 2, 0, iw - tw), np.clip(by + bh / 2 - th / 2, 0, ih - th), tw, th]
+        view = (1 - u) * view + u * np.array(target)
+    vx, vy, vw, vh = view
+    crop = img[int(vy):int(np.ceil(vy + vh)), int(vx):int(np.ceil(vx + vw))]
+    ax.imshow(crop, extent=(x, x + w, y + h, y), interpolation="antialiased", zorder=3)
+    if u > 0:
+        k = w / vw
+        ax.add_patch(FancyBboxPatch((x + (bx - 10 - vx) * k, y + (by - 10 - vy) * k), (bw + 20) * k, (bh + 20) * k,
+                                    boxstyle="round,pad=0,rounding_size=10", facecolor="none",
+                                    edgecolor=mix(ORANGE, "#ffffff", 1 - u), linewidth=3.5, zorder=5))
+        return _app_frame(ax, fig, note)                              # no pointer while zoomed
     px, py, since = _pointer(s, clicks, (img.shape[1] * 0.62, img.shape[0] * 0.6))
     if since < 0.5:                                                   # a ring at the click, growing and fading
         ax.add_patch(Circle((x + px * scale, y + py * scale), (10 + 50 * since) * scale, facecolor="none",
@@ -1478,10 +1467,14 @@ def _app_scene(app: str, s: float):
     size = 1.6 * scale / 0.84                                         # the pointer at about 1.6x its usual size
     ax.add_patch(Polygon(np.c_[x + px * scale + POINTER[:, 0] * size, y + py * scale + POINTER[:, 1] * size],
                          closed=True, facecolor="#111111", edgecolor="white", linewidth=1.4, zorder=6))
-    what, link = note.split("  ·  ")                                   # the Space link on a line of its own
-    lines = textwrap.wrap(what, 140 if layout == "wide" else 74) + [link]
-    for j, line in enumerate(lines):
-        ax.text(L["margin"], L["app_note"] + 28 * j, line, fontsize=T_SMALL, color=INK_2, va="baseline")
+    return _app_frame(ax, fig, note)
+
+
+def _app_frame(ax, fig, note: str):
+    """The Space link under the app window (only the link: the rest of the note is too small to read)."""
+    from climate_figures import INK_2
+
+    ax.text(L["margin"], L["app_note"] + 20, note.split("  ·  ")[-1], fontsize=T_SUB + 3, color=INK_2, va="baseline")
     return fig
 
 
@@ -1532,10 +1525,43 @@ def frame(job: tuple[int, str]) -> Path:
 
 KEY_FRAMES = {"flag-fill": ("flag", 1.2), "flag-centre": ("flag", 2.55), "flag": ("flag", 7.1),
               "grid-zoom": ("grid", 1.5), "card1": ("card1", 2.4), "normals": ("normals", 1.7),
-              "normals-six": ("normals", 8.5), "card2": ("card2", 2.9)}   # (scene, s into it); the other scenes and slides: 0.4 s
+              "normals-six": ("normals", 11.0), "card2": ("card2", 2.9)}   # (scene, s into it); the other scenes and slides: 0.4 s
 KEY_FRAMES.update({name: (name, d - 0.4) for name, d in ORDER if name not in KEY_FRAMES and name != "flag"})
 KEY_FRAMES["end"] = ("end", ORDER[-1][1] - 0.2)
 
+
+
+def thumbnail(month: int = 0) -> None:
+    """The LinkedIn thumbnail, square: the logo with its flag, the six normals globes (one month) and the headline
+    -> WORK/thumbnail-square.png."""
+    import matplotlib.pyplot as plt
+    from climate_figures import INK, PAGE
+    from matplotlib.colors import to_rgb
+
+    global ASSETS
+    _setup()
+    ASSETS = Assets()
+    L.clear()
+    L.update(LAYOUTS["square"])
+    fig, ax = _canvas()
+    for row, y in (("Two more datasets", 910), ("just dropped.", 1015)):
+        ax.text(540, y, row, fontsize=88 * 0.72, fontweight="bold", ha="center", va="baseline", color=INK)
+    empty = np.array(to_rgb("#cfcdc6"))
+    for k, (key, *_rest) in enumerate(SIX):
+        cmap, norm = ASSETS.scales[key]
+        v = ASSETS.six[key][month]
+
+        def rgb_of(br, bc, row, col, v=v, cmap=cmap, norm=norm):
+            x = v[br, bc]
+            out = cmap(norm(np.clip(np.nan_to_num(x, nan=norm.vmin), norm.vmin, norm.vmax)))[..., :3]
+            out[~np.isfinite(x)] = empty
+            return out
+        _globe(ax, (212 + 328 * (k % 3), 375 + 270 * (k // 3), 125), rgb_of, lon0=-10)
+    _logo(ax, 230, 40, 620)
+    out = WORK / "thumbnail-square.png"
+    fig.savefig(out, dpi=100, facecolor=PAGE)
+    plt.close(fig)
+    print(out, flush=True)
 
 def preview(scene: str, layout: str) -> None:
     """One scene of one layout as its own MP4 (WORK/preview-<scene>-<layout>.mp4), for checking before a render."""
@@ -1586,4 +1612,4 @@ def render(layout: str | None = None, only: str | None = None) -> None:
 if __name__ == "__main__":
     what = sys.argv[1]
     {"logos": logos, "shapes": shapes, "emojis": emojis, "six": six, "prep": prep, "clips": clips,
-     "preview": lambda: preview(*sys.argv[2:4]), "render": lambda: render(*sys.argv[2:4])}[what]()
+     "preview": lambda: preview(*sys.argv[2:4]), "thumbnail": thumbnail, "render": lambda: render(*sys.argv[2:4])}[what]()

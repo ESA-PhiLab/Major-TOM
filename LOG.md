@@ -1,5 +1,6 @@
 # Log
 
+- 2026-12-01 Intro animation: slower (128.15 s), grid opening with two lines, small text removed for phones, access as a slide, new app recordings, Raster Viewer zoom into the weather charts; square thumbnail
 - 2026-12-01 apps README: variable themes and descriptions (build, checks, review); app READMEs list variables.json and more.js
 - 2026-12-01 Raster Viewer: dataset rows in coverage colours with sample counts; daily temperature min-max band; any of 287 Core-Weather variables addable from a dialog
 - 2026-12-01 Climate Globe: "Select dataset" / "Select variable · N in <dataset>" headings; variable button reads "Change"

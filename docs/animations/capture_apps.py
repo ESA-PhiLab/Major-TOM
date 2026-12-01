@@ -4,7 +4,10 @@
       public Space page (static, *.static.hf.space) in headless Chromium (Playwright, software WebGL, as the app tests)
         -> scripted steps: wait for the first view, fly to Loch Lomond, click the cell, wait for what the click loads
         -> Playwright's video of the page (.webm) + steps.json: each step's time from page creation and, for clicks,
-           its screen position (headless video has no pointer; the animation draws one there)
+           its screen position (headless video has no pointer; the animation draws one there), in page px
+      raster: its last steps scroll the weather panel to the top and log the charts' box ("weather box"), which the
+        animation zooms into (about 1.2x: the recording stays sharp; Playwright's video does not record above
+        device scale 1, it pads the frame instead)
       -> DATA/app-<app>-<layout>.webm, DATA/app-<app>-<layout>.json
 
     The apps read the published data live (source.coop, Hugging Face), so waits in the video are real load times.
@@ -116,10 +119,13 @@ def raster(page: Page, steps: Steps) -> None:
                            timeout=120_000)
     steps.mark("weather shown")
     page.wait_for_timeout(2500)
-    # thumbnail to the top of the panel: it stays in view, the weather charts come up below it
-    page.evaluate("document.getElementById('thumb').scrollIntoView({behavior: 'smooth', block: 'start'})")
+    # the weather panel to the top of the side panel, then the box of its hourly and daily charts (page px)
+    page.evaluate("document.getElementById('weather').scrollIntoView({behavior: 'smooth', block: 'start'})")
     steps.mark("scroll to weather")
-    page.wait_for_timeout(3000)
+    page.wait_for_timeout(1500)
+    a, b = page.locator("#wx-hourly").bounding_box(), page.locator("#wx-daily").bounding_box()
+    steps.mark("weather box", x=a["x"], y=a["y"], w=max(a["width"], b["width"]), h=b["y"] + b["height"] - a["y"])
+    page.wait_for_timeout(4500)
     steps.mark("end")
 
 
