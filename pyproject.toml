@@ -29,7 +29,8 @@ embed = ["majortom[torch]", "timm", "torchgeo", "open-clip-torch", "transformers
 viz = ["matplotlib"]
 build = ["pystac-client", "planetary-computer", "requests"]   # first version; WS5 decision gate still open
 gee = ["earthengine-api>=1.7"]                                 # majortom.build archive "earth-engine"
-climate = ["xarray", "zarr", "gcsfs", "cdsapi"]               # majortom.climate (ARCO-ERA5; Climate Data Store)
+climate = ["xarray", "zarr", "gcsfs", "cdsapi",               # majortom.climate (ARCO-ERA5; Climate Data Store)
+           "earthengine-api>=1.7", "requests"]                 # Sentinel-5P and IMERG (Earth Engine); CPC files
 release = ["rumi-eo>=0.26",                                  # majortom.release; rumi pins its geozl (GPL-3.0)
            "taco-eo[writer]>=0.14",                            # TACO containers, partitions, TACOCAT
            "rasterio>=1.5; python_version >= '3.12'",          # GDAL >= 3.11 for INTERLEAVE=TILE (docs/RELEASE.md 3)

@@ -1,6 +1,6 @@
 > **CLAUDE-GENERATED DOCUMENT** — automated LLM-generated content. Verify before relying on it.
 
-> **Review status:** draft for review, 2026-10-30.
+> **Review status:** reviewed (Miko, 2026-12-01).
 
 # majortom.climate
 
@@ -29,9 +29,10 @@ global source fields (latitude/longitude grids)
 |---|---|
 | `sources.py` | each source: where it lives, its grid, variables, units, how it is read |
 | `era5_catalogue.py` | the ERA5 variables kept for Core-Weather, ERA5-Monthly and the static table |
-| `readers/` | `zarr` (ARCO-ERA5), `edh` (Earth Data Hub, ERA5-Land hourly), `queue` (Climate / Atmosphere Data Store), `files` (CPC, IMERG), `earthengine` (Sentinel-5P, IMERG half-hours) |
+| `readers/` | `zarr` (ARCO-ERA5), `edh` (Earth Data Hub, ERA5-Land hourly), `cds_hourly` (Climate Data Store hourly ERA5-Land: the fill south of 57.1°S), `queue` (Climate / Atmosphere Data Store), `files` (CPC; IMERG from GES DISC), `earthengine` (Sentinel-5P; IMERG monthly and half-hourly) |
 | `weights.py` | cell values from a latitude/longitude source grid |
 | `monthly.py` | monthly datasets, the static table and the climatology |
+| `gauges.py` | rain gauges near each cell, from CPC's own daily files: the `cpc_gauges` column, added to a CPC-Monthly build |
 | `stream.py` | Core-Weather for any number of acquisitions: each hour read once, memory bounded |
 | `days.py` | daily sources around each acquisition (ERA5-Land, CPC, Sentinel-5P) |
 | `series.py` | the hourly and daily tables of Core-Weather |
@@ -43,12 +44,14 @@ global source fields (latitude/longitude grids)
 python -m majortom.climate monthly     --source era5-monthly --years 1940 2025 --out <dir>
 python -m majortom.climate climatology --out <dir> --period 1991 2020
 python -m majortom.climate static      --source era5-all --out <dir>
+python -m majortom.climate gauges      --cpc <CPC-Monthly build> --raw <CPC daily files>
 python -m majortom.climate stream      --samples <metadata.parquet> [...] --source era5 --out <dir>
-python -m majortom.climate merge       --root <Core-Weather> --sources era5 cams cpc s5p --out <dir>
+python -m majortom.climate merge       --root <Core-Weather> --sources era5 era5land cams cpc s5p imerg --out <dir> [--fill]
 python -m majortom.climate fetch       --source cams --months 2003-01 2003-12
 ```
 
-Runs resume where they stopped. Credentials for each source: `python -m majortom.build.credentials`.
+`--sources` names the source folders under `--root`; `--fill` updates the merged folder `--out` in place from them
+(used for the ERA5-Land fill south of 57.1°S). Runs resume where they stopped. Credentials for each source: `python -m majortom.build.credentials`.
 
 ## More
 
