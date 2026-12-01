@@ -1,5 +1,6 @@
 # Log
 
+- 2026-12-01 Climate Globe: "Select dataset" / "Select variable · N in <dataset>" headings; variable button reads "Change"
 - 2026-12-01 Climate Globe: dataset tiles by kind of data; searchable variable list grouped by theme, with descriptions
 - 2026-12-01 App variable themes and descriptions: apps/build_variables.py -> variables.json for Climate Globe (294) and Raster Viewer (287); reviewed texts in docs/evidence/app_variable_texts.md
 - 2026-11-30 Spaces renamed to Major-TOM/Climate-Globe and Major-TOM/Raster-Viewer: deploy workflow, apps README, notebook 00, animation links

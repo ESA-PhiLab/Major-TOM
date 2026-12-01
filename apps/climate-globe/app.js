@@ -611,8 +611,17 @@ function showVariable() {
   const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
   chevron.setAttribute('width', '14'); chevron.setAttribute('height', '14'); chevron.setAttribute('aria-hidden', 'true')
   chevron.innerHTML = '<path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
-  $('variable-button').replaceChildren(text, chevron)
+  const change = el('span', 'change', 'Change')
+  change.append(chevron)
+  $('variable-button').replaceChildren(text, change)
   $('variable-about').textContent = v.about
+  showCount()
+}
+
+/** The heading's count: how many variables the shown source has. */
+function showCount() {
+  const source = sourceOf()
+  $('variable-count').textContent = `· ${Object.keys(variables[source.id].variables).length} in ${source.label}`
 }
 
 /** The list: themes in variables.json's order, each with its count; a description once above the variables that
@@ -665,6 +674,7 @@ function setOpen(open) {
 function choose(column) {
   const source = sourceOf()
   picked[source.id] = column
+  $('variable-search').value = ''                         // the next opening starts from the whole list
   setOpen(false)
   setLayer(variableLayer(source, variables[source.id], column))
 }

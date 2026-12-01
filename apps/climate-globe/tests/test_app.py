@@ -251,6 +251,7 @@ def test_variable_list_by_theme(page):
     pick(page, "era5")
     loaded(page, "era5:era5_t2m/preview")
     assert page.text_content("#variable-about") == "Air temperature and dew point 2 m above the ground"
+    assert page.text_content("#variable-count") == "· 201 in ERA5"
     page.click("#variable-button")
     themes = page.eval_on_selector_all(".theme", "t => t.map(e => e.textContent)")
     assert themes[0] == "Temperature and humidity near the ground (3)"

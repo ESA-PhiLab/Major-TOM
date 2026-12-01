@@ -64,6 +64,9 @@
   section { padding: 14px 18px 16px; border-bottom: 1px solid var(--line); }
   h2 { font-size: 13px; font-weight: 600; color: var(--ink-3); margin: 0 0 10px; }
   h2.big { font-size: 20px; font-weight: 700; color: var(--ink); margin: 0 0 4px; }
+  h2.big .sub { font-size: 15px; font-weight: 400; color: var(--ink-3); }
+  .change { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--mt-blue);
+    white-space: nowrap; }
 
   /* datasets: tiles grouped by kind of data, a strip of the shown variable's colour ramp along the top */
   .group { font-size: 14px; font-weight: 700; color: var(--ink-2); margin: 10px 0 6px; }
@@ -247,10 +250,10 @@
 
   <aside>
     <section>
-      <h2 class="big">Dataset</h2>
+      <h2 class="big">Select dataset</h2>
       <div id="layers"></div>
       <p class="kind" id="dataset-kind"></p>
-      <h2 class="big" style="margin-top: 18px">Variable</h2>
+      <h2 class="big" style="margin-top: 18px">Select variable <span class="sub" id="variable-count"></span></h2>
       <div class="picker">
         <button type="button" id="variable-button" aria-expanded="false" aria-controls="variable-list"></button>
         <div id="variable-list" hidden>
