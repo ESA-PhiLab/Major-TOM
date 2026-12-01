@@ -1,4 +1,4 @@
-"""Intro animation for Major TOM Climate and Major TOM Core-Weather, version 2: 128.15 s at 30 fps, as a square
+"""Intro animation for Major TOM Climate and Major TOM Core-Weather, version 2: 130.25 s at 30 fps, as a square
 (1080 x 1080, the main version) and a wide (1920 x 1080) MP4 from one code path, plus a square thumbnail.
 
     logos   SVGs (docs/brand, apps/climate-globe) -> transparent PNGs, rasterised by Chromium     (python-last env)
@@ -66,13 +66,13 @@ SHOTS = REPO / "screenshots"
 FPS = 30
 LOGO_SVG = REPO / "docs" / "brand" / "mt-climate.svg"
 
-ORDER = [("flag", 7.6), ("grid", 10.5), ("slide-datasets", 3.5), ("card1", 3.5), ("normals", 12.0),
-         ("slide-series", 3.0), ("series", 8.0), ("slide-globe", 3.0), ("globe", 17.2), ("card2", 3.5),
-         ("weather", 10.0), ("slide-raster", 3.5), ("raster", 19.85), ("slide-sources", 3.5), ("sources", 5.5),
-         ("slide-access", 4.0), ("size", 6.0), ("end", 4.0)]                     # (scene, duration in s)
-SCENES = {name: (round(end - d, 2), round(end, 2))                                # (start, end), 128.15 s in all
+ORDER = [("flag", 6.7), ("grid", 10.5), ("slide-datasets", 3.5), ("card1", 3.5), ("normals", 12.0),
+         ("slide-series", 3.0), ("series", 6.5), ("slide-globe", 3.0), ("globe", 17.2), ("card2", 3.5),
+         ("weather", 10.0), ("slide-raster", 3.5), ("raster", 19.85), ("slide-sources", 3.5), ("sources", 7.0),
+         ("access", 7.0), ("size", 6.0), ("end", 4.0)]                     # (scene, duration in s)
+SCENES = {name: (round(end - d, 2), round(end, 2))                                # (start, end), 130.25 s in all
           for (name, d), end in zip(ORDER, np.cumsum([d for _, d in ORDER]))}
-STRETCH = {"grid": 1.3, "normals": 12.0 / 7.5, "series": 8.0 / 4.4, "weather": 1.25}   # animation runs slower (s / STRETCH)
+STRETCH = {"grid": 1.3, "normals": 12.0 / 7.5, "weather": 1.25}   # animation runs slower (s / STRETCH)
 APP_SLOW = 1.5                                           # app recordings: each stretch of SEGMENTS lasts 1.5x longer
 # Explanatory text stays fully visible for at least 2.5 s (cards 3 s) before its scene fades out.
 FADE = 0.3                                              # through the page colour, at both ends of each scene
@@ -115,9 +115,10 @@ LAYOUTS = {
         "series_chart": (100, 230, 840, 680),
         "weather_image": (48, 160, 420), "weather_info": (520, 200, 150),
         "weather_t": (100, 655, 740, 135), "weather_c": (100, 905, 740, 100),
-        "sources_cols": [["Reanalysis", "Satellite", "Rain gauges"]], "sources_box": (48, 165, 984, 820),
-        "sources_pt": (46, 40),
-        "code": (48, 160, 984, 300), "access_chart": (100, 540, 900, 300), "access_counts": (48, 960),
+        "sources_cols": [["Reanalysis"], ["Satellite", "Rain gauges"]], "sources_box": (48, 140, 984, 900),
+        "sources_pt": (30, 26, 20),
+        "code": (48, 130, 984, 440), "code_pt": 22, "access_chart": (110, 615, 880, 175),
+        "access_counts": (48, 900, 492, 110),
         "size_blocks": [(48, 300), (48, 660)], "size_icon": (790, 230, 200),
         "end_logo": (190, 120, 700), "end_lines": (540, 400, 100), "end_rule": 640, "end_logos": (150, 690),
         "end_credit": (540, 845), "end_foot": 1020,
@@ -135,9 +136,10 @@ LAYOUTS = {
         "series_chart": (130, 200, 1660, 700),
         "weather_image": (96, 180, 520), "weather_info": (96, 745, 0),
         "weather_t": (870, 220, 800, 300), "weather_c": (870, 640, 800, 240),
-        "sources_cols": [["Reanalysis"], ["Satellite"], ["Rain gauges"]], "sources_box": (96, 330, 1728, 600),
-        "sources_pt": (46, 38),
-        "code": (96, 180, 900, 300), "access_chart": (1100, 200, 720, 420), "access_counts": (96, 600),
+        "sources_cols": [["Reanalysis"], ["Satellite"], ["Rain gauges"]], "sources_box": (96, 150, 1728, 900),
+        "sources_pt": (32, 28, 22),
+        "code": (96, 160, 920, 440), "code_pt": 24, "access_chart": (1120, 190, 700, 400),
+        "access_counts": (96, 720, 460, 130),
         "size_blocks": [(96, 420), (1000, 420)], "size_icon": (620, 330, 200),
         "end_logo": (510, 110, 900), "end_lines": (960, 400, 100), "end_rule": 640, "end_logos": (560, 690),
         "end_credit": (960, 845), "end_foot": 1020,
@@ -526,7 +528,7 @@ def _globe(ax, centre: tuple, rgb_of, lon0: float, lat0: float = 22.0, level: fl
 
 # ---------- the flag's fill: observations to reanalysis, on each bar's own grid of cells ----------
 
-FILL_START, FILL_LENGTH, CELL_FADE = 0.1, 2.4, 0.1      # cells start lighting 0.1-2.4 s; each fades in over 0.1 s
+FILL_START, FILL_LENGTH, CELL_FADE = 0.1, 1.5, 0.1      # cells start lighting 0.1-1.6 s; each fades in over 0.1 s
 
 
 def bar_corners() -> list[tuple[np.ndarray, ...]]:
@@ -559,7 +561,7 @@ def bar_cells(corners: tuple[np.ndarray, ...], nu: int, nv: int) -> list[tuple[n
     return cells
 
 
-OBS_LENGTH, FILL_FROM = 0.6, 0.3                       # observations 0-0.6 s; the fill from 0.3 s (overlapping)
+OBS_LENGTH, FILL_FROM = 0.4, 0.2                       # observations 0-0.4 s; the fill from 0.2 s (overlapping)
 
 
 def _times_from_rate(rate: np.ndarray, t: np.ndarray, n: int) -> np.ndarray:
@@ -660,18 +662,18 @@ def scene_flag(s: float):
     x, y, w = L["logo"]
     final = w / 502.24                                                 # px per logo unit in the final logo
     big = 0.45 * H / FLAG_HEIGHT                                       # bars 45 % of the canvas height
-    m = ease((s - 2.6) / 0.8)                                          # 0 centred, 1 in the logo (after the fill)
+    m = ease((s - 1.7) / 0.8)                                          # 0 centred, 1 in the logo (after the fill)
     scale = big * (final / big) ** m                                   # geometric, so the size changes evenly
     fcx = (1 - m) * W / 2 + m * (x + FLAG_CENTRE[0] * final)
     fcy = (1 - m) * H / 2 + m * (y + FLAG_CENTRE[1] * final)
     _flag_cells(ax, fcx - FLAG_CENTRE[0] * scale, fcy - FLAG_CENTRE[1] * scale, scale, s - FILL_START)
     h = 114.72 * final
-    for start, x0, x1 in ((3.4, 0, WORD_SPLIT), (4.2, WORD_SPLIT, 502.24)):   # "Major TOM", then "climate"
+    for start, x0, x1 in ((2.5, 0, WORD_SPLIT), (3.3, WORD_SPLIT, 502.24)):   # "Major TOM", then "climate"
         level = phase(s, start, start + 0.4)
         if level > 0:
             im = ax.imshow(a.wordmark, extent=(x, x + w, y + h, y), zorder=3, interpolation="lanczos", alpha=level)
             im.set_clip_path(Rectangle((x + x0 * final, y), (x1 - x0) * final, h, transform=ax.transData))
-    level = phase(s, 4.4, 4.8)
+    level = phase(s, 3.5, 3.9)
     if level > 0:
         cx = W / 2
         ax.text(cx, L["logo_sub"], "Major TOM Climate  ·  Major TOM Core-Weather", fontsize=T_SUB + 3,
@@ -828,8 +830,6 @@ SLIDES = {                                               # phrases by Miko; each
     "slide-globe": [("View it now in the browser app", SLIDE_BIG), ("Climate Globe", SLIDE_SMALL)],
     "slide-raster": [("This one you can also explore in another new app", SLIDE_BIG), ("Raster Viewer", SLIDE_SMALL)],
     "slide-sources": [("Reanalysis, satellite and rain gauges.", SLIDE_BIG), ("Got them all!", SLIDE_SMALL)],
-    "slide-access": [("One cell, 47 years of monthly rain", SLIDE_SMALL), ("{seconds:.2f} s from source.coop", SLIDE_BIG),
-                     ("{requests} HTTP requests, {mb:.1f} MB, with Polars", SLIDE_SMALL)],   # python_cell_read.json
 }
 GRID_LINES = ("Major TOM has a lot of visual data in the Core dataset.",       # over the grid scene, one after the other
               "But what about Weather and Climate context?")
@@ -1165,105 +1165,131 @@ def _emoji(ax, key: str, x: float, baseline: float, size: float, level: float = 
 
 
 def _quantities(ax, items, x: float, y: float, width: float, size: float, colour: str, level: float,
-                step: float = 28) -> None:
-    """(emoji key, label) pairs laid out left to right from (x, y baseline), wrapping within `width` px."""
+                step: float = 28) -> float:
+    """(emoji key, label) pairs laid out left to right from (x, y baseline), wrapping within `width` px; returns the
+    last line's baseline."""
     cx, cy = x, y
+    emoji = size * 1.39 * 1.25 * 1.4                                   # an emoji and its gap, px
     for key, label in items:
-        need = size * 1.39 * 1.25 * 1.4 + len(label) * size * CHAR_PX
+        need = emoji + len(label) * size * CHAR_PX
         if cx > x and cx + need > x + width:
             cx, cy = x, cy + step
         cx += _emoji(ax, key, cx, cy, size, level)
-        ax.text(cx, cy, label, fontsize=size, color=colour, va="baseline")
-        cx += len(label) * size * CHAR_PX + size * 1.39
+        parts, row = label.split(", "), ""                             # a label too long for the line: at commas
+        for i, part in enumerate(parts):
+            more = (", " if row else "") + part + ("," if i < len(parts) - 1 else "")
+            if row and cx + len(row + more) * size * CHAR_PX > x + width:
+                ax.text(cx, cy, row, fontsize=size, color=colour, va="baseline")
+                cx, cy, row = x + emoji, cy + step, part + ("," if i < len(parts) - 1 else "")
+            else:
+                row = (row + " " if row else "") + part + ("," if i < len(parts) - 1 else "")
+        ax.text(cx, cy, row, fontsize=size, color=colour, va="baseline")
+        cx += len(row) * size * CHAR_PX + size * 1.39
+    return cy
 
 
 def scene_sources(s: float):
-    """The three kinds of data, each with its emoji, and the names of its sources, fading in one by one."""
+    """The sources by kind of data (emoji, kind, what it is), each source a tile: name, producer, grid and record,
+    its main quantities with emojis; the tiles fade in one by one. A tile's height follows its quantity lines."""
     from climate_figures import INK, INK_2
+    from matplotlib.patches import FancyBboxPatch
     from style import ease
 
     fig, ax = _canvas()
     _head(ax, "Sources")
     bx, by, bw, _ = L["sources_box"]
     columns = L["sources_cols"]
-    g_pt, n_pt = L["sources_pt"]                                       # group and source names, pt
-    cw = bw / len(columns)
+    g_pt, n_pt, d_pt = L["sources_pt"]                                 # kind, source name, details (pt)
+    gap, pad = 24, 16
+    cw = (bw - gap * (len(columns) - 1)) / len(columns)
+    line = d_pt * 1.39 * 1.45                                          # px between detail lines
     k = 0
     for c, groups in enumerate(columns):
-        x, y = bx + c * cw, by + 60
+        x, y = bx + c * (cw + gap), by
         for group in groups:
-            icon, _about, tiles = SOURCES[group]
-            lv = ease((s - 0.3 - 0.3 * k) / 0.5)
-            gx = x + _emoji(ax, icon, x, y, g_pt, lv)
-            ax.text(gx, y, group, fontsize=g_pt, fontweight="bold", color=_lvl(lv, INK), va="baseline")
-            y += g_pt * 1.39 * 1.5                                    # px per pt at dpi 100 is 1.39
-            for name, *_rest in tiles:
-                u = ease((s - 0.3 - 0.3 * k) / 0.5)
+            icon, about, tiles = SOURCES[group]
+            lv = ease((s - 0.3 - 0.35 * k) / 0.5)
+            base = y + g_pt * 1.39
+            gx = x + _emoji(ax, icon, x, base, g_pt, lv)
+            ax.text(gx, base, group, fontsize=g_pt, fontweight="bold", color=_lvl(lv, INK), va="baseline")
+            ax.text(x, base + line, about, fontsize=d_pt, color=_lvl(lv, INK_2), va="baseline")
+            y = base + line + 22
+            for name, producer, grid, items, _used in tiles:
+                u = ease((s - 0.3 - 0.35 * k) / 0.5)
                 k += 1
-                ax.text(x + 8, y + 12 * (1 - u), name, fontsize=n_pt, color=_lvl(u, INK_2), va="baseline")
-                y += n_pt * 1.39 * 1.25
-            y += n_pt * 1.39 * 0.9
+                top = y + 18 * (1 - u)
+                ty = top + pad + n_pt * 1.39
+                ax.text(x + pad, ty, name, fontsize=n_pt, fontweight="bold", color=_lvl(u, INK), va="baseline")
+                ax.text(x + pad, ty + line, producer, fontsize=d_pt, color=_lvl(u, INK_2), va="baseline")
+                ax.text(x + pad, ty + 2 * line, grid, fontsize=d_pt, color=_lvl(u, INK), va="baseline")
+                last = _quantities(ax, items, x + pad, ty + 3 * line, cw - 2 * pad, d_pt, _lvl(u, INK_2), u, step=line)
+                h = last + pad + 0.4 * d_pt * 1.39 - top
+                ax.add_patch(FancyBboxPatch((x, top), cw, h, boxstyle="round,pad=0,rounding_size=10",
+                                            facecolor=_lvl(u, "#f1f0ec"), edgecolor=_lvl(u, "#dddbd5"), zorder=1))
+                y += h + 12
+            y += 26
     return fig
 
 
-CODE = [                                                # as the dataset READMEs (Polars first)
+CODE = [                                                # the dataset READMEs' Polars read, wrapped short
     "import polars as pl",
     "",
-    'url = "https://data.source.coop/major-tom/climate/CPC-Monthly"',
-    f'here = (pl.col("grid_row_u") == {ROW}) & (pl.col("grid_col_r") == {COL})',
-    f'history = (pl.scan_parquet(f"{{url}}/by_cell/band={BAND}.parquet").filter(here)',
-    '           .select("year", "month", "cpc_precip").collect())',
+    'f = ("https://data.source.coop/major-tom/climate/"',
+    f'     "CPC-Monthly/by_cell/band={BAND}.parquet")',
+    "rain = (pl.scan_parquet(f)",
+    f'        .filter((pl.col("grid_row_u") == {ROW})',
+    f'                & (pl.col("grid_col_r") == {COL}))',
+    '        .select("year", "month", "cpc_precip")',
+    "        .collect())",
 ]
 READ_BENCH = REPO / "docs" / "evidence" / "python_cell_read.json"      # bytes and requests: local server log;
                                                                          # seconds: median of 5 runs from source.coop
 
 
 def scene_access(s: float):
+    """The Polars read of one cell's 47 years of CPC rainfall, typed in 2.2 s; then the read: the chart fills and the
+    counters run over the measured time (docs/evidence/python_cell_read.json, median of 5 runs from source.coop)."""
     from climate_figures import INK, INK_2
     from core_weather_figures import COLOUR
     from matplotlib.patches import FancyBboxPatch
 
     a = ASSETS
-    acc = a.access
     read = a.polars
     fig, ax = _canvas()
-    _head(ax, "Reading one cell", "47 years of one cell, read from source.coop with Polars")
+    _head(ax, "Reading one cell with Polars")
     x, y, w, h = L["code"]
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=10", facecolor="#f1f0ec",
                                 edgecolor="#dddbd5", zorder=1))
-    total = sum(len(line) for line in CODE)
-    typed = int(np.clip((s - 0.2) / 2.2, 0, 1) * total)                # characters typed so far
-    code_size = 13 if L["size"][0] < 1500 else 13.5
-    for i, line in enumerate(CODE):
-        shown = line[:max(0, typed)]
-        typed -= len(line)
-        ax.text(x + 22, y + 40 + i * 33, shown, fontsize=code_size, color=INK, va="baseline", family="IBM Plex Mono")
-    # the read: the chart fills and the counters run for the measured time (median of three reads)
-    start = 2.6
+    size = min(L["code_pt"], (w - 44) / (max(len(row) for row in CODE) * CHAR_PX))   # the longest line fits
+    step = size * 1.39 * 1.35
+    typed = int(np.clip((s - 0.2) / 2.2, 0, 1) * sum(len(row) for row in CODE))     # characters typed so far
+    for i, row in enumerate(CODE):
+        ax.text(x + 22, y + 22 + size * 1.39 + i * step, row[:max(0, typed)], fontsize=size, color=INK,
+                va="baseline", family="IBM Plex Mono")
+        typed -= len(row)
+    start = 2.6                                          # the read: chart and counters over the measured seconds
     u = float(np.clip((s - start) / read["remote_median_seconds"], 0, 1))
     p = _axes(fig, L["access_chart"])
+    _chart_style(p, "Monthly rainfall, mm")
     hist = a.history
-    _chart_style(p, "Monthly precipitation, CPC rain gauges, mm")
     xs = hist.year.to_numpy() + (hist.month.to_numpy() - 0.5) / 12
     v = hist.cpc_precip.to_numpy()
     k = int(u * (len(v) - 1))
     if s >= start:
-        p.plot(xs[:k + 1], v[:k + 1], color=COLOUR["CPC gauges"], linewidth=1.2)
+        p.plot(xs[:k + 1], v[:k + 1], color=COLOUR["CPC gauges"], linewidth=1.4)
     p.set_xlim(xs[0] - 1, xs[-1] + 1)
     p.set_ylim(0, np.nanmax(v) * 1.08)
-    p.set_xticks(range(1980, 2030, 10))
-    cx, cy = L["access_counts"]
+    p.set_xticks(range(1980, 2030, 20))
     if s >= start:
-        counts = [(f"{u * read['remote_median_seconds']:.2f} s", "median of 5 runs"),
+        cx, cy, colw, rowh = L["access_counts"]
+        counts = [(f"{u * read['remote_median_seconds']:.2f} s", "from source.coop"),
                   (f"{round(u * read['requests'])}", "HTTP requests"),
-                  (f"{u * read['bytes'] / 1e6:.1f} MB", f"of a {acc['file_bytes'] / 1e6:,.0f} MB file"),
+                  (f"{u * read['bytes'] / 1e6:.1f} MB", f"of a {a.access['file_bytes'] / 1e6:,.0f} MB file"),
                   (f"{round(u * read['rows'])}", "months")]
-        wide = L["size"][0] >= 1500                                    # wide: 2 x 2 under the code; square: a row
-        cw = 450 if wide else (L["size"][0] - 2 * L["margin"]) / 4
         for i, (value, label) in enumerate(counts):
-            px, py = (cx + (i % 2) * cw, cy + (i // 2) * 130) if wide else (cx + i * cw, cy)
-            ax.text(px, py, value, fontsize=T_TITLE + 2, fontweight="bold", color=INK, va="baseline")
-            ax.text(px, py + 38, label, fontsize=T_SMALL, color=INK_2, va="baseline")
+            px, py = cx + (i % 2) * colw, cy + (i // 2) * rowh
+            ax.text(px, py, value, fontsize=T_TITLE + 6, fontweight="bold", color=INK, va="baseline")
+            ax.text(px, py + 40, label, fontsize=T_LABEL - 6, color=INK_2, va="baseline")
     return fig
 
 
@@ -1378,6 +1404,11 @@ def _clip_timeline(app: str, layout: str) -> tuple[list[tuple[float, float, floa
     """The stretches as (output start, output end, source start, source end), the clicks as (output time, x, y in
     recording px) and the logged boxes as (output time, x, y, w, h), from the recording's step log."""
     log = json.loads((DATA / f"app-{app}-{layout}.json").read_text())["steps"]
+    frames = DATA / "clips" / f"{app}-{layout}"
+    if frames not in CLIP_FRAMES:
+        CLIP_FRAMES[frames] = len(list(frames.glob("*.png")))
+    offset = _clip_offset(frames, log)                                 # video time = step time - offset
+    log = [{**step, "t": step["t"] - offset} for step in log]
     when = {step["step"]: step["t"] for step in log}
     stretches, t = [], 0.0
     for a, da, b, db, length in SEGMENTS[app]:
@@ -1393,6 +1424,29 @@ def _clip_timeline(app: str, layout: str) -> tuple[list[tuple[float, float, floa
     clicks = [(out_time(step["t"]), step["x"], step["y"]) for step in log if "x" in step and "w" not in step]
     boxes = [(out_time(step["t"]), step["x"], step["y"], step["w"], step["h"]) for step in log if "w" in step]
     return stretches, [c for c in clicks if c[0] is not None], [b for b in boxes if b[0] is not None]
+
+
+def _clip_offset(frames: Path, log: list[dict]) -> float:
+    """Seconds by which the step clock runs ahead of the video (Playwright's video starts after the page is
+    created). Measured in the picture: the first frame, from 3 s before the logged "click cell", with the orange
+    cell outline (#f15a24) within 14 px of the click; the outline appears as the pointer arrives. Saved in
+    <frames>/offset.json, so each recording is measured once."""
+    from PIL import Image
+
+    saved = frames / "offset.json"
+    if saved.exists():
+        return json.loads(saved.read_text())["offset"]
+    click = next(step for step in log if step["step"] == "click cell")
+    x, y = int(click["x"]), int(click["y"])
+    first = max(1, int((click["t"] - 3) * FPS))
+    for k in range(first, CLIP_FRAMES[frames] + 1):
+        box = np.asarray(Image.open(frames / f"{k:05d}.png").convert("RGB").crop((x - 14, y - 14, x + 15, y + 15)))
+        orange = (box[..., 0] > 200) & (box[..., 1] > 60) & (box[..., 1] < 130) & (box[..., 2] < 90)
+        if orange.sum() >= 12:
+            offset = click["t"] - (k - 1) / FPS                        # frame 1 is video time 0
+            saved.write_text(json.dumps({"offset": round(offset, 3), "frame": k}) + "\n")
+            return offset
+    raise RuntimeError(f"{frames}: no cell outline near the click at ({x}, {y})")
 
 
 def _pointer(s: float, clicks: list[tuple], start: tuple[float, float]) -> tuple[float, float, float]:
@@ -1523,7 +1577,7 @@ def frame(job: tuple[int, str]) -> Path:
     return out
 
 
-KEY_FRAMES = {"flag-fill": ("flag", 1.2), "flag-centre": ("flag", 2.55), "flag": ("flag", 7.1),
+KEY_FRAMES = {"flag-fill": ("flag", 0.75), "flag-centre": ("flag", 1.65), "flag": ("flag", 6.2),
               "grid-zoom": ("grid", 1.5), "card1": ("card1", 2.4), "normals": ("normals", 1.7),
               "normals-six": ("normals", 11.0), "card2": ("card2", 2.9)}   # (scene, s into it); the other scenes and slides: 0.4 s
 KEY_FRAMES.update({name: (name, d - 0.4) for name, d in ORDER if name not in KEY_FRAMES and name != "flag"})

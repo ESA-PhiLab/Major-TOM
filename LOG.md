@@ -1,5 +1,6 @@
 # Log
 
+- 2026-12-01 Intro animation 130.25 s: faster flag fill and series, source blocks back (larger), Polars read scene back, app clicks synced from the picture
 - 2026-12-01 majortom/climate README reviewed: readers, gauges, merge --fill; climate extra adds earthengine-api and requests
 - 2026-12-01 Intro animation: slower (128.15 s), grid opening with two lines, small text removed for phones, access as a slide, new app recordings, Raster Viewer zoom into the weather charts; square thumbnail
 - 2026-12-01 apps README: variable themes and descriptions (build, checks, review); app READMEs list variables.json and more.js
