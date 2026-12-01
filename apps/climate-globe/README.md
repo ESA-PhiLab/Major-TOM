@@ -21,7 +21,8 @@ No server: plain HTML and JavaScript, libraries from jsDelivr at pinned versions
 ## Flow
 
 ```
-panel: dataset (CPC, IMERG, CAMS, ERA5-Land, ERA5, ERA5-Static), one of its variables, source, month
+panel: dataset tile (CPC, IMERG, CAMS, ERA5-Land, ERA5, ERA5-Static), one of its variables (searchable list by
+  theme, one-line descriptions: variables.json), source, month
   -> data.js:  preview image | Parquet read live (hyparquet): overviews/ at globe scale, series/ zoomed in
   -> tiles.js: map tiles drawn in the browser, each pixel coloured by the Major TOM cell under it
   -> app.js:   MapLibre globe; neighbouring months loaded ahead; cursor shows the cell and its value;
@@ -44,6 +45,7 @@ click a cell -> its monthly normals (one climatology file) and, on request, its 
 | `charts.js` | small SVG line charts for the selected cell |
 | `labels.js` | place names from zoom 5: largest first, overlaps skipped |
 | `places.json` | cities and landmarks (Natural Earth 10m, public domain), made by `build_places.py` |
+| `variables.json` | theme order; per dataset its variable count and README "Kind" row; per variable its theme and one-line description; made by `../build_variables.py` |
 | `scales/<dataset>.json` | each dataset's variables: name, unit, colour scale, and whether it has series overviews; made by `build_scales.py` |
 | `build_images.py` | climatology -> preview images on the cell grid, one pixel per cell, for four curated variables |
 | `build_scales.py` | a dataset's `climatology_overviews/` and README variables table -> `scales/<dataset>.json` (`*_valid` left out); ERA5-Static from `overviews/static.parquet`, class fields with ECMWF class names and colours |

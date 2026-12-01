@@ -1,5 +1,6 @@
 # Log
 
+- 2026-12-01 apps README: variable themes and descriptions (build, checks, review); app READMEs list variables.json and more.js
 - 2026-12-01 Raster Viewer: dataset rows in coverage colours with sample counts; daily temperature min-max band; any of 287 Core-Weather variables addable from a dialog
 - 2026-12-01 Climate Globe: "Select dataset" / "Select variable · N in <dataset>" headings; variable button reads "Change"
 - 2026-12-01 Climate Globe: dataset tiles by kind of data; searchable variable list grouped by theme, with descriptions
