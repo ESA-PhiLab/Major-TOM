@@ -1,6 +1,6 @@
 > **CLAUDE-GENERATED DOCUMENT** — automated LLM-generated content. Verify before relying on it.
 
-> **Review status:** reviewed (Miko, 2026-11-27), as published at `major-tom/climate/README.md`. Read measurements from docs/evidence/climate_bycell_bench.py and docs/reports/2026-10-30-climate-globe-read-experiments.md. 2026-11-27 (reviewed, Miko): ERA5-Static size 0.13 GB with its overview. 2026-11-28 (text reviewed before editing, Miko): Format choices section. 2026-11-30 (reviewed, Miko): reading code leads with Polars; pandas alternative with `cache_type="none"`, and `partitioning=None` for `series/` (docs/evidence/python_cell_read.py).
+> **Review status:** reviewed (Miko, 2026-11-27), as published at `major-tom/climate/README.md`. Read measurements from docs/evidence/climate_bycell_bench.py and docs/reports/2026-10-30-climate-globe-read-experiments.md. 2026-11-27 (reviewed, Miko): ERA5-Static size 0.13 GB with its overview. 2026-11-28 (text reviewed before editing, Miko): Format choices section. 2026-11-30 (reviewed, Miko): reading code leads with Polars; pandas alternative with `cache_type="none"`, and `partitioning=None` for `series/` (docs/evidence/python_cell_read.py). 2026-12-01 (reviewed, Miko): Reading moved above Motivation, unchanged; one sentence pointing to Layout added; "the example below" in the read table now "the example under Reading".
 
 <img src="https://data.source.coop/major-tom/climate/brand/mt-climate-banner.svg" alt="Major TOM Climate" width="100%">
 
@@ -24,6 +24,45 @@ Each dataset is a separate folder with its own README.
 | [ERA5-Monthly](https://source.coop/major-tom/climate/ERA5-Monthly) | weather and land surface: temperature, humidity, wind, pressure, precipitation, radiation, clouds, soil, snow, waves | [ECMWF ERA5](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means) | 1940–2025 | 0.25° | 5,113,745 (globe) | 201 | 5.17 TB |
 
 Files are at `https://data.source.coop/major-tom/climate/<dataset>/...`.
+
+## Reading
+
+```python
+import polars as pl
+
+url = "https://data.source.coop/major-tom/climate"
+july = pl.scan_parquet(f"{url}/CPC-Monthly/series/year=2020/07.parquet").collect()               # one month, every cell
+here = (pl.col("grid_row_u") == 624) & (pl.col("grid_col_r") == -29)                              # Loch Lomond, 624U_29L
+normals = pl.scan_parquet(f"{url}/CPC-Monthly/climatology/band=16.parquet").filter(here).collect().to_pandas()  # 12 months
+series = pl.scan_parquet(f"{url}/CPC-Monthly/by_cell/band=16.parquet").filter(here).collect().to_pandas()      # 564 months
+```
+
+With pandas, pass `cache_type="none"` (fsspec otherwise reads 5 MiB past each range) and, for `series/`, `partitioning=None` (pandas otherwise adds a `year` column from the `year=YYYY` folder, which clashes with the file's own):
+
+```python
+import fsspec
+import pandas as pd
+
+https = fsspec.filesystem("https", cache_type="none")
+july = pd.read_parquet(f"{url}/CPC-Monthly/series/year=2020/07.parquet", filesystem=https, partitioning=None)
+series = pd.read_parquet(f"{url}/CPC-Monthly/by_cell/band=16.parquet", filesystem=https,
+                         filters=[("grid_row_u", "=", 624), ("grid_col_r", "=", -29)])
+```
+
+```sql
+-- DuckDB: a region, using the row and column ranges of the cells it covers
+SELECT grid_cell, cpc_precip FROM 'https://data.source.coop/major-tom/climate/CPC-Monthly/series/year=2020/07.parquet'
+WHERE grid_row_u BETWEEN 610 AND 640 AND grid_col_r BETWEEN -60 AND 0;
+```
+
+```python
+anomaly = series.merge(normals, on=["grid_cell", "grid_row_u", "grid_col_r", "month"])
+anomaly["precip_anomaly"] = anomaly.cpc_precip - anomaly.cpc_precip_mean    # mm, against 1991-2020
+```
+
+Join to any Major TOM dataset on `grid_cell`; join a series to its climatology on `grid_cell` and `month` to get anomalies. For xarray: `series.set_index(["grid_cell", "year", "month"]).to_xarray()`.
+
+The folders (`series/`, `climatology/`, `by_cell/`) and how they are split are described under Layout below.
 
 ## Motivation
 
@@ -173,7 +212,7 @@ months; requests and bytes from a local server that logs each request, time the 
 
 | Reader | Requests | Bytes | Time |
 |---|---|---|---|
-| Polars (`scan_parquet`, the example below) | 2 | 1.78 MB | 0.72 s |
+| Polars (`scan_parquet`, the example under Reading) | 2 | 1.78 MB | 0.72 s |
 | DataFusion | not logged | 12.55 KB of data pages, plus footer and page index | 0.90 s |
 | DuckDB | 6 | 0.34 MB | 1.08 s |
 | pandas, fsspec with `cache_type="none"` | 11 | 2.36 MB | 1.57 s |
@@ -213,43 +252,6 @@ One row per cell and calendar month (12 rows per cell), computed from the series
 The anomaly of a month is its series value minus the climatology `_mean` of the same cell and calendar month; dividing by `_std` gives a standardised anomaly.
 
 Climatology files are split into 20 bands of grid rows, so a cell's 12 months are in one file: band = (row + 1002) × 20 // 2004, where row is `grid_row_u` (`624U_29L`: row 624, band 16; `35D_667L`: row −35, band 9, file `band=09.parquet`). `by_cell/` uses the same bands.
-
-## Reading
-
-```python
-import polars as pl
-
-url = "https://data.source.coop/major-tom/climate"
-july = pl.scan_parquet(f"{url}/CPC-Monthly/series/year=2020/07.parquet").collect()               # one month, every cell
-here = (pl.col("grid_row_u") == 624) & (pl.col("grid_col_r") == -29)                              # Loch Lomond, 624U_29L
-normals = pl.scan_parquet(f"{url}/CPC-Monthly/climatology/band=16.parquet").filter(here).collect().to_pandas()  # 12 months
-series = pl.scan_parquet(f"{url}/CPC-Monthly/by_cell/band=16.parquet").filter(here).collect().to_pandas()      # 564 months
-```
-
-With pandas, pass `cache_type="none"` (fsspec otherwise reads 5 MiB past each range) and, for `series/`, `partitioning=None` (pandas otherwise adds a `year` column from the `year=YYYY` folder, which clashes with the file's own):
-
-```python
-import fsspec
-import pandas as pd
-
-https = fsspec.filesystem("https", cache_type="none")
-july = pd.read_parquet(f"{url}/CPC-Monthly/series/year=2020/07.parquet", filesystem=https, partitioning=None)
-series = pd.read_parquet(f"{url}/CPC-Monthly/by_cell/band=16.parquet", filesystem=https,
-                         filters=[("grid_row_u", "=", 624), ("grid_col_r", "=", -29)])
-```
-
-```sql
--- DuckDB: a region, using the row and column ranges of the cells it covers
-SELECT grid_cell, cpc_precip FROM 'https://data.source.coop/major-tom/climate/CPC-Monthly/series/year=2020/07.parquet'
-WHERE grid_row_u BETWEEN 610 AND 640 AND grid_col_r BETWEEN -60 AND 0;
-```
-
-```python
-anomaly = series.merge(normals, on=["grid_cell", "grid_row_u", "grid_col_r", "month"])
-anomaly["precip_anomaly"] = anomaly.cpc_precip - anomaly.cpc_precip_mean    # mm, against 1991-2020
-```
-
-Join to any Major TOM dataset on `grid_cell`; join a series to its climatology on `grid_cell` and `month` to get anomalies. For xarray: `series.set_index(["grid_cell", "year", "month"]).to_xarray()`.
 
 ## Values
 

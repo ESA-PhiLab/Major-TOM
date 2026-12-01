@@ -1,5 +1,6 @@
 # Log
 
+- 2026-12-01 Climate README: Reading moved to the top, above Motivation and Layout (reviewed); uploaded to source.coop
 - 2026-12-01 Intro animation: opening is a wall of Core thumbnails collapsing into the Loch Lomond stack beside an empty weather slot; sources and Polars scenes fit both layouts
 - 2026-12-01 Intro animation 130.25 s: faster flag fill and series, source blocks back (larger), Polars read scene back, app clicks synced from the picture
 - 2026-12-01 majortom/climate README reviewed: readers, gauges, merge --fill; climate extra adds earthengine-api and requests
