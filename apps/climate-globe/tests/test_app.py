@@ -66,11 +66,27 @@ def page(url):
 
 
 def pick(page, source, column=None):
-    """Pick a source in the panel and, optionally, one of its variables."""
-    page.click(f"label.option:has(input[value={source}])")
-    page.wait_for_function(f"document.getElementById('variable').dataset.source === '{source}'")
+    """Pick a source's tile in the panel and, optionally, one of its variables."""
+    page.click(f".tile[data-source={source}]")
+    page.wait_for_function(f"document.querySelector('.tile[data-source={source}]').getAttribute('aria-pressed') === 'true'")
     if column:
-        page.select_option("#variable", column)
+        choose(page, column)
+
+
+def choose(page, column):
+    """Pick a variable as a user does: open the list, search for its column name, click it."""
+    page.click("#variable-button")
+    page.fill("#variable-search", column)
+    page.click(f".choice[data-column={column}]")
+    assert page.is_hidden("#variable-list")
+
+
+def listed(page):
+    """How many variables the list holds (shown or folded under "N more")."""
+    page.click("#variable-button")
+    count = int(page.get_attribute("#variable-groups", "data-count"))
+    page.keyboard.press("Escape")
+    return count
 
 
 def loaded(page, prefix, timeout=300_000):
@@ -158,8 +174,8 @@ def test_previews_of_curated_variables(page):
 def test_every_source_lists_its_variables(page, source):
     count, column = VARIABLES[source]
     pick(page, source)
-    assert page.eval_on_selector_all("#variable option", "o => o.length") == count
-    page.select_option("#variable", column)
+    assert listed(page) == count
+    choose(page, column)
     loaded(page, f"{source}:{column}/preview")                                     # July normals, 4 x 4 blocks
     assert page.text_content("#stat-source").startswith("Parquet climatology overview")
     assert page.text_content("#status") == ""
@@ -173,7 +189,7 @@ def test_era5_variables_and_normals(page):
     page.wait_for_timeout(300)
     kelvin = float(page.text_content("#cursor-value").split()[0])
     assert 295 < kelvin < 320
-    page.select_option("#variable", "era5_tp")
+    choose(page, "era5_tp")
     loaded(page, "era5:era5_tp/preview")
     assert page.text_content("#status") == ""
 
@@ -210,7 +226,7 @@ def test_era5_series_by_cell(page):
 
 def test_era5_static_fields_and_classes(page):
     pick(page, "era5static")
-    assert page.eval_on_selector_all("#variable option", "o => o.length") == 16
+    assert listed(page) == 16
     loaded(page, "era5static:era5_z/")
     page.wait_for_function("document.body.dataset.loaded.endsWith('/2')", timeout=120_000)   # globe: blocks
     assert page.is_hidden("#month-section") and page.is_hidden("#source-section")
@@ -222,9 +238,37 @@ def test_era5_static_fields_and_classes(page):
     value = page.evaluate(f"globe && window.fieldAt({LOCH_LOMOND[0]}, {LOCH_LOMOND[1]})")
     assert value == pytest.approx(LOCH_LOMOND_Z, abs=1e-2)
     assert "182 m" in page.text_content("#clim-title")
-    page.select_option("#variable", "era5_slt")
+    choose(page, "era5_slt")
     loaded(page, "era5static:era5_slt/")
     page.wait_for_function("document.getElementById('clim-title').textContent.includes('Coarse (1)')", timeout=60_000)
     assert page.eval_on_selector_all("#legend-classes li", "l => l.length") == 7
     assert page.is_hidden("#legend-bar")
     assert page.text_content("#status") == ""
+
+
+def test_variable_list_by_theme(page):
+    """ERA5's list: themes in order with counts, long themes folded, search across themes, the description line."""
+    pick(page, "era5")
+    loaded(page, "era5:era5_t2m/preview")
+    assert page.text_content("#variable-about") == "Air temperature and dew point 2 m above the ground"
+    page.click("#variable-button")
+    themes = page.eval_on_selector_all(".theme", "t => t.map(e => e.textContent)")
+    assert themes[0] == "Temperature and humidity near the ground (3)"
+    assert "Wind (9)" in themes
+    wind = lambda: page.eval_on_selector_all(  # noqa: E731
+        ".choice", "c => c.filter(e => ['era5_u10', 'era5_v10', 'era5_u100', 'era5_v100', 'era5_u10n', 'era5_v10n',"
+        " 'era5_i10fg', 'era5_dwi', 'era5_wind'].includes(e.dataset.column)).length")
+    assert wind() == 4                                                  # folded: four, then "5 more"
+    first = page.eval_on_selector_all(".choice", "c => c.map(e => e.dataset.column)")
+    assert first.index("era5_u10") < first.index("era5_u100")         # basic 10 m wind first
+    page.click(".more:text('5 more')")
+    assert wind() == 9
+    page.fill("#variable-search", "snow")
+    shown = page.eval_on_selector_all(".theme", "t => t.map(e => e.textContent)")
+    assert "Snow (11)" in shown                       # with other themes whose names or notes mention snow
+    snow = ["era5_sf", "era5_sd", "era5_rsn", "era5_asn", "era5_smlt", "era5_es", "era5_tsn", "era5_csf",
+            "era5_lsf", "era5_csfr", "era5_lssfr"]
+    assert all(page.is_visible(f".choice[data-column={c}]") or page.query_selector(f".choice[data-column={c}]")
+               for c in snow)                         # all 11, unfolded while searching
+    page.keyboard.press("Escape")
+    assert page.is_hidden("#variable-list")

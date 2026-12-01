@@ -3,7 +3,8 @@
     ERA5 and ERA5-Land columns: majortom/climate/era5_catalogue.py (ERA5_ALL, ERA5_STATIC: short name -> ARCO name)
       -> docs/evidence/era5_variables.py classify() (ARCO name -> theme, note) -> THEME_LABELS, ABOUT (note -> text)
     other columns (ERA5-Land only, CPC, IMERG, CAMS, Sentinel-5P): EXTRA below
-      -> climate-globe/variables.json  {column: {theme, about}}, the columns of scales/<dataset>.json
+      -> climate-globe/variables.json  {themes, datasets: {count, kind}, variables: {column: {theme, about}}}, the
+         columns of scales/<dataset>.json; kind: the "Kind" row of each dataset README
       -> raster-viewer/variables.json  {column: {source, theme, name, unit, about, hourly, daily}}, the columns of
          one day of Core-Weather on source.coop (two Parquet footers, a few hundred KB); daily columns
          (<column>_mean, _sum, _min, _max, _mode) listed under their hourly column; ordered by source, then theme
@@ -143,13 +144,29 @@ def theme_order() -> list[str]:
     return order + [t for t in dict.fromkeys(e[0] for e in EXTRA.values()) if t not in order]
 
 
+def kind(dataset: str) -> str:
+    """The "Kind" row of a Climate dataset README: what the dataset is, in one line."""
+    rows = [cells(line) for line in (DOCS / "climate" / f"{dataset}.md").read_text().splitlines()
+            if line.startswith("| Kind |")]
+    return rows[0][1]
+
+
 def globe(era5: dict) -> dict:
-    out = {}
+    """{themes: heading order, datasets: {dataset: {count, kind}}, variables: {column: {theme, about}}}."""
+    variables, datasets = {}, {}
     for path in sorted((APPS / "climate-globe" / "scales").glob("*.json")):
-        for column in json.loads(path.read_text())["variables"]:
+        columns = json.loads(path.read_text())["variables"]
+        datasets[path.stem] = {"count": len(columns), "kind": kind(path.stem)}
+        for column in columns:
             theme, about, *_ = entry(column, era5)
-            out[column] = {"theme": theme, "about": GLOBE_ABOUT.get(column, about)}
-    return out
+            variables[column] = {"theme": theme, "about": GLOBE_ABOUT.get(column, about)}
+    used = {v["theme"] for v in variables.values()}
+    themes = [t for t in theme_order() if t in used]
+    # within a theme, the order of the groups in THEMES (then EXTRA): the basic variables first, e.g. 10 m wind
+    group = {text: i for i, text in enumerate([*EV.ABOUT.values(), *(e[1] for e in EXTRA.values())])}
+    rank = lambda c: (themes.index(variables[c]["theme"]), group.get(entry(c, era5)[1], len(group)))  # noqa: E731
+    variables = {c: variables[c] for c in sorted(variables, key=rank)}          # sorted() keeps file order in a group
+    return {"themes": themes, "datasets": datasets, "variables": variables}
 
 
 def raster(era5: dict) -> dict:
@@ -292,9 +309,10 @@ def main() -> None:
         raise SystemExit("\n".join(["build_variables: fix before building:", *problems]))
     review()
     era5 = era5_entries()
-    for app, table in (("climate-globe", globe(era5)), ("raster-viewer", raster(era5))):
+    for app, out in (("climate-globe", globe(era5)), ("raster-viewer", raster(era5))):
         path = APPS / app / "variables.json"
-        path.write_text(json.dumps(table, ensure_ascii=False, indent=1) + "\n")
+        path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+        table = out.get("variables", out)
         print(f"{path.relative_to(REPO)}: {len(table)} variables, {len({v['theme'] for v in table.values()})} themes")
 
 

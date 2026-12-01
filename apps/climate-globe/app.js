@@ -8,10 +8,10 @@
 import * as maplibregl from 'https://cdn.jsdelivr.net/npm/maplibre-gl@6.14.0/dist/maplibre-gl.mjs'
 import { feature } from 'https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm'
 import { SOURCES, SOURCE_COOP, cellRow, loadByCellSeries, loadCellClimatology, loadCellSeries, loadNormalsOverview,
-  loadOverviewMonth, loadPreview, loadSeries, loadStatic, loadVariables, variableLayer } from './data.js'
+  loadMeta, loadOverviewMonth, loadPreview, loadSeries, loadStatic, loadVariables, variableLayer } from './data.js'
 import { lineChart, plotShare } from './charts.js'
 import { placeLabels } from './labels.js'
-import { drawBar, makeScale } from './scales.js'
+import { RAMPS, drawBar, makeScale } from './scales.js'
 import { cellAt, gridField, imageField, renderTile } from './tiles.js'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
@@ -20,6 +20,7 @@ const $ = id => document.getElementById(id)
 
 // per source: its variables (scales/<dataset>.json, loaded when first picked) and the column picked in it
 const variables = { [SOURCES[0].id]: await loadVariables(SOURCES[0]) }
+const meta = await loadMeta()                            // themes, dataset counts and kinds, descriptions
 const picked = Object.fromEntries(SOURCES.map(s => [s.id, s.column]))
 const state = { layer: variableLayer(SOURCES[0], variables[SOURCES[0].id], SOURCES[0].column), mode: 'preview', step: 6,
   field: null, version: 0, loading: 0, direction: 1 }
@@ -550,19 +551,39 @@ const tickText = t => (t !== 0 && (Math.abs(t) >= 1e5 || Math.abs(t) < 1e-3) ? t
 
 // ---- panel -------------------------------------------------------------------------------------------------
 
+const GROUPS = ['Reanalysis', 'Satellite', 'Rain gauges']                 // tile groups, in panel order
+const TILE_ORDER = ['era5', 'era5land', 'cams', 'era5static', 'imerg', 'cpc']
+const sourceOf = () => SOURCES.find(s => s.id === state.layer.id.split(':')[0])
+const cap = text => text.charAt(0).toUpperCase() + text.slice(1)
+
+/** An element with a class and, optionally, text (set as text, never as HTML). */
+function el(tag, className, text) {
+  const e = document.createElement(tag)
+  if (className) e.className = className
+  if (text !== undefined) e.textContent = text
+  return e
+}
+
+/** One tile per source, grouped by kind of data: a strip of its first variable's colour ramp, its name, years and
+ *  number of variables. The reanalyses fill a 2 x 2 grid; Satellite and Rain gauges share the row below. */
 function buildLayerList() {
-  $('layers').replaceChildren(...SOURCES.map(source => {
-    const label = document.createElement('label')
-    label.className = 'option'
-    label.innerHTML = `<input type="radio" name="layer" value="${source.id}"><span><b>${source.label}</b>` +
-      `<small>${source.source.split(', ')[1]}${source.series ? `, ${source.series[0]}–${source.series[1]}` : ''}</small></span>`
-    label.querySelector('input').checked = source.id === state.layer.id.split(':')[0]
-    label.querySelector('input').addEventListener('change', async () => {
+  const tile = source => {
+    const b = el('button', 'tile'), info = meta.datasets[source.dataset]
+    b.type = 'button'; b.dataset.source = source.id
+    b.style.setProperty('--strip', `linear-gradient(90deg, ${RAMPS[source.strip].join(', ')})`)
+    const years = source.series ? `${source.series[0]}–${source.series[1]}` : 'fixed fields'
+    b.append(el('b', '', source.label), el('small', '', years), el('small', '', `${info.count} variables`))
+    b.addEventListener('click', async () => {
       variables[source.id] ??= await loadVariables(source)
       setLayer(variableLayer(source, variables[source.id], picked[source.id]))
     })
-    return label
-  }))
+    return b
+  }
+  const tiles = group => TILE_ORDER.map(id => SOURCES.find(s => s.id === id)).filter(s => s.group === group).map(tile)
+  const grid = (className, ...children) => { const d = el('div', className); d.append(...children); return d }
+  const [first, ...rest] = GROUPS
+  $('layers').replaceChildren(el('p', 'group', first), grid('tiles', ...tiles(first)),
+    grid('tiles pair', ...rest.map(g => grid('', el('p', 'group', g), ...tiles(g)))))
 }
 
 /** Show another layer, keeping the month (and year, where the new layer has it). */
@@ -571,22 +592,90 @@ function setLayer(layer) {
   state.layer = layer; syncControls(); state.step = stepFor(t); syncControls(); show()
 }
 
-/** The current source's variables, in its scales file's order, as the dropdown's options ("name (unit)"); a
- *  curated variable shows its own name and display unit. */
-function buildVariableList() {
-  const source = SOURCES.find(s => s.id === state.layer.id.split(':')[0])
-  $('variable').replaceChildren(...Object.keys(variables[source.id].variables).map(column => {
-    const layer = variableLayer(source, variables[source.id], column), option = document.createElement('option')
-    option.value = column
-    option.textContent = layer.unit ? `${layer.name} (${layer.unit})` : layer.name
-    return option
-  }))
-  $('variable').dataset.source = source.id
+// ---- variable picker: a button opening a searchable list of the source's variables, grouped by theme ------------
+
+const picker = { source: null, expanded: new Set() }     // the source listed; themes whose "N more" was clicked
+
+/** A variable's name and unit (as the layer shows them, curated where set) with its theme and description. */
+function about(source, column) {
+  const layer = variableLayer(source, variables[source.id], column)
+  return { column, name: cap(layer.name), unit: layer.unit ?? '', ...meta.variables[column] }
 }
-$('variable').addEventListener('change', e => {
-  const source = SOURCES.find(s => s.id === state.layer.id.split(':')[0])
-  picked[source.id] = e.target.value
-  setLayer(variableLayer(source, variables[source.id], picked[source.id]))
+
+/** The button (shown variable's name, unit and theme) and the description below it. */
+function showVariable() {
+  const v = about(sourceOf(), state.layer.column), text = el('span')
+  const name = el('b', '', `${v.name} `)
+  name.append(el('span', 'unit', v.unit))
+  text.append(name, el('small', '', v.theme))
+  const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  chevron.setAttribute('width', '14'); chevron.setAttribute('height', '14'); chevron.setAttribute('aria-hidden', 'true')
+  chevron.innerHTML = '<path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
+  $('variable-button').replaceChildren(text, chevron)
+  $('variable-about').textContent = v.about
+}
+
+/** The list: themes in variables.json's order, each with its count; a description once above the variables that
+ *  share it; four variables per theme until "N more" is clicked (all of them while searching, and always the
+ *  theme holding the shown variable). */
+function buildVariableList() {
+  const source = sourceOf(), query = $('variable-search').value.trim().toLowerCase()
+  const order = Object.keys(meta.variables)                    // themes, then THEMES' group order (build_variables)
+  const all = Object.keys(variables[source.id].variables).sort((a, b) => order.indexOf(a) - order.indexOf(b))
+    .map(column => about(source, column))
+  const hit = v => !query || [v.name, v.column, v.theme, v.about].some(t => t.toLowerCase().includes(query))
+  const out = []
+  for (const theme of meta.themes) {
+    const list = all.filter(v => v.theme === theme && hit(v))
+    if (!list.length) continue
+    const open = query || list.length <= 5 || picker.expanded.has(theme) || list.some(v => v.column === state.layer.column)
+    const heading = el('div', 'theme', `${theme} `)
+    heading.append(el('span', '', `(${list.length})`))
+    out.push(heading)
+    let last
+    for (const v of open ? list : list.slice(0, 4)) {
+      if (v.about !== last) out.push(el('div', 'about', last = v.about))
+      const choice = el('button', 'choice')
+      choice.type = 'button'; choice.dataset.column = v.column
+      choice.setAttribute('role', 'option'); choice.setAttribute('aria-selected', String(v.column === state.layer.column))
+      choice.append(el('span', '', v.name), el('span', 'unit', v.unit))
+      choice.addEventListener('click', () => choose(v.column))
+      out.push(choice)
+    }
+    if (!open) {
+      const more = el('button', 'more', `${list.length - 4} more`)
+      more.type = 'button'
+      more.addEventListener('click', () => { picker.expanded.add(theme); buildVariableList() })
+      out.push(more)
+    }
+  }
+  if (!out.length) out.push(el('div', 'about', 'No variable matches.'))
+  $('variable-groups').replaceChildren(...out)
+  $('variable-groups').dataset.count = String(all.length)             // for the tests: every variable, shown or not
+  $('variable-search').placeholder = `Search ${all.length} variables`
+}
+
+function setOpen(open) {
+  $('variable-list').hidden = !open
+  $('variable-button').setAttribute('aria-expanded', String(open))
+  $('variable-about').hidden = open                             // the open list shows the descriptions itself
+  if (open) { buildVariableList(); $('variable-search').focus() }
+}
+
+function choose(column) {
+  const source = sourceOf()
+  picked[source.id] = column
+  setOpen(false)
+  setLayer(variableLayer(source, variables[source.id], column))
+}
+
+$('variable-button').addEventListener('click', () => setOpen($('variable-list').hidden))
+$('variable-search').addEventListener('input', buildVariableList)
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('variable-list').hidden) { setOpen(false); $('variable-button').focus() }
+})
+document.addEventListener('click', e => {               // a click outside closes the list (a rebuilt "N more" is gone)
+  if (!$('variable-list').hidden && e.target.isConnected && !e.target.closest('.picker')) setOpen(false)
 })
 
 /** Source and time controls follow the layer: a layer without preview images is read live. */
@@ -594,8 +683,13 @@ function syncControls() {
   const hasPreview = Boolean(state.layer.preview || state.layer.normals || state.layer.static)
   $('source-section').hidden = $('month-section').hidden = Boolean(state.layer.static)   // fixed fields: no months
   if (state.layer.static) state.mode = 'preview'               // no years: the month slider's 12 steps, unused
-  if ($('variable').dataset.source !== state.layer.id.split(':')[0]) buildVariableList()
-  $('variable').value = state.layer.column
+  const source = sourceOf()
+  if (picker.source !== source.id) {                         // another source: a fresh, closed list
+    picker.source = source.id; picker.expanded.clear(); $('variable-search').value = ''; setOpen(false)
+  }
+  showVariable()
+  for (const t of document.querySelectorAll('.tile')) t.setAttribute('aria-pressed', String(t.dataset.source === source.id))
+  $('dataset-kind').replaceChildren(el('b', '', `${source.label}. `), cap(meta.datasets[source.dataset].kind) + '.')
   $('mode-preview').querySelector('small').textContent = state.layer.normals ? 'normals, Parquet' : 'images'
   $('mode-preview').disabled = !hasPreview
   if (!hasPreview && state.mode === 'preview') state.mode = 'live'
@@ -633,7 +727,7 @@ $('next').addEventListener('click', () => move(1))
 // ← → change the month and nothing else: handled before the map (which would pan) and the layer buttons (which
 // would switch layer) see them. With Shift, Alt, Ctrl or Meta they stay the map's (rotation).
 document.addEventListener('keydown', e => {
-  if (e.target.closest('input[type=range]') || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return
+  if (e.target.closest('input[type=range], input[type=search]') || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return
   if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return
   e.preventDefault(); e.stopPropagation()
   move(e.key === 'ArrowLeft' ? -1 : 1)

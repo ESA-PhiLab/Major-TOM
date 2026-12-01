@@ -18,31 +18,33 @@ const CELSIUS = { type: 'centred', min: -40, centre: 0, max: 40, ramp: 'coldHot'
 // `column`: the variable shown first. `curated`: variables with a hand-set name, display unit and scale (and, for
 // four of them, climatology preview images); every other variable uses its generated name, stored unit and scale.
 // `tables`: offer the slow comparison (every monthly file); off where the series files are large (ERA5, ERA5-Land).
+// `group`: the kind of data, which heads its tile in the panel; `strip`: the colour ramp of the variable shown first,
+// drawn along the top of its tile.
 export const SOURCES = [
-  { id: 'cpc', label: 'CPC', source: 'CPC, rain gauges', dataset: 'CPC-Monthly', column: 'cpc_precip',
+  { id: 'cpc', label: 'CPC', group: 'Rain gauges', strip: 'dryWet', source: 'CPC, rain gauges', dataset: 'CPC-Monthly', column: 'cpc_precip',
     series: [1979, 2025], normal: '1991–2020', tables: true, byCell: true,
     curated: {
       cpc_precip: { name: 'Precipitation', unit: 'mm per month', scale: PRECIP, preview: 'images/CPC-Monthly/precip/{MM}.png' },
       cpc_tmax: { name: 'Daily maximum temperature', unit: '°C', scale: CELSIUS, preview: 'images/CPC-Monthly/tmax/{MM}.png' },
       cpc_tmin: { name: 'Daily minimum temperature', unit: '°C', scale: CELSIUS } } },
-  { id: 'imerg', label: 'IMERG', source: 'IMERG, satellites', dataset: 'IMERG-Monthly', column: 'imerg_precip',
+  { id: 'imerg', label: 'IMERG', group: 'Satellite', strip: 'dryWet', source: 'IMERG, satellites', dataset: 'IMERG-Monthly', column: 'imerg_precip',
     series: [1998, 2024], normal: '1998–2024', tables: true, byCell: true,
     curated: {
       imerg_precip: { name: 'Precipitation', unit: 'mm per month', perMonth: m => HOURS[m - 1], scale: PRECIP,   // stored as mm/h
         preview: 'images/IMERG-Monthly/precip/{MM}.png' } } },
-  { id: 'cams', label: 'CAMS', source: 'CAMS, reanalysis', dataset: 'CAMS-Monthly', column: 'cams_pm2p5',
+  { id: 'cams', label: 'CAMS', group: 'Reanalysis', strip: 'haze', source: 'CAMS, reanalysis', dataset: 'CAMS-Monthly', column: 'cams_pm2p5',
     series: [2003, 2025], normal: '2003–2025', tables: true, byCell: true,
     curated: {                                                                                // stored as kg/m³
       cams_pm2p5: { name: 'Surface PM2.5', unit: 'µg/m³', perMonth: () => 1e9, preview: 'images/CAMS-Monthly/pm25/{MM}.png',
         scale: { type: 'log', min: 2, max: 150, ramp: 'haze', ticks: [2, 5, 10, 25, 50, 150] } },
       cams_pm10: { name: 'Surface PM10', unit: 'µg/m³', perMonth: () => 1e9,
         scale: { type: 'log', min: 5, max: 300, ramp: 'haze', ticks: [5, 10, 25, 50, 100, 300] } } } },
-  { id: 'era5land', label: 'ERA5-Land', source: 'ERA5-Land, reanalysis', dataset: 'ERA5Land-Monthly', column: 'era5land_t2m',
+  { id: 'era5land', label: 'ERA5-Land', group: 'Reanalysis', strip: 'coldHot', source: 'ERA5-Land, reanalysis', dataset: 'ERA5Land-Monthly', column: 'era5land_t2m',
     series: [1950, 2025], normal: '1991–2020', tables: false, byCell: true },
-  { id: 'era5', label: 'ERA5', source: 'ERA5, reanalysis', dataset: 'ERA5-Monthly', column: 'era5_t2m',
+  { id: 'era5', label: 'ERA5', group: 'Reanalysis', strip: 'coldHot', source: 'ERA5, reanalysis', dataset: 'ERA5-Monthly', column: 'era5_t2m',
     series: [1940, 2025], normal: '1991–2020', tables: false, byCell: true },
   // fixed fields, no months: overviews/static.parquet at globe scale, static.parquet zoomed in (loadStatic)
-  { id: 'era5static', label: 'ERA5-Static', source: 'ERA5, fixed fields', dataset: 'ERA5-Static', column: 'era5_z',
+  { id: 'era5static', label: 'ERA5-Static', group: 'Reanalysis', strip: 'magnitude', source: 'ERA5, fixed fields', dataset: 'ERA5-Static', column: 'era5_z',
     static: true,
     curated: {                                                                    // stored as geopotential, m² s⁻²
       era5_z: { name: 'Surface height', unit: 'm', perMonth: () => 1 / 9.80665,
@@ -50,6 +52,9 @@ export const SOURCES = [
 ]
 
 /** A source's variables: names, units and colour scales (scales/<dataset>.json, made by build_scales.py). */
+/** Themes, dataset counts and kinds, and each variable's theme and description (variables.json, build_variables.py). */
+export const loadMeta = () => fetch('variables.json' + location.search).then(r => r.json())
+
 export const loadVariables = source => fetch(`scales/${source.dataset}.json` + location.search).then(r => r.json())
 
 /** The layer for one (source, variable): what the map, legend and cell panel read. A curated variable keeps its

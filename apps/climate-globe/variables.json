@@ -1,1178 +1,1231 @@
 {
- "cams_tc_no2": {
-  "theme": "Gases in the air column",
-  "about": "Total column of NO₂"
- },
- "cams_tc_o3": {
-  "theme": "Gases in the air column",
-  "about": "Total column of O₃"
- },
- "cams_tc_co": {
-  "theme": "Gases in the air column",
-  "about": "Total column of CO"
- },
- "cams_tc_so2": {
-  "theme": "Gases in the air column",
-  "about": "Total column of SO₂"
- },
- "cams_tc_hcho": {
-  "theme": "Gases in the air column",
-  "about": "Total column of formaldehyde"
- },
- "cams_tc_ch4": {
-  "theme": "Gases in the air column",
-  "about": "Total column of methane"
- },
- "cams_aod550": {
-  "theme": "Aerosols",
-  "about": "Total aerosol optical depth at 550 nm"
- },
- "cams_aod550_dust": {
-  "theme": "Aerosols",
-  "about": "Aerosol optical depth at 550 nm of dust only"
- },
- "cams_aod550_seasalt": {
-  "theme": "Aerosols",
-  "about": "Aerosol optical depth at 550 nm of sea salt only"
- },
- "cams_aod550_bc": {
-  "theme": "Aerosols",
-  "about": "Aerosol optical depth at 550 nm of black carbon only"
- },
- "cams_aod550_om": {
-  "theme": "Aerosols",
-  "about": "Aerosol optical depth at 550 nm of organic matter only"
- },
- "cams_aod550_sulphate": {
-  "theme": "Aerosols",
-  "about": "Aerosol optical depth at 550 nm of sulphate only"
- },
- "cams_pm2p5": {
-  "theme": "Particulate matter",
-  "about": "Particulate matter below 2.5 µm at the surface (air quality)"
- },
- "cams_pm10": {
-  "theme": "Particulate matter",
-  "about": "Particulate matter below 10 µm at the surface (air quality)"
- },
- "cams_no2": {
-  "theme": "Gases near the ground",
-  "about": "NO₂ at the lowest model level, near the surface (air quality)"
- },
- "cams_o3": {
-  "theme": "Gases near the ground",
-  "about": "O₃ at the lowest model level, near the surface (air quality)"
- },
- "cams_co": {
-  "theme": "Gases near the ground",
-  "about": "CO at the lowest model level, near the surface (air quality)"
- },
- "cams_so2": {
-  "theme": "Gases near the ground",
-  "about": "SO₂ at the lowest model level, near the surface (air quality)"
- },
- "cams_hcho": {
-  "theme": "Gases near the ground",
-  "about": "Formaldehyde at the lowest model level, near the surface (air quality)"
- },
- "cpc_precip": {
-  "theme": "Precipitation",
-  "about": "Total precipitation in the month from rain gauges (sum of daily totals)"
- },
- "cpc_tmax": {
-  "theme": "Temperature",
-  "about": "Mean of the daily maximum temperature from weather stations"
- },
- "cpc_tmin": {
-  "theme": "Temperature",
-  "about": "Mean of the daily minimum temperature from weather stations"
- },
- "cpc_gauges": {
-  "theme": "Data quality",
-  "about": "Rain gauges counted in the 1.5° × 1.5° around the cell, averaged over the month's days"
- },
- "era5_u100": {
-  "theme": "Wind",
-  "about": "Wind 100 m above the ground, at wind-turbine height"
- },
- "era5_v100": {
-  "theme": "Wind",
-  "about": "Wind 100 m above the ground, at wind-turbine height"
- },
- "era5_u10n": {
-  "theme": "Wind",
-  "about": "Wind as it would be in neutral air; matches wind measured by satellite scatterometers and SAR over the sea"
- },
- "era5_u10": {
-  "theme": "Wind",
-  "about": "Wind 10 m above the ground, as its eastward (u) and northward (v) parts"
- },
- "era5_v10n": {
-  "theme": "Wind",
-  "about": "Wind as it would be in neutral air; matches wind measured by satellite scatterometers and SAR over the sea"
- },
- "era5_v10": {
-  "theme": "Wind",
-  "about": "Wind 10 m above the ground, as its eastward (u) and northward (v) parts"
- },
- "era5_d2m": {
-  "theme": "Temperature and humidity near the ground",
-  "about": "Air temperature and dew point 2 m above the ground"
- },
- "era5_t2m": {
-  "theme": "Temperature and humidity near the ground",
-  "about": "Air temperature and dew point 2 m above the ground"
- },
- "era5_rhoao": {
-  "theme": "Pressure and the air column",
-  "about": "Air density and convection over the sea, from the wave model"
- },
- "era5_bfi": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_bld": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Momentum and energy the air loses to the ground, in the model"
- },
- "era5_blh": {
-  "theme": "Pressure and the air column",
-  "about": "Height of the lowest, well-mixed layer of air (air quality, haze)"
- },
- "era5_chnk": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_cdir": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Radiation as it would be without clouds; the difference is the effect of clouds"
- },
- "era5_cbh": {
-  "theme": "Clouds",
-  "about": "Height of the cloud base above the ground"
- },
- "era5_cdww": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_cape": {
-  "theme": "Pressure and the air column",
-  "about": "Energy available to rising air: the potential for thunderstorms"
- },
- "era5_cin": {
-  "theme": "Pressure and the air column",
-  "about": "Further thunderstorm indices"
- },
- "era5_cp": {
-  "theme": "Precipitation",
-  "about": "Precipitation from showers and thunderstorms (convective) and from large weather systems"
- },
- "era5_crr": {
-  "theme": "Precipitation",
-  "about": "Precipitation rates at the moment of the time stamp; they repeat the totals"
- },
- "era5_csf": {
-  "theme": "Snow",
-  "about": "Snowfall from showers and from large weather systems, as totals and rates"
- },
- "era5_csfr": {
-  "theme": "Snow",
-  "about": "Snowfall from showers and from large weather systems, as totals and rates"
- },
- "era5_uvb": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Ultraviolet radiation reaching the ground"
- },
- "era5_dctb": {
-  "theme": "Radio propagation",
-  "about": "Layers of air that bend radio waves (radar and radio propagation)"
- },
- "era5_lgws": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Momentum and energy the air loses to the ground, in the model"
- },
- "era5_ewss": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Drag of the wind on the surface"
- },
- "era5_e": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Water evaporated, and water that could evaporate if it were available (drought)"
- },
- "era5_fal": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Share of sunlight reflected by the surface, as used by the model"
- },
- "era5_flsr": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Momentum and energy the air loses to the ground, in the model"
- },
- "era5_fsr": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Roughness of the surface, as felt by the wind"
- },
- "era5_wstar": {
-  "theme": "Pressure and the air column",
-  "about": "Air density and convection over the sea, from the wave model"
- },
- "era5_zust": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Drag of the wind on the surface"
- },
- "era5_gwd": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Momentum and energy the air loses to the ground, in the model"
- },
- "era5_hcc": {
-  "theme": "Clouds",
-  "about": "Share of the sky covered by cloud: in all, and at low, medium and high levels"
- },
- "era5_istl1": {
-  "theme": "Sea surface and sea ice",
-  "about": "Temperature inside the sea ice, in four layers"
- },
- "era5_istl2": {
-  "theme": "Sea surface and sea ice",
-  "about": "Temperature inside the sea ice, in four layers"
- },
- "era5_istl3": {
-  "theme": "Sea surface and sea ice",
-  "about": "Temperature inside the sea ice, in four layers"
- },
- "era5_istl4": {
-  "theme": "Sea surface and sea ice",
-  "about": "Temperature inside the sea ice, in four layers"
- },
- "era5_i10fg": {
-  "theme": "Wind",
-  "about": "Gust at the moment of the time stamp; the hourly maximum gust is usually more useful"
- },
- "era5_iews": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Heat, moisture and wind-stress fluxes at the moment of the time stamp; they repeat the totals"
- },
- "era5_ilspf": {
-  "theme": "Precipitation",
-  "about": "Precipitation rates at the moment of the time stamp; they repeat the totals"
- },
- "era5_ie": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Heat, moisture and wind-stress fluxes at the moment of the time stamp; they repeat the totals"
- },
- "era5_inss": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Heat, moisture and wind-stress fluxes at the moment of the time stamp; they repeat the totals"
- },
- "era5_ishf": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Heat, moisture and wind-stress fluxes at the moment of the time stamp; they repeat the totals"
- },
- "era5_kx": {
-  "theme": "Pressure and the air column",
-  "about": "Further thunderstorm indices"
- },
- "era5_lblt": {
-  "theme": "Lakes",
-  "about": "Temperature at the lake bottom"
- },
- "era5_licd": {
-  "theme": "Lakes",
-  "about": "Lake surface temperature and lake ice thickness"
- },
- "era5_lict": {
-  "theme": "Lakes",
-  "about": "Further lake temperatures and the depth of the mixed layer"
- },
- "era5_lmld": {
-  "theme": "Lakes",
-  "about": "Further lake temperatures and the depth of the mixed layer"
- },
- "era5_lmlt": {
-  "theme": "Lakes",
-  "about": "Lake surface temperature and lake ice thickness"
- },
- "era5_ltlt": {
-  "theme": "Lakes",
-  "about": "Further lake temperatures and the depth of the mixed layer"
- },
- "era5_lsp": {
-  "theme": "Precipitation",
-  "about": "Precipitation from showers and thunderstorms (convective) and from large weather systems"
- },
- "era5_lspf": {
-  "theme": "Precipitation",
-  "about": "Precipitation rates at the moment of the time stamp; they repeat the totals"
- },
- "era5_lsrr": {
-  "theme": "Precipitation",
-  "about": "Precipitation rates at the moment of the time stamp; they repeat the totals"
- },
- "era5_lsf": {
-  "theme": "Snow",
-  "about": "Snowfall from showers and from large weather systems, as totals and rates"
- },
- "era5_lssfr": {
-  "theme": "Snow",
-  "about": "Snowfall from showers and from large weather systems, as totals and rates"
- },
- "era5_lai_hv": {
-  "theme": "Vegetation",
-  "about": "Leaf area: a fixed yearly cycle in ERA5, the same every year"
- },
- "era5_lai_lv": {
-  "theme": "Vegetation",
-  "about": "Leaf area: a fixed yearly cycle in ERA5, the same every year"
- },
- "era5_lcc": {
-  "theme": "Clouds",
-  "about": "Share of the sky covered by cloud: in all, and at low, medium and high levels"
- },
- "era5_hmax": {
-  "theme": "Ocean waves",
-  "about": "Peak period, highest waves, and wind waves separated from swell"
- },
- "era5_mdts": {
-  "theme": "Ocean waves",
-  "about": "Peak period, highest waves, and wind waves separated from swell"
- },
- "era5_mdww": {
-  "theme": "Ocean waves",
-  "about": "Peak period, highest waves, and wind waves separated from swell"
- },
- "era5_mpts": {
-  "theme": "Ocean waves",
-  "about": "Peak period, highest waves, and wind waves separated from swell"
- },
- "era5_mpww": {
-  "theme": "Ocean waves",
-  "about": "Peak period, highest waves, and wind waves separated from swell"
- },
- "era5_msl": {
-  "theme": "Pressure and the air column",
-  "about": "Air pressure at the surface and reduced to sea level (weather systems)"
- },
- "era5_msqs": {
-  "theme": "Ocean waves",
-  "about": "Steepness of the sea surface; affects radar backscatter and sun glint in optical images"
- },
- "era5_dndza": {
-  "theme": "Radio propagation",
-  "about": "Layers of air that bend radio waves (radar and radio propagation)"
- },
- "era5_mwd": {
-  "theme": "Ocean waves",
-  "about": "Height, period and direction of the waves (coasts, radar images of the sea)"
- },
- "era5_mwd1": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_mwd2": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_mwd3": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_mwp": {
-  "theme": "Ocean waves",
-  "about": "Height, period and direction of the waves (coasts, radar images of the sea)"
- },
- "era5_mp1": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_p1ps": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_p1ww": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_p2ps": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_p2ww": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_mwp1": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_mwp2": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_mwp3": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_mp2": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_mcc": {
-  "theme": "Clouds",
-  "about": "Share of the sky covered by cloud: in all, and at low, medium and high levels"
- },
- "era5_dndzn": {
-  "theme": "Radio propagation",
-  "about": "Layers of air that bend radio waves (radar and radio propagation)"
- },
- "era5_alnid": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Surface reflectance in UV-visible and near-infrared light, from the model's fixed background"
- },
- "era5_alnip": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Surface reflectance in UV-visible and near-infrared light, from the model's fixed background"
- },
- "era5_phioc": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_phiaw": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_tauoc": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_mgws": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Momentum and energy the air loses to the ground, in the model"
- },
- "era5_nsss": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Drag of the wind on the surface"
- },
- "era5_dwi": {
-  "theme": "Wind",
-  "about": "Wind used by the ocean wave model; over the sea only"
- },
- "era5_wind": {
-  "theme": "Wind",
-  "about": "Wind used by the ocean wave model; over the sea only"
- },
- "era5_pp1d": {
-  "theme": "Ocean waves",
-  "about": "Peak period, highest waves, and wind waves separated from swell"
- },
- "era5_tmax": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_pev": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Water evaporated, and water that could evaporate if it were available (drought)"
- },
- "era5_ro": {
-  "theme": "Soil and runoff",
-  "about": "Water running off: in all, over the surface and below it"
- },
- "era5_siconc": {
-  "theme": "Sea surface and sea ice",
-  "about": "Sea surface temperature and sea ice cover"
- },
- "era5_sst": {
-  "theme": "Sea surface and sea ice",
-  "about": "Sea surface temperature and sea ice cover"
- },
- "era5_swh": {
-  "theme": "Ocean waves",
-  "about": "Height, period and direction of the waves (coasts, radar images of the sea)"
- },
- "era5_shts": {
-  "theme": "Ocean waves",
-  "about": "Height, period and direction of the waves (coasts, radar images of the sea)"
- },
- "era5_shww": {
-  "theme": "Ocean waves",
-  "about": "Height, period and direction of the waves (coasts, radar images of the sea)"
- },
- "era5_swh1": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_swh2": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_swh3": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_src": {
-  "theme": "Soil and runoff",
-  "about": "Water held on leaves and on the surface after rain"
- },
- "era5_skt": {
-  "theme": "Temperature and humidity near the ground",
-  "about": "Temperature of the surface itself; comparable with satellite land surface temperature"
- },
- "era5_asn": {
-  "theme": "Snow",
-  "about": "Snow falling, lying on the ground and melting"
- },
- "era5_rsn": {
-  "theme": "Snow",
-  "about": "Snow falling, lying on the ground and melting"
- },
- "era5_sd": {
-  "theme": "Snow",
-  "about": "Snow falling, lying on the ground and melting"
- },
- "era5_es": {
-  "theme": "Snow",
-  "about": "Snow turning to vapour, and the temperature of the snowpack"
- },
- "era5_sf": {
-  "theme": "Snow",
-  "about": "Snow falling, lying on the ground and melting"
- },
- "era5_smlt": {
-  "theme": "Snow",
-  "about": "Snow falling, lying on the ground and melting"
- },
- "era5_stl1": {
-  "theme": "Soil and runoff",
-  "about": "Soil temperature at 0–7, 7–28, 28–100 and 100–289 cm"
- },
- "era5_stl2": {
-  "theme": "Soil and runoff",
-  "about": "Soil temperature at 0–7, 7–28, 28–100 and 100–289 cm"
- },
- "era5_stl3": {
-  "theme": "Soil and runoff",
-  "about": "Soil temperature at 0–7, 7–28, 28–100 and 100–289 cm"
- },
- "era5_stl4": {
-  "theme": "Soil and runoff",
-  "about": "Soil temperature at 0–7, 7–28, 28–100 and 100–289 cm"
- },
- "era5_ssro": {
-  "theme": "Soil and runoff",
-  "about": "Water running off: in all, over the surface and below it"
- },
- "era5_slhf": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Heat carried from the ground to the air by evaporation and by warming"
- },
- "era5_ssr": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Radiation absorbed by the ground: incoming minus outgoing (energy balance)"
- },
- "era5_ssrc": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Radiation as it would be without clouds; the difference is the effect of clouds"
- },
- "era5_str": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Radiation absorbed by the ground: incoming minus outgoing (energy balance)"
- },
- "era5_strc": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Radiation as it would be without clouds; the difference is the effect of clouds"
- },
- "era5_sp": {
-  "theme": "Pressure and the air column",
-  "about": "Air pressure at the surface and reduced to sea level (weather systems)"
- },
- "era5_sro": {
-  "theme": "Soil and runoff",
-  "about": "Water running off: in all, over the surface and below it"
- },
- "era5_sshf": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Heat carried from the ground to the air by evaporation and by warming"
- },
- "era5_ssrdc": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Radiation as it would be without clouds; the difference is the effect of clouds"
- },
- "era5_ssrd": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Sunlight and heat radiation reaching the ground"
- },
- "era5_strdc": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Radiation as it would be without clouds; the difference is the effect of clouds"
- },
- "era5_strd": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Sunlight and heat radiation reaching the ground"
- },
- "era5_tsn": {
-  "theme": "Snow",
-  "about": "Snow turning to vapour, and the temperature of the snowpack"
- },
- "era5_tisr": {
-  "theme": "Radiation at the top of the atmosphere",
-  "about": "Sunlight arriving at the top of the atmosphere (day length, season)"
- },
- "era5_tsr": {
-  "theme": "Radiation at the top of the atmosphere",
-  "about": "Further radiation terms at the top of the atmosphere"
- },
- "era5_tsrc": {
-  "theme": "Radiation at the top of the atmosphere",
-  "about": "Further radiation terms at the top of the atmosphere"
- },
- "era5_ttr": {
-  "theme": "Radiation at the top of the atmosphere",
-  "about": "Heat radiation leaving the top of the atmosphere; low values mark tall storm clouds"
- },
- "era5_ttrc": {
-  "theme": "Radiation at the top of the atmosphere",
-  "about": "Further radiation terms at the top of the atmosphere"
- },
- "era5_tcc": {
-  "theme": "Clouds",
-  "about": "Share of the sky covered by cloud: in all, and at low, medium and high levels"
- },
- "era5_tciw": {
-  "theme": "Clouds",
-  "about": "Liquid water and ice in clouds (cloud thickness)"
- },
- "era5_tclw": {
-  "theme": "Clouds",
-  "about": "Liquid water and ice in clouds (cloud thickness)"
- },
- "era5_tco3": {
-  "theme": "Pressure and the air column",
-  "about": "Ozone in the whole air column; used to correct optical images"
- },
- "era5_tcrw": {
-  "theme": "Clouds",
-  "about": "Rain and snow falling through the air column"
- },
- "era5_tcsw": {
-  "theme": "Clouds",
-  "about": "Rain and snow falling through the air column"
- },
- "era5_tcslw": {
-  "theme": "Clouds",
-  "about": "Liquid cloud water below 0 °C, found in mixed-phase clouds"
- },
- "era5_tcw": {
-  "theme": "Pressure and the air column",
-  "about": "All water in the air column: vapour, cloud, rain and snow"
- },
- "era5_tcwv": {
-  "theme": "Pressure and the air column",
-  "about": "Water vapour in the whole air column; used to correct optical images and radar delays"
- },
- "era5_tp": {
-  "theme": "Precipitation",
-  "about": "Rain and snow reaching the ground"
- },
- "era5_fdir": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Direct sunlight, without the scattered part (shadows, solar energy)"
- },
- "era5_totalx": {
-  "theme": "Pressure and the air column",
-  "about": "Further thunderstorm indices"
- },
- "era5_tplb": {
-  "theme": "Radio propagation",
-  "about": "Layers of air that bend radio waves (radar and radio propagation)"
- },
- "era5_tplt": {
-  "theme": "Radio propagation",
-  "about": "Layers of air that bend radio waves (radar and radio propagation)"
- },
- "era5_ust": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_aluvd": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Surface reflectance in UV-visible and near-infrared light, from the model's fixed background"
- },
- "era5_aluvp": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Surface reflectance in UV-visible and near-infrared light, from the model's fixed background"
- },
- "era5_vst": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_viiwd": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vilwd": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vigd": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_viked": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vimad": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vimdf": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_viozd": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vithed": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vited": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_viiwe": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vilwe": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vige": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vithee": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vikee": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vimae": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vioze": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vitee": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_viwve": {
-  "theme": "Air column totals and transport",
-  "about": "Water vapour carried sideways through the air column (atmospheric rivers)"
- },
- "era5_viec": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vike": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vima": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vimat": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_viiwn": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vilwn": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vign": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vithen": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_viken": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_viman": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_viozn": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_viten": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_viwvn": {
-  "theme": "Air column totals and transport",
-  "about": "Water vapour carried sideways through the air column (atmospheric rivers)"
- },
- "era5_vipie": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vipile": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vit": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vithe": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vitoe": {
-  "theme": "Air column totals and transport",
-  "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
- },
- "era5_vimd": {
-  "theme": "Pressure and the air column",
-  "about": "Moisture converging into the air column (heavy rain)"
- },
- "era5_swvl1": {
-  "theme": "Soil and runoff",
-  "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm"
- },
- "era5_swvl2": {
-  "theme": "Soil and runoff",
-  "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm"
- },
- "era5_swvl3": {
-  "theme": "Soil and runoff",
-  "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm"
- },
- "era5_swvl4": {
-  "theme": "Soil and runoff",
-  "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm"
- },
- "era5_wdw": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_dwps": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_dwww": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_wsk": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_wsp": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_wss": {
-  "theme": "Ocean waves",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
- },
- "era5_deg0l": {
-  "theme": "Pressure and the air column",
-  "about": "Height of the 0 °C level (rain or snow in mountains)"
- },
- "era5_anor": {
-  "theme": "Fixed surface fields",
-  "about": "Roughness and slope of the terrain within each ERA5 grid box"
- },
- "era5_isor": {
-  "theme": "Fixed surface fields",
-  "about": "Roughness and slope of the terrain within each ERA5 grid box"
- },
- "era5_z": {
-  "theme": "Fixed surface fields",
-  "about": "Terrain height, land and sea, soil and vegetation types"
- },
- "era5_cvh": {
-  "theme": "Fixed surface fields",
-  "about": "Terrain height, land and sea, soil and vegetation types"
- },
- "era5_cl": {
-  "theme": "Fixed surface fields",
-  "about": "Lakes, and the depth of the sea floor"
- },
- "era5_dl": {
-  "theme": "Fixed surface fields",
-  "about": "Lakes, and the depth of the sea floor"
- },
- "era5_lshf": {
-  "theme": "Fixed surface fields",
-  "about": "Lakes, and the depth of the sea floor"
- },
- "era5_lsm": {
-  "theme": "Fixed surface fields",
-  "about": "Terrain height, land and sea, soil and vegetation types"
- },
- "era5_cvl": {
-  "theme": "Fixed surface fields",
-  "about": "Terrain height, land and sea, soil and vegetation types"
- },
- "era5_wmb": {
-  "theme": "Fixed surface fields",
-  "about": "Lakes, and the depth of the sea floor"
- },
- "era5_slor": {
-  "theme": "Fixed surface fields",
-  "about": "Roughness and slope of the terrain within each ERA5 grid box"
- },
- "era5_slt": {
-  "theme": "Fixed surface fields",
-  "about": "Terrain height, land and sea, soil and vegetation types"
- },
- "era5_sdfor": {
-  "theme": "Fixed surface fields",
-  "about": "Roughness and slope of the terrain within each ERA5 grid box"
- },
- "era5_sdor": {
-  "theme": "Fixed surface fields",
-  "about": "Roughness and slope of the terrain within each ERA5 grid box"
- },
- "era5_tvh": {
-  "theme": "Fixed surface fields",
-  "about": "Terrain height, land and sea, soil and vegetation types"
- },
- "era5_tvl": {
-  "theme": "Fixed surface fields",
-  "about": "Terrain height, land and sea, soil and vegetation types"
- },
- "era5land_t2m": {
-  "theme": "Temperature and humidity near the ground",
-  "about": "Air temperature and dew point 2 m above the ground"
- },
- "era5land_d2m": {
-  "theme": "Temperature and humidity near the ground",
-  "about": "Air temperature and dew point 2 m above the ground"
- },
- "era5land_u10": {
-  "theme": "Wind",
-  "about": "Wind 10 m above the ground, as its eastward (u) and northward (v) parts"
- },
- "era5land_v10": {
-  "theme": "Wind",
-  "about": "Wind 10 m above the ground, as its eastward (u) and northward (v) parts"
- },
- "era5land_sp": {
-  "theme": "Pressure and the air column",
-  "about": "Air pressure at the surface and reduced to sea level (weather systems)"
- },
- "era5land_tp": {
-  "theme": "Precipitation",
-  "about": "Rain and snow reaching the ground"
- },
- "era5land_sf": {
-  "theme": "Snow",
-  "about": "Snow falling, lying on the ground and melting"
- },
- "era5land_ssrd": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Sunlight and heat radiation reaching the ground"
- },
- "era5land_snowc": {
-  "theme": "Snow",
-  "about": "Share of the cell covered by snow"
- },
- "era5land_sd": {
-  "theme": "Snow",
-  "about": "Snow falling, lying on the ground and melting"
- },
- "era5land_swvl1": {
-  "theme": "Soil and runoff",
-  "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm"
- },
- "era5land_skt": {
-  "theme": "Temperature and humidity near the ground",
-  "about": "Temperature of the surface itself; comparable with satellite land surface temperature"
- },
- "era5land_e": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Water evaporated, and water that could evaporate if it were available (drought)"
- },
- "era5land_ro": {
-  "theme": "Soil and runoff",
-  "about": "Water running off: in all, over the surface and below it"
- },
- "era5land_ssr": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Radiation absorbed by the ground: incoming minus outgoing (energy balance)"
- },
- "era5land_str": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Radiation absorbed by the ground: incoming minus outgoing (energy balance)"
- },
- "era5land_strd": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Sunlight and heat radiation reaching the ground"
- },
- "era5land_slhf": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Heat carried from the ground to the air by evaporation and by warming"
- },
- "era5land_sshf": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Heat carried from the ground to the air by evaporation and by warming"
- },
- "era5land_swvl2": {
-  "theme": "Soil and runoff",
-  "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm"
- },
- "era5land_swvl3": {
-  "theme": "Soil and runoff",
-  "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm"
- },
- "era5land_swvl4": {
-  "theme": "Soil and runoff",
-  "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm"
- },
- "era5land_stl1": {
-  "theme": "Soil and runoff",
-  "about": "Soil temperature at 0–7, 7–28, 28–100 and 100–289 cm"
- },
- "era5land_stl2": {
-  "theme": "Soil and runoff",
-  "about": "Soil temperature at 0–7, 7–28, 28–100 and 100–289 cm"
- },
- "era5land_stl3": {
-  "theme": "Soil and runoff",
-  "about": "Soil temperature at 0–7, 7–28, 28–100 and 100–289 cm"
- },
- "era5land_stl4": {
-  "theme": "Soil and runoff",
-  "about": "Soil temperature at 0–7, 7–28, 28–100 and 100–289 cm"
- },
- "era5land_pev": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Water evaporated, and water that could evaporate if it were available (drought)"
- },
- "era5land_evabs": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Water evaporating from bare soil"
- },
- "era5land_evatc": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Water evaporating from the top of the canopy"
- },
- "era5land_evavt": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Water released by vegetation (transpiration)"
- },
- "era5land_evaow": {
-  "theme": "Heat, water and wind exchange at the surface",
-  "about": "Water evaporating from open water surfaces, excluding oceans"
- },
- "era5land_sro": {
-  "theme": "Soil and runoff",
-  "about": "Water running off: in all, over the surface and below it"
- },
- "era5land_ssro": {
-  "theme": "Soil and runoff",
-  "about": "Water running off: in all, over the surface and below it"
- },
- "era5land_sde": {
-  "theme": "Snow",
-  "about": "Depth of the snow, in metres"
- },
- "era5land_rsn": {
-  "theme": "Snow",
-  "about": "Snow falling, lying on the ground and melting"
- },
- "era5land_tsn": {
-  "theme": "Snow",
-  "about": "Snow turning to vapour, and the temperature of the snowpack"
- },
- "era5land_asn": {
-  "theme": "Snow",
-  "about": "Snow falling, lying on the ground and melting"
- },
- "era5land_smlt": {
-  "theme": "Snow",
-  "about": "Snow falling, lying on the ground and melting"
- },
- "era5land_es": {
-  "theme": "Snow",
-  "about": "Snow turning to vapour, and the temperature of the snowpack"
- },
- "era5land_fal": {
-  "theme": "Sunlight and radiation at the ground",
-  "about": "Share of sunlight reflected by the surface, as used by the model"
- },
- "era5land_src": {
-  "theme": "Soil and runoff",
-  "about": "Water held on leaves and on the surface after rain"
- },
- "era5land_lblt": {
-  "theme": "Lakes",
-  "about": "Temperature at the lake bottom"
- },
- "era5land_licd": {
-  "theme": "Lakes",
-  "about": "Lake surface temperature and lake ice thickness"
- },
- "era5land_lict": {
-  "theme": "Lakes",
-  "about": "Further lake temperatures and the depth of the mixed layer"
- },
- "era5land_lmld": {
-  "theme": "Lakes",
-  "about": "Further lake temperatures and the depth of the mixed layer"
- },
- "era5land_lmlt": {
-  "theme": "Lakes",
-  "about": "Lake surface temperature and lake ice thickness"
- },
- "era5land_ltlt": {
-  "theme": "Lakes",
-  "about": "Further lake temperatures and the depth of the mixed layer"
- },
- "era5land_lai_hv": {
-  "theme": "Vegetation",
-  "about": "Leaf area: a fixed yearly cycle in ERA5, the same every year"
- },
- "era5land_lai_lv": {
-  "theme": "Vegetation",
-  "about": "Leaf area: a fixed yearly cycle in ERA5, the same every year"
- },
- "imerg_precip": {
-  "theme": "Precipitation",
-  "about": "Mean precipitation rate over the month, estimated from a constellation of satellites"
- },
- "imerg_error": {
-  "theme": "Data quality",
-  "about": "Random error of the merged satellite-gauge estimate"
- },
- "imerg_gauge_weight": {
-  "theme": "Data quality",
-  "about": "Weight of rain gauges relative to the satellite estimate"
- },
- "imerg_quality": {
-  "theme": "Data quality",
-  "about": "Quality index of the precipitation, in equivalent gauges per 2.5° box"
- },
- "imerg_liquid": {
-  "theme": "Precipitation",
-  "about": "Probability that the precipitation was liquid"
+ "themes": [
+  "Temperature and humidity near the ground",
+  "Wind",
+  "Pressure and the air column",
+  "Clouds",
+  "Precipitation",
+  "Snow",
+  "Sunlight and radiation at the ground",
+  "Radiation at the top of the atmosphere",
+  "Heat, water and wind exchange at the surface",
+  "Soil and runoff",
+  "Vegetation",
+  "Lakes",
+  "Sea surface and sea ice",
+  "Ocean waves",
+  "Radio propagation",
+  "Air column totals and transport",
+  "Fixed surface fields",
+  "Temperature",
+  "Data quality",
+  "Particulate matter",
+  "Aerosols",
+  "Gases in the air column",
+  "Gases near the ground"
+ ],
+ "datasets": {
+  "CAMS-Monthly": {
+   "count": 19,
+   "kind": "reanalysis: an atmospheric chemistry model fitted to satellite observations; complete, without gaps"
+  },
+  "CPC-Monthly": {
+   "count": 4,
+   "kind": "analysis of rain-gauge and weather-station reports, interpolated to a 0.5° grid"
+  },
+  "ERA5-Monthly": {
+   "count": 201,
+   "kind": "reanalysis: a weather model fitted to observations; complete in space and time"
+  },
+  "ERA5-Static": {
+   "count": 16,
+   "kind": "the fixed description of the Earth's surface that ERA5's weather model uses: terrain, land and lake cover, soil and vegetation types; it does not change over time"
+  },
+  "ERA5Land-Monthly": {
+   "count": 49,
+   "kind": "reanalysis of the land surface: ERA5's land model rerun at 0.1°, driven by ERA5's atmosphere, with temperature, humidity and pressure adjusted to the finer terrain"
+  },
+  "IMERG-Monthly": {
+   "count": 5,
+   "kind": "precipitation estimated from passive-microwave and infrared satellite observations, calibrated to rain gauges"
+  }
+ },
+ "variables": {
+  "era5_d2m": {
+   "theme": "Temperature and humidity near the ground",
+   "about": "Air temperature and dew point 2 m above the ground"
+  },
+  "era5_t2m": {
+   "theme": "Temperature and humidity near the ground",
+   "about": "Air temperature and dew point 2 m above the ground"
+  },
+  "era5land_t2m": {
+   "theme": "Temperature and humidity near the ground",
+   "about": "Air temperature and dew point 2 m above the ground"
+  },
+  "era5land_d2m": {
+   "theme": "Temperature and humidity near the ground",
+   "about": "Air temperature and dew point 2 m above the ground"
+  },
+  "era5_skt": {
+   "theme": "Temperature and humidity near the ground",
+   "about": "Temperature of the surface itself; comparable with satellite land surface temperature"
+  },
+  "era5land_skt": {
+   "theme": "Temperature and humidity near the ground",
+   "about": "Temperature of the surface itself; comparable with satellite land surface temperature"
+  },
+  "era5_u10": {
+   "theme": "Wind",
+   "about": "Wind 10 m above the ground, as its eastward (u) and northward (v) parts"
+  },
+  "era5_v10": {
+   "theme": "Wind",
+   "about": "Wind 10 m above the ground, as its eastward (u) and northward (v) parts"
+  },
+  "era5land_u10": {
+   "theme": "Wind",
+   "about": "Wind 10 m above the ground, as its eastward (u) and northward (v) parts"
+  },
+  "era5land_v10": {
+   "theme": "Wind",
+   "about": "Wind 10 m above the ground, as its eastward (u) and northward (v) parts"
+  },
+  "era5_u100": {
+   "theme": "Wind",
+   "about": "Wind 100 m above the ground, at wind-turbine height"
+  },
+  "era5_v100": {
+   "theme": "Wind",
+   "about": "Wind 100 m above the ground, at wind-turbine height"
+  },
+  "era5_i10fg": {
+   "theme": "Wind",
+   "about": "Gust at the moment of the time stamp; the hourly maximum gust is usually more useful"
+  },
+  "era5_u10n": {
+   "theme": "Wind",
+   "about": "Wind as it would be in neutral air; matches wind measured by satellite scatterometers and SAR over the sea"
+  },
+  "era5_v10n": {
+   "theme": "Wind",
+   "about": "Wind as it would be in neutral air; matches wind measured by satellite scatterometers and SAR over the sea"
+  },
+  "era5_dwi": {
+   "theme": "Wind",
+   "about": "Wind used by the ocean wave model; over the sea only"
+  },
+  "era5_wind": {
+   "theme": "Wind",
+   "about": "Wind used by the ocean wave model; over the sea only"
+  },
+  "era5_msl": {
+   "theme": "Pressure and the air column",
+   "about": "Air pressure at the surface and reduced to sea level (weather systems)"
+  },
+  "era5_sp": {
+   "theme": "Pressure and the air column",
+   "about": "Air pressure at the surface and reduced to sea level (weather systems)"
+  },
+  "era5land_sp": {
+   "theme": "Pressure and the air column",
+   "about": "Air pressure at the surface and reduced to sea level (weather systems)"
+  },
+  "era5_tcwv": {
+   "theme": "Pressure and the air column",
+   "about": "Water vapour in the whole air column; used to correct optical images and radar delays"
+  },
+  "era5_tco3": {
+   "theme": "Pressure and the air column",
+   "about": "Ozone in the whole air column; used to correct optical images"
+  },
+  "era5_blh": {
+   "theme": "Pressure and the air column",
+   "about": "Height of the lowest, well-mixed layer of air (air quality, haze)"
+  },
+  "era5_deg0l": {
+   "theme": "Pressure and the air column",
+   "about": "Height of the 0 °C level (rain or snow in mountains)"
+  },
+  "era5_cape": {
+   "theme": "Pressure and the air column",
+   "about": "Energy available to rising air: the potential for thunderstorms"
+  },
+  "era5_tcw": {
+   "theme": "Pressure and the air column",
+   "about": "All water in the air column: vapour, cloud, rain and snow"
+  },
+  "era5_cin": {
+   "theme": "Pressure and the air column",
+   "about": "Further thunderstorm indices"
+  },
+  "era5_kx": {
+   "theme": "Pressure and the air column",
+   "about": "Further thunderstorm indices"
+  },
+  "era5_totalx": {
+   "theme": "Pressure and the air column",
+   "about": "Further thunderstorm indices"
+  },
+  "era5_vimd": {
+   "theme": "Pressure and the air column",
+   "about": "Moisture converging into the air column (heavy rain)"
+  },
+  "era5_rhoao": {
+   "theme": "Pressure and the air column",
+   "about": "Air density and convection over the sea, from the wave model"
+  },
+  "era5_wstar": {
+   "theme": "Pressure and the air column",
+   "about": "Air density and convection over the sea, from the wave model"
+  },
+  "era5_hcc": {
+   "theme": "Clouds",
+   "about": "Share of the sky covered by cloud: in all, and at low, medium and high levels"
+  },
+  "era5_lcc": {
+   "theme": "Clouds",
+   "about": "Share of the sky covered by cloud: in all, and at low, medium and high levels"
+  },
+  "era5_mcc": {
+   "theme": "Clouds",
+   "about": "Share of the sky covered by cloud: in all, and at low, medium and high levels"
+  },
+  "era5_tcc": {
+   "theme": "Clouds",
+   "about": "Share of the sky covered by cloud: in all, and at low, medium and high levels"
+  },
+  "era5_cbh": {
+   "theme": "Clouds",
+   "about": "Height of the cloud base above the ground"
+  },
+  "era5_tciw": {
+   "theme": "Clouds",
+   "about": "Liquid water and ice in clouds (cloud thickness)"
+  },
+  "era5_tclw": {
+   "theme": "Clouds",
+   "about": "Liquid water and ice in clouds (cloud thickness)"
+  },
+  "era5_tcslw": {
+   "theme": "Clouds",
+   "about": "Liquid cloud water below 0 °C, found in mixed-phase clouds"
+  },
+  "era5_tcrw": {
+   "theme": "Clouds",
+   "about": "Rain and snow falling through the air column"
+  },
+  "era5_tcsw": {
+   "theme": "Clouds",
+   "about": "Rain and snow falling through the air column"
+  },
+  "era5_tp": {
+   "theme": "Precipitation",
+   "about": "Rain and snow reaching the ground"
+  },
+  "era5land_tp": {
+   "theme": "Precipitation",
+   "about": "Rain and snow reaching the ground"
+  },
+  "era5_cp": {
+   "theme": "Precipitation",
+   "about": "Precipitation from showers and thunderstorms (convective) and from large weather systems"
+  },
+  "era5_lsp": {
+   "theme": "Precipitation",
+   "about": "Precipitation from showers and thunderstorms (convective) and from large weather systems"
+  },
+  "era5_crr": {
+   "theme": "Precipitation",
+   "about": "Precipitation rates at the moment of the time stamp; they repeat the totals"
+  },
+  "era5_ilspf": {
+   "theme": "Precipitation",
+   "about": "Precipitation rates at the moment of the time stamp; they repeat the totals"
+  },
+  "era5_lspf": {
+   "theme": "Precipitation",
+   "about": "Precipitation rates at the moment of the time stamp; they repeat the totals"
+  },
+  "era5_lsrr": {
+   "theme": "Precipitation",
+   "about": "Precipitation rates at the moment of the time stamp; they repeat the totals"
+  },
+  "cpc_precip": {
+   "theme": "Precipitation",
+   "about": "Total precipitation in the month from rain gauges (sum of daily totals)"
+  },
+  "imerg_precip": {
+   "theme": "Precipitation",
+   "about": "Mean precipitation rate over the month, estimated from a constellation of satellites"
+  },
+  "imerg_liquid": {
+   "theme": "Precipitation",
+   "about": "Probability that the precipitation was liquid"
+  },
+  "era5_asn": {
+   "theme": "Snow",
+   "about": "Snow falling, lying on the ground and melting"
+  },
+  "era5_rsn": {
+   "theme": "Snow",
+   "about": "Snow falling, lying on the ground and melting"
+  },
+  "era5_sd": {
+   "theme": "Snow",
+   "about": "Snow falling, lying on the ground and melting"
+  },
+  "era5_sf": {
+   "theme": "Snow",
+   "about": "Snow falling, lying on the ground and melting"
+  },
+  "era5_smlt": {
+   "theme": "Snow",
+   "about": "Snow falling, lying on the ground and melting"
+  },
+  "era5land_sf": {
+   "theme": "Snow",
+   "about": "Snow falling, lying on the ground and melting"
+  },
+  "era5land_sd": {
+   "theme": "Snow",
+   "about": "Snow falling, lying on the ground and melting"
+  },
+  "era5land_rsn": {
+   "theme": "Snow",
+   "about": "Snow falling, lying on the ground and melting"
+  },
+  "era5land_asn": {
+   "theme": "Snow",
+   "about": "Snow falling, lying on the ground and melting"
+  },
+  "era5land_smlt": {
+   "theme": "Snow",
+   "about": "Snow falling, lying on the ground and melting"
+  },
+  "era5_es": {
+   "theme": "Snow",
+   "about": "Snow turning to vapour, and the temperature of the snowpack"
+  },
+  "era5_tsn": {
+   "theme": "Snow",
+   "about": "Snow turning to vapour, and the temperature of the snowpack"
+  },
+  "era5land_tsn": {
+   "theme": "Snow",
+   "about": "Snow turning to vapour, and the temperature of the snowpack"
+  },
+  "era5land_es": {
+   "theme": "Snow",
+   "about": "Snow turning to vapour, and the temperature of the snowpack"
+  },
+  "era5_csf": {
+   "theme": "Snow",
+   "about": "Snowfall from showers and from large weather systems, as totals and rates"
+  },
+  "era5_csfr": {
+   "theme": "Snow",
+   "about": "Snowfall from showers and from large weather systems, as totals and rates"
+  },
+  "era5_lsf": {
+   "theme": "Snow",
+   "about": "Snowfall from showers and from large weather systems, as totals and rates"
+  },
+  "era5_lssfr": {
+   "theme": "Snow",
+   "about": "Snowfall from showers and from large weather systems, as totals and rates"
+  },
+  "era5land_snowc": {
+   "theme": "Snow",
+   "about": "Share of the cell covered by snow"
+  },
+  "era5land_sde": {
+   "theme": "Snow",
+   "about": "Depth of the snow, in metres"
+  },
+  "era5_ssrd": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Sunlight and heat radiation reaching the ground"
+  },
+  "era5_strd": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Sunlight and heat radiation reaching the ground"
+  },
+  "era5land_ssrd": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Sunlight and heat radiation reaching the ground"
+  },
+  "era5land_strd": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Sunlight and heat radiation reaching the ground"
+  },
+  "era5_ssr": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Radiation absorbed by the ground: incoming minus outgoing (energy balance)"
+  },
+  "era5_str": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Radiation absorbed by the ground: incoming minus outgoing (energy balance)"
+  },
+  "era5land_ssr": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Radiation absorbed by the ground: incoming minus outgoing (energy balance)"
+  },
+  "era5land_str": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Radiation absorbed by the ground: incoming minus outgoing (energy balance)"
+  },
+  "era5_fdir": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Direct sunlight, without the scattered part (shadows, solar energy)"
+  },
+  "era5_fal": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Share of sunlight reflected by the surface, as used by the model"
+  },
+  "era5land_fal": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Share of sunlight reflected by the surface, as used by the model"
+  },
+  "era5_cdir": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Radiation as it would be without clouds; the difference is the effect of clouds"
+  },
+  "era5_ssrc": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Radiation as it would be without clouds; the difference is the effect of clouds"
+  },
+  "era5_strc": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Radiation as it would be without clouds; the difference is the effect of clouds"
+  },
+  "era5_ssrdc": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Radiation as it would be without clouds; the difference is the effect of clouds"
+  },
+  "era5_strdc": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Radiation as it would be without clouds; the difference is the effect of clouds"
+  },
+  "era5_uvb": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Ultraviolet radiation reaching the ground"
+  },
+  "era5_alnid": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Surface reflectance in UV-visible and near-infrared light, from the model's fixed background"
+  },
+  "era5_alnip": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Surface reflectance in UV-visible and near-infrared light, from the model's fixed background"
+  },
+  "era5_aluvd": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Surface reflectance in UV-visible and near-infrared light, from the model's fixed background"
+  },
+  "era5_aluvp": {
+   "theme": "Sunlight and radiation at the ground",
+   "about": "Surface reflectance in UV-visible and near-infrared light, from the model's fixed background"
+  },
+  "era5_tisr": {
+   "theme": "Radiation at the top of the atmosphere",
+   "about": "Sunlight arriving at the top of the atmosphere (day length, season)"
+  },
+  "era5_ttr": {
+   "theme": "Radiation at the top of the atmosphere",
+   "about": "Heat radiation leaving the top of the atmosphere; low values mark tall storm clouds"
+  },
+  "era5_tsr": {
+   "theme": "Radiation at the top of the atmosphere",
+   "about": "Further radiation terms at the top of the atmosphere"
+  },
+  "era5_tsrc": {
+   "theme": "Radiation at the top of the atmosphere",
+   "about": "Further radiation terms at the top of the atmosphere"
+  },
+  "era5_ttrc": {
+   "theme": "Radiation at the top of the atmosphere",
+   "about": "Further radiation terms at the top of the atmosphere"
+  },
+  "era5_slhf": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Heat carried from the ground to the air by evaporation and by warming"
+  },
+  "era5_sshf": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Heat carried from the ground to the air by evaporation and by warming"
+  },
+  "era5land_slhf": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Heat carried from the ground to the air by evaporation and by warming"
+  },
+  "era5land_sshf": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Heat carried from the ground to the air by evaporation and by warming"
+  },
+  "era5_e": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Water evaporated, and water that could evaporate if it were available (drought)"
+  },
+  "era5_pev": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Water evaporated, and water that could evaporate if it were available (drought)"
+  },
+  "era5land_e": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Water evaporated, and water that could evaporate if it were available (drought)"
+  },
+  "era5land_pev": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Water evaporated, and water that could evaporate if it were available (drought)"
+  },
+  "era5_ewss": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Drag of the wind on the surface"
+  },
+  "era5_zust": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Drag of the wind on the surface"
+  },
+  "era5_nsss": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Drag of the wind on the surface"
+  },
+  "era5_fsr": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Roughness of the surface, as felt by the wind"
+  },
+  "era5_iews": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Heat, moisture and wind-stress fluxes at the moment of the time stamp; they repeat the totals"
+  },
+  "era5_ie": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Heat, moisture and wind-stress fluxes at the moment of the time stamp; they repeat the totals"
+  },
+  "era5_inss": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Heat, moisture and wind-stress fluxes at the moment of the time stamp; they repeat the totals"
+  },
+  "era5_ishf": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Heat, moisture and wind-stress fluxes at the moment of the time stamp; they repeat the totals"
+  },
+  "era5_bld": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Momentum and energy the air loses to the ground, in the model"
+  },
+  "era5_lgws": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Momentum and energy the air loses to the ground, in the model"
+  },
+  "era5_flsr": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Momentum and energy the air loses to the ground, in the model"
+  },
+  "era5_gwd": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Momentum and energy the air loses to the ground, in the model"
+  },
+  "era5_mgws": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Momentum and energy the air loses to the ground, in the model"
+  },
+  "era5land_evabs": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Water evaporating from bare soil"
+  },
+  "era5land_evaow": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Water evaporating from open water surfaces, excluding oceans"
+  },
+  "era5land_evatc": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Water evaporating from the top of the canopy"
+  },
+  "era5land_evavt": {
+   "theme": "Heat, water and wind exchange at the surface",
+   "about": "Water released by vegetation (transpiration)"
+  },
+  "era5_swvl1": {
+   "theme": "Soil and runoff",
+   "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm"
+  },
+  "era5_swvl2": {
+   "theme": "Soil and runoff",
+   "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm"
+  },
+  "era5_swvl3": {
+   "theme": "Soil and runoff",
+   "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm"
+  },
+  "era5_swvl4": {
+   "theme": "Soil and runoff",
+   "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm"
+  },
+  "era5land_swvl1": {
+   "theme": "Soil and runoff",
+   "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm"
+  },
+  "era5land_swvl2": {
+   "theme": "Soil and runoff",
+   "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm"
+  },
+  "era5land_swvl3": {
+   "theme": "Soil and runoff",
+   "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm"
+  },
+  "era5land_swvl4": {
+   "theme": "Soil and runoff",
+   "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm"
+  },
+  "era5_stl1": {
+   "theme": "Soil and runoff",
+   "about": "Soil temperature at 0–7, 7–28, 28–100 and 100–289 cm"
+  },
+  "era5_stl2": {
+   "theme": "Soil and runoff",
+   "about": "Soil temperature at 0–7, 7–28, 28–100 and 100–289 cm"
+  },
+  "era5_stl3": {
+   "theme": "Soil and runoff",
+   "about": "Soil temperature at 0–7, 7–28, 28–100 and 100–289 cm"
+  },
+  "era5_stl4": {
+   "theme": "Soil and runoff",
+   "about": "Soil temperature at 0–7, 7–28, 28–100 and 100–289 cm"
+  },
+  "era5land_stl1": {
+   "theme": "Soil and runoff",
+   "about": "Soil temperature at 0–7, 7–28, 28–100 and 100–289 cm"
+  },
+  "era5land_stl2": {
+   "theme": "Soil and runoff",
+   "about": "Soil temperature at 0–7, 7–28, 28–100 and 100–289 cm"
+  },
+  "era5land_stl3": {
+   "theme": "Soil and runoff",
+   "about": "Soil temperature at 0–7, 7–28, 28–100 and 100–289 cm"
+  },
+  "era5land_stl4": {
+   "theme": "Soil and runoff",
+   "about": "Soil temperature at 0–7, 7–28, 28–100 and 100–289 cm"
+  },
+  "era5_ro": {
+   "theme": "Soil and runoff",
+   "about": "Water running off: in all, over the surface and below it"
+  },
+  "era5_ssro": {
+   "theme": "Soil and runoff",
+   "about": "Water running off: in all, over the surface and below it"
+  },
+  "era5_sro": {
+   "theme": "Soil and runoff",
+   "about": "Water running off: in all, over the surface and below it"
+  },
+  "era5land_ro": {
+   "theme": "Soil and runoff",
+   "about": "Water running off: in all, over the surface and below it"
+  },
+  "era5land_sro": {
+   "theme": "Soil and runoff",
+   "about": "Water running off: in all, over the surface and below it"
+  },
+  "era5land_ssro": {
+   "theme": "Soil and runoff",
+   "about": "Water running off: in all, over the surface and below it"
+  },
+  "era5_src": {
+   "theme": "Soil and runoff",
+   "about": "Water held on leaves and on the surface after rain"
+  },
+  "era5land_src": {
+   "theme": "Soil and runoff",
+   "about": "Water held on leaves and on the surface after rain"
+  },
+  "era5_lai_hv": {
+   "theme": "Vegetation",
+   "about": "Leaf area: a fixed yearly cycle in ERA5, the same every year"
+  },
+  "era5_lai_lv": {
+   "theme": "Vegetation",
+   "about": "Leaf area: a fixed yearly cycle in ERA5, the same every year"
+  },
+  "era5land_lai_hv": {
+   "theme": "Vegetation",
+   "about": "Leaf area: a fixed yearly cycle in ERA5, the same every year"
+  },
+  "era5land_lai_lv": {
+   "theme": "Vegetation",
+   "about": "Leaf area: a fixed yearly cycle in ERA5, the same every year"
+  },
+  "era5_licd": {
+   "theme": "Lakes",
+   "about": "Lake surface temperature and lake ice thickness"
+  },
+  "era5_lmlt": {
+   "theme": "Lakes",
+   "about": "Lake surface temperature and lake ice thickness"
+  },
+  "era5land_licd": {
+   "theme": "Lakes",
+   "about": "Lake surface temperature and lake ice thickness"
+  },
+  "era5land_lmlt": {
+   "theme": "Lakes",
+   "about": "Lake surface temperature and lake ice thickness"
+  },
+  "era5_lict": {
+   "theme": "Lakes",
+   "about": "Further lake temperatures and the depth of the mixed layer"
+  },
+  "era5_lmld": {
+   "theme": "Lakes",
+   "about": "Further lake temperatures and the depth of the mixed layer"
+  },
+  "era5_ltlt": {
+   "theme": "Lakes",
+   "about": "Further lake temperatures and the depth of the mixed layer"
+  },
+  "era5land_lict": {
+   "theme": "Lakes",
+   "about": "Further lake temperatures and the depth of the mixed layer"
+  },
+  "era5land_lmld": {
+   "theme": "Lakes",
+   "about": "Further lake temperatures and the depth of the mixed layer"
+  },
+  "era5land_ltlt": {
+   "theme": "Lakes",
+   "about": "Further lake temperatures and the depth of the mixed layer"
+  },
+  "era5_lblt": {
+   "theme": "Lakes",
+   "about": "Temperature at the lake bottom"
+  },
+  "era5land_lblt": {
+   "theme": "Lakes",
+   "about": "Temperature at the lake bottom"
+  },
+  "era5_siconc": {
+   "theme": "Sea surface and sea ice",
+   "about": "Sea surface temperature and sea ice cover"
+  },
+  "era5_sst": {
+   "theme": "Sea surface and sea ice",
+   "about": "Sea surface temperature and sea ice cover"
+  },
+  "era5_istl1": {
+   "theme": "Sea surface and sea ice",
+   "about": "Temperature inside the sea ice, in four layers"
+  },
+  "era5_istl2": {
+   "theme": "Sea surface and sea ice",
+   "about": "Temperature inside the sea ice, in four layers"
+  },
+  "era5_istl3": {
+   "theme": "Sea surface and sea ice",
+   "about": "Temperature inside the sea ice, in four layers"
+  },
+  "era5_istl4": {
+   "theme": "Sea surface and sea ice",
+   "about": "Temperature inside the sea ice, in four layers"
+  },
+  "era5_mwd": {
+   "theme": "Ocean waves",
+   "about": "Height, period and direction of the waves (coasts, radar images of the sea)"
+  },
+  "era5_mwp": {
+   "theme": "Ocean waves",
+   "about": "Height, period and direction of the waves (coasts, radar images of the sea)"
+  },
+  "era5_swh": {
+   "theme": "Ocean waves",
+   "about": "Height, period and direction of the waves (coasts, radar images of the sea)"
+  },
+  "era5_shts": {
+   "theme": "Ocean waves",
+   "about": "Height, period and direction of the waves (coasts, radar images of the sea)"
+  },
+  "era5_shww": {
+   "theme": "Ocean waves",
+   "about": "Height, period and direction of the waves (coasts, radar images of the sea)"
+  },
+  "era5_msqs": {
+   "theme": "Ocean waves",
+   "about": "Steepness of the sea surface; affects radar backscatter and sun glint in optical images"
+  },
+  "era5_hmax": {
+   "theme": "Ocean waves",
+   "about": "Peak period, highest waves, and wind waves separated from swell"
+  },
+  "era5_mdts": {
+   "theme": "Ocean waves",
+   "about": "Peak period, highest waves, and wind waves separated from swell"
+  },
+  "era5_mdww": {
+   "theme": "Ocean waves",
+   "about": "Peak period, highest waves, and wind waves separated from swell"
+  },
+  "era5_mpts": {
+   "theme": "Ocean waves",
+   "about": "Peak period, highest waves, and wind waves separated from swell"
+  },
+  "era5_mpww": {
+   "theme": "Ocean waves",
+   "about": "Peak period, highest waves, and wind waves separated from swell"
+  },
+  "era5_pp1d": {
+   "theme": "Ocean waves",
+   "about": "Peak period, highest waves, and wind waves separated from swell"
+  },
+  "era5_bfi": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_chnk": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_cdww": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_mwd1": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_mwd2": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_mwd3": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_mp1": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_p1ps": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_p1ww": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_p2ps": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_p2ww": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_mwp1": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_mwp2": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_mwp3": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_mp2": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_phioc": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_phiaw": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_tauoc": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_tmax": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_swh1": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_swh2": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_swh3": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_ust": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_vst": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_wdw": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_dwps": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_dwww": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_wsk": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_wsp": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_wss": {
+   "theme": "Ocean waves",
+   "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms"
+  },
+  "era5_dctb": {
+   "theme": "Radio propagation",
+   "about": "Layers of air that bend radio waves (radar and radio propagation)"
+  },
+  "era5_dndza": {
+   "theme": "Radio propagation",
+   "about": "Layers of air that bend radio waves (radar and radio propagation)"
+  },
+  "era5_dndzn": {
+   "theme": "Radio propagation",
+   "about": "Layers of air that bend radio waves (radar and radio propagation)"
+  },
+  "era5_tplb": {
+   "theme": "Radio propagation",
+   "about": "Layers of air that bend radio waves (radar and radio propagation)"
+  },
+  "era5_tplt": {
+   "theme": "Radio propagation",
+   "about": "Layers of air that bend radio waves (radar and radio propagation)"
+  },
+  "era5_viwve": {
+   "theme": "Air column totals and transport",
+   "about": "Water vapour carried sideways through the air column (atmospheric rivers)"
+  },
+  "era5_viwvn": {
+   "theme": "Air column totals and transport",
+   "about": "Water vapour carried sideways through the air column (atmospheric rivers)"
+  },
+  "era5_viiwd": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vilwd": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vigd": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_viked": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vimad": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vimdf": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_viozd": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vithed": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vited": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_viiwe": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vilwe": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vige": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vithee": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vikee": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vimae": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vioze": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vitee": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_viec": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vike": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vima": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vimat": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_viiwn": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vilwn": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vign": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vithen": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_viken": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_viman": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_viozn": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_viten": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vipie": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vipile": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vit": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vithe": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_vitoe": {
+   "theme": "Air column totals and transport",
+   "about": "Further budgets of the air column: mass, energy, ozone and cloud water"
+  },
+  "era5_z": {
+   "theme": "Fixed surface fields",
+   "about": "Terrain height, land and sea, soil and vegetation types"
+  },
+  "era5_cvh": {
+   "theme": "Fixed surface fields",
+   "about": "Terrain height, land and sea, soil and vegetation types"
+  },
+  "era5_lsm": {
+   "theme": "Fixed surface fields",
+   "about": "Terrain height, land and sea, soil and vegetation types"
+  },
+  "era5_cvl": {
+   "theme": "Fixed surface fields",
+   "about": "Terrain height, land and sea, soil and vegetation types"
+  },
+  "era5_slt": {
+   "theme": "Fixed surface fields",
+   "about": "Terrain height, land and sea, soil and vegetation types"
+  },
+  "era5_tvh": {
+   "theme": "Fixed surface fields",
+   "about": "Terrain height, land and sea, soil and vegetation types"
+  },
+  "era5_tvl": {
+   "theme": "Fixed surface fields",
+   "about": "Terrain height, land and sea, soil and vegetation types"
+  },
+  "era5_anor": {
+   "theme": "Fixed surface fields",
+   "about": "Roughness and slope of the terrain within each ERA5 grid box"
+  },
+  "era5_isor": {
+   "theme": "Fixed surface fields",
+   "about": "Roughness and slope of the terrain within each ERA5 grid box"
+  },
+  "era5_slor": {
+   "theme": "Fixed surface fields",
+   "about": "Roughness and slope of the terrain within each ERA5 grid box"
+  },
+  "era5_sdfor": {
+   "theme": "Fixed surface fields",
+   "about": "Roughness and slope of the terrain within each ERA5 grid box"
+  },
+  "era5_sdor": {
+   "theme": "Fixed surface fields",
+   "about": "Roughness and slope of the terrain within each ERA5 grid box"
+  },
+  "era5_cl": {
+   "theme": "Fixed surface fields",
+   "about": "Lakes, and the depth of the sea floor"
+  },
+  "era5_dl": {
+   "theme": "Fixed surface fields",
+   "about": "Lakes, and the depth of the sea floor"
+  },
+  "era5_lshf": {
+   "theme": "Fixed surface fields",
+   "about": "Lakes, and the depth of the sea floor"
+  },
+  "era5_wmb": {
+   "theme": "Fixed surface fields",
+   "about": "Lakes, and the depth of the sea floor"
+  },
+  "cpc_tmax": {
+   "theme": "Temperature",
+   "about": "Mean of the daily maximum temperature from weather stations"
+  },
+  "cpc_tmin": {
+   "theme": "Temperature",
+   "about": "Mean of the daily minimum temperature from weather stations"
+  },
+  "cpc_gauges": {
+   "theme": "Data quality",
+   "about": "Rain gauges counted in the 1.5° × 1.5° around the cell, averaged over the month's days"
+  },
+  "imerg_error": {
+   "theme": "Data quality",
+   "about": "Random error of the merged satellite-gauge estimate"
+  },
+  "imerg_gauge_weight": {
+   "theme": "Data quality",
+   "about": "Weight of rain gauges relative to the satellite estimate"
+  },
+  "imerg_quality": {
+   "theme": "Data quality",
+   "about": "Quality index of the precipitation, in equivalent gauges per 2.5° box"
+  },
+  "cams_pm2p5": {
+   "theme": "Particulate matter",
+   "about": "Particulate matter below 2.5 µm at the surface (air quality)"
+  },
+  "cams_pm10": {
+   "theme": "Particulate matter",
+   "about": "Particulate matter below 10 µm at the surface (air quality)"
+  },
+  "cams_aod550": {
+   "theme": "Aerosols",
+   "about": "Total aerosol optical depth at 550 nm"
+  },
+  "cams_aod550_dust": {
+   "theme": "Aerosols",
+   "about": "Aerosol optical depth at 550 nm of dust only"
+  },
+  "cams_aod550_seasalt": {
+   "theme": "Aerosols",
+   "about": "Aerosol optical depth at 550 nm of sea salt only"
+  },
+  "cams_aod550_bc": {
+   "theme": "Aerosols",
+   "about": "Aerosol optical depth at 550 nm of black carbon only"
+  },
+  "cams_aod550_om": {
+   "theme": "Aerosols",
+   "about": "Aerosol optical depth at 550 nm of organic matter only"
+  },
+  "cams_aod550_sulphate": {
+   "theme": "Aerosols",
+   "about": "Aerosol optical depth at 550 nm of sulphate only"
+  },
+  "cams_tc_no2": {
+   "theme": "Gases in the air column",
+   "about": "Total column of NO₂"
+  },
+  "cams_tc_o3": {
+   "theme": "Gases in the air column",
+   "about": "Total column of O₃"
+  },
+  "cams_tc_co": {
+   "theme": "Gases in the air column",
+   "about": "Total column of CO"
+  },
+  "cams_tc_so2": {
+   "theme": "Gases in the air column",
+   "about": "Total column of SO₂"
+  },
+  "cams_tc_hcho": {
+   "theme": "Gases in the air column",
+   "about": "Total column of formaldehyde"
+  },
+  "cams_tc_ch4": {
+   "theme": "Gases in the air column",
+   "about": "Total column of methane"
+  },
+  "cams_no2": {
+   "theme": "Gases near the ground",
+   "about": "NO₂ at the lowest model level, near the surface (air quality)"
+  },
+  "cams_o3": {
+   "theme": "Gases near the ground",
+   "about": "O₃ at the lowest model level, near the surface (air quality)"
+  },
+  "cams_co": {
+   "theme": "Gases near the ground",
+   "about": "CO at the lowest model level, near the surface (air quality)"
+  },
+  "cams_so2": {
+   "theme": "Gases near the ground",
+   "about": "SO₂ at the lowest model level, near the surface (air quality)"
+  },
+  "cams_hcho": {
+   "theme": "Gases near the ground",
+   "about": "Formaldehyde at the lowest model level, near the surface (air quality)"
+  }
  }
 }
