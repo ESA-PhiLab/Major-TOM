@@ -10,17 +10,20 @@
               docs/evidence/python_cell_read.json)
               Basemap coastlines (longitude, latitude) for the globe
     shapes  Natural Earth 1:10m land and European lakes around Loch Lomond -> WORK/data/region.npz   (python-last env)
+    wall    Core metadata + thumbnails from Hugging Face -> WORK/data/wall/ (the opening wall; picks.json)
     clips   app recordings (capture_apps.py, from the live Spaces) -> WORK/data/clips/<app>-<layout>/%05d.png, 30 fps
     render  frame(i, layout) -> WORK/frames-<layout>/%05d.png (one process per CPU) -> ffmpeg (H.264, yuv420p)
     thumbnail  the flag logo, six January normals on six globes, "Two more datasets just dropped." -> WORK/thumbnail-square.png
 
 Scenes, in the order of ORDER (durations, seconds; SCENES adds them up): the flag fills, cell by cell, and becomes
-the logo 7.6; the globe zooms into Loch Lomond while two lines ask about weather and climate context 10.5 (1.3x
-slower); slide 3.5; card "Dataset 1 of 2" 3.5; ERA5 temperature normals, then six normals on six globes and the
-variable count 12.0 (0.48 s a month); slide 3.0; monthly ERA5 temperature at Loch Lomond 1940-2025 8.0; slide 3.0;
+the logo 6.7; a wall of Core thumbnails (Sentinel-2, Sentinel-1, DEM) with the sample counts, then Loch Lomond's
+three as one stack beside an empty "?" slot, under two lines about weather and climate context 10.5; slide 3.5;
+card "Dataset 1 of 2" 3.5; ERA5 temperature normals, then six normals on six globes and the
+variable count 12.0 (0.48 s a month); slide 3.0; monthly ERA5 temperature at Loch Lomond 1940-2025 6.5; slide 3.0;
 the Climate Globe app (recording, 1.5x slower) 17.2; card "Dataset 2 of 2" 3.5; a Sentinel-2 image and its hourly
 weather 10.0; slide 3.5; the Raster Viewer app (recording, 1.5x slower; zooms into the weather charts with an orange
-outline) 19.85; slide 3.5; sources by kind of data, names only 5.5; slide with the measured cell read 4.0; size 6.0;
+outline) 19.85; slide 3.5; sources by kind of data, a tile per source 7.0; the Polars read of one cell, typed,
+then its chart and measured figures 7.0; size 6.0;
 end card 4.0. Slides: a phrase in large type (SLIDES), introducing the next scene. Small explanatory text was
 removed for phones: titles 38 pt (T_HEAD), chart labels 26 pt (T_LABEL); the Space links stay.
 
@@ -33,6 +36,7 @@ Usage (from the repository root, through Slurm):
   srun -c 1 --mem=2G /home/miko/miniconda3/envs/miko-torch/bin/python docs/animations/intro_climate_weather.py emojis
   srun -c 2 --mem=8G /home/miko/miniconda3/envs/miko-torch/bin/python docs/animations/intro_climate_weather.py six
   srun -c 8 --mem=16G /home/miko/miniconda3/envs/python-last/bin/python docs/animations/capture_apps.py
+  srun -c 4 --mem=24G /home/miko/miniconda3/envs/miko-torch/bin/python docs/animations/intro_climate_weather.py wall
   srun -c 2 --mem=4G /home/miko/miniconda3/envs/miko-torch/bin/python docs/animations/intro_climate_weather.py clips
   srun -c 16 --mem=32G /home/miko/miniconda3/envs/miko-torch/bin/python docs/animations/intro_climate_weather.py render
   (render square|wide renders one layout; render square 400 one frame; preview globe square one scene, for checking;
@@ -66,13 +70,13 @@ SHOTS = REPO / "screenshots"
 FPS = 30
 LOGO_SVG = REPO / "docs" / "brand" / "mt-climate.svg"
 
-ORDER = [("flag", 6.7), ("grid", 10.5), ("slide-datasets", 3.5), ("card1", 3.5), ("normals", 12.0),
+ORDER = [("flag", 6.7), ("wall", 10.5), ("slide-datasets", 3.5), ("card1", 3.5), ("normals", 12.0),
          ("slide-series", 3.0), ("series", 6.5), ("slide-globe", 3.0), ("globe", 17.2), ("card2", 3.5),
          ("weather", 10.0), ("slide-raster", 3.5), ("raster", 19.85), ("slide-sources", 3.5), ("sources", 7.0),
          ("access", 7.0), ("size", 6.0), ("end", 4.0)]                     # (scene, duration in s)
 SCENES = {name: (round(end - d, 2), round(end, 2))                                # (start, end), 130.25 s in all
           for (name, d), end in zip(ORDER, np.cumsum([d for _, d in ORDER]))}
-STRETCH = {"grid": 1.3, "normals": 12.0 / 7.5, "weather": 1.25}   # animation runs slower (s / STRETCH)
+STRETCH = {"normals": 12.0 / 7.5, "weather": 1.25}   # animation runs slower (s / STRETCH)
 APP_SLOW = 1.5                                           # app recordings: each stretch of SEGMENTS lasts 1.5x longer
 # Explanatory text stays fully visible for at least 2.5 s (cards 3 s) before its scene fades out.
 FADE = 0.3                                              # through the page colour, at both ends of each scene
@@ -107,7 +111,8 @@ LAYOUTS = {
     "square": {
         "size": (1080, 1080), "margin": 48,
         "logo": (90, 400, 900), "logo_sub": 690,
-        "grid_view": (48, 48, 984, 620), "grid_r": 290, "grid_text": (48, 720, 984, 320),
+        "grid_view": (48, 48, 984, 620), "grid_r": 290, "grid_text": (48, 770, 984, 300),
+        "wall": (48, 48, 984, 615, 8, 5), "wall_stack": 260, "wall_counts": (48, 712, 328),
         "card": (540, 470),
         "normals_globe": (540, 535, 345), "normals_month": (540, 965), "normals_bar": (290, 1000, 500),
         "normals_slots": [(212, 345, 140), (540, 345, 140), (868, 345, 140), (212, 735, 140), (540, 735, 140),
@@ -116,7 +121,7 @@ LAYOUTS = {
         "weather_image": (48, 160, 420), "weather_info": (520, 200, 150),
         "weather_t": (100, 655, 740, 135), "weather_c": (100, 905, 740, 100),
         "sources_cols": [["Reanalysis"], ["Satellite", "Rain gauges"]], "sources_box": (48, 140, 984, 900),
-        "sources_pt": (30, 26, 20),
+        "sources_pt": (26, 22, 18),
         "code": (48, 130, 984, 440), "code_pt": 22, "access_chart": (110, 615, 880, 175),
         "access_counts": (48, 900, 492, 110),
         "size_blocks": [(48, 300), (48, 660)], "size_icon": (790, 230, 200),
@@ -128,7 +133,8 @@ LAYOUTS = {
     "wide": {
         "size": (1920, 1080), "margin": 96,
         "logo": (360, 360, 1200), "logo_sub": 700,
-        "grid_view": (840, 60, 1000, 960), "grid_r": 420, "grid_text": (60, 240, 760, 600),
+        "grid_view": (840, 60, 1000, 960), "grid_r": 420, "grid_text": (60, 200, 760, 600),
+        "wall": (840, 60, 1000, 960, 6, 7), "wall_stack": 330, "wall_counts": (60, 900, 253),
         "card": (960, 470),
         "normals_globe": (1320, 560, 440), "normals_month": (96, 640), "normals_bar": (96, 760, 600),
         "normals_slots": [(900, 335, 170), (1280, 335, 170), (1660, 335, 170), (900, 795, 170), (1280, 795, 170),
@@ -137,7 +143,7 @@ LAYOUTS = {
         "weather_image": (96, 180, 520), "weather_info": (96, 745, 0),
         "weather_t": (870, 220, 800, 300), "weather_c": (870, 640, 800, 240),
         "sources_cols": [["Reanalysis"], ["Satellite"], ["Rain gauges"]], "sources_box": (96, 150, 1728, 900),
-        "sources_pt": (32, 28, 22),
+        "sources_pt": (28, 24, 20),
         "code": (96, 160, 920, 440), "code_pt": 24, "access_chart": (1120, 190, 700, 400),
         "access_counts": (96, 720, 460, 130),
         "size_blocks": [(96, 420), (1000, 420)], "size_icon": (620, 330, 200),
@@ -258,6 +264,84 @@ def emojis() -> None:
     print(len(EMOJI), "emojis", flush=True)
 
 
+WALL_COUNTS = {"S2L2A": ("Sentinel-2", 2_245_886), "S1RTC": ("Sentinel-1", 1_469_955), "DEM": ("DEM", 1_837_843)}
+WALL_WANT = {"S2L2A": 30, "S1RTC": 9, "DEM": 9}
+WALL_EXCLUDE = {"S2L2A-200D_158L",                     # mostly sand and sea: reads as empty at wall size
+                "S1RTC-856D_395R"}                     # a soft blob, no structure
+
+
+def wall() -> None:
+    """Thumbnails for the opening wall: Core samples spread over the globe, and Loch Lomond in all three datasets.
+
+    Core metadata (local, /data/Major-TOM/Core-*/metadata.parquet)
+      -> candidates: S2L2A with cloud cover < 2 %, S1RTC, both on cells whose DEM rises above 100 m; DEM with over
+         1,000 m of relief; none flagged nodata; up to 6 per 30 x 72 degree block, blocks in random order (seed 7)
+      -> each candidate's thumbnail from its Hugging Face image file (one row group, thumbnail column), S2 contrast
+         stretched; kept if not missing data (under 0.5 % pure black pixels), not nearly uniform, not mostly white
+         or sea blue, and not in WALL_EXCLUDE; the first kept per block, up to WALL_WANT per dataset
+      -> DATA/wall/<dataset>-<cell>.png, picks.json (625U_30L first in each dataset), contact-sheet.png"""
+    import pandas as pd
+    from core_weather_figures import stretch, thumbnail
+    from PIL import Image
+
+    out = DATA / "wall"
+    out.mkdir(exist_ok=True)
+    rng = np.random.default_rng(7)
+    cols = ["grid_cell", "centre_lat", "centre_lon", "nodata", "parquet_url", "parquet_row"]
+    s2 = pd.read_parquet(CORE / "Core-S2L2A/metadata.parquet", columns=cols + ["cloud_cover"])
+    s1 = pd.read_parquet(CORE / "Core-S1RTC/metadata.parquet", columns=cols)
+    dem = pd.read_parquet(CORE / "Core-DEM/metadata.parquet", columns=cols + ["max_val", "min_val"])
+    land = set(dem.grid_cell[dem.max_val > 100])
+
+    def blocks(df: pd.DataFrame) -> list:
+        block = (df.centre_lat // 30).astype(int) * 10 + ((df.centre_lon + 180) // 72).astype(int)
+        groups = [g.sample(min(6, len(g)), random_state=int(rng.integers(1e9))) for _, g in df.groupby(block)]
+        return [groups[i] for i in rng.permutation(len(groups))]
+
+    def fetch(name: str, r) -> np.ndarray:
+        img = thumbnail(r.parquet_url, int(r.parquet_row))
+        return np.asarray((stretch(img) if name == "S2L2A" else img).convert("RGB"))
+
+    def good(a: np.ndarray) -> bool:
+        grey = a.astype(np.float32).mean(axis=2)
+        blue = (a[..., 2].astype(int) > a[..., 0] + 25) & (a[..., 2].astype(int) > a[..., 1] + 10)
+        missing = (a.max(axis=2) == 0).mean()                          # pure black: no data (swath edges)
+        return (missing < 0.005 and grey.std() > 25 and (grey < 15).mean() < 0.3 and (grey > 240).mean() < 0.3
+                and blue.mean() < 0.4)
+
+    pools = {"S2L2A": (s2, blocks(s2[(s2.cloud_cover < 2) & (s2.nodata == 0) & s2.grid_cell.isin(land)])),
+             "S1RTC": (s1, blocks(s1[(s1.nodata == 0) & s1.grid_cell.isin(land)])),
+             "DEM": (dem, blocks(dem[(dem.max_val - dem.min_val > 1000) & (dem.nodata == 0)]))}
+    old = Path("/RUBBISH") / f"intro-v2-wall-{os.getpid()}"            # an earlier set, moved aside
+    for f in [*out.glob("*.png"), *out.glob("*.json")]:
+        old.mkdir(exist_ok=True)
+        shutil.move(str(f), old / f.name)
+    record = []
+    for name, (table, groups) in pools.items():
+        loch = next(table[table.grid_cell == CELL].head(1).itertuples())
+        chosen = [(loch, fetch(name, loch))]
+        for group in groups:
+            if len(chosen) > WALL_WANT[name]:
+                break
+            for r in group.itertuples():
+                if f"{name}-{r.grid_cell}" in WALL_EXCLUDE:
+                    continue
+                a = fetch(name, r)
+                if good(a):
+                    chosen.append((r, a))
+                    break
+        for r, a in chosen:
+            Image.fromarray(a).save(out / f"{name}-{r.grid_cell}.png")
+            record.append({"dataset": name, "cell": r.grid_cell, "lat": round(float(r.centre_lat), 2),
+                           "lon": round(float(r.centre_lon), 2), "file": f"{name}-{r.grid_cell}.png"})
+        print(name, len(chosen), "thumbnails", flush=True)
+    (out / "picks.json").write_text(json.dumps(record, indent=1) + "\n")
+    sheet = Image.new("RGB", (9 * 160, -(-len(record) // 9) * 160), "white")
+    for i, p in enumerate(record):
+        sheet.paste(Image.open(out / p["file"]).resize((160, 160)), ((i % 9) * 160, (i // 9) * 160))
+    sheet.save(out / "contact-sheet.png")
+
+
 def prep() -> None:
     import pandas as pd
     import pyarrow.parquet as pq
@@ -351,6 +435,9 @@ class Assets:
         self.polars = next(r for r in json.loads(READ_BENCH.read_text())["readers"] if r["reader"] == "polars")
         self.history = pd.read_parquet(DATA / "access-history.parquet")
         self.thumb = np.asarray(Image.open(DATA / "sample-thumbnail.png").convert("RGB"))
+        picks = json.loads((DATA / "wall" / "picks.json").read_text())      # made by wall()
+        self.wall = [(p["dataset"], p["cell"], np.asarray(Image.open(DATA / "wall" / p["file"]).convert("RGB")))
+                     for p in picks]
         self.wordmark = np.asarray(Image.open(DATA / "wordmark.png"))
         self.earth_compress = np.asarray(Image.open(DATA / "earth-compress.png"))
         self.mark = np.asarray(Image.open(DATA / "asterisk-mark.png"))
@@ -795,6 +882,80 @@ def scene_grid(s: float):
     return fig
 
 
+def scene_wall(s: float):
+    """A wall of Core thumbnails fills in (random order, 0.2-2.4 s) with each dataset's sample count below, under the
+    first line; the others fade and Loch Lomond's three tiles (Sentinel-2, Sentinel-1, DEM) slide into one stack
+    (4.6-6.0 s); beside it an empty dashed slot with "?", under the second line."""
+    from climate_figures import INK, INK_2, PAGE
+    from matplotlib.patches import FancyBboxPatch
+    from style import ease, phase
+
+    a = ASSETS
+    fig, ax = _canvas()
+    bx, by, bw, bh, ncol, nrow = L["wall"]
+    n = ncol * nrow
+    loch = [t for t in a.wall if t[1] == CELL]                          # S2, S1, DEM: the order of picks.json
+    rest = [t for t in a.wall if t[1] != CELL]
+    rest = [rest[i] for i in np.random.default_rng(3).permutation(len(rest))][:n - 3]
+    slots = list(range(n))
+    mid = (nrow // 2) * ncol + ncol // 2 - 1                            # Loch Lomond in the middle row
+    loch_slots = [mid - 1, mid, mid + 1]
+    order = [k for k in slots if k not in loch_slots]
+    size = min(bw / ncol, bh / nrow)
+    ox, oy = bx + (bw - size * ncol) / 2, by + (bh - size * nrow) / 2
+    appear = np.random.default_rng(5).permutation(n) / n * 2.2 + 0.2    # each tile's start, s
+    others = 1 - phase(s, 4.6, 5.2)                                     # the rest fade out
+    for k, (name, cell, img) in zip(order, rest):
+        lv = ease((s - appear[k]) / 0.25) * others
+        if lv > 0:
+            x, y = ox + (k % ncol) * size, oy + (k // ncol) * size
+            _image(ax, img, x + 2, y + 2, size - 4, alpha=lv)
+    # Loch Lomond: from its slots into a stack (DEM at the back, Sentinel-2 in front), beside an empty slot
+    S = L["wall_stack"]
+    span = S + 2 * 28 + 80 + S
+    sx, sy = bx + (bw - span) / 2, by + bh / 2 - S / 2
+    u = ease((s - 5.0) / 1.0)
+    for j, k in enumerate(loch_slots):
+        name, cell, img = loch[j]
+        back = {"DEM": 0, "S1RTC": 1, "S2L2A": 2}[name]                  # stack position, back to front
+        x0, y0, s0 = ox + (k % ncol) * size + 2, oy + (k // ncol) * size + 2, size - 4
+        x1, y1 = sx + 28 * back, sy + 28 * (2 - back) - 28
+        lv = ease((s - appear[k]) / 0.25)
+        if lv > 0:
+            _image(ax, img, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, s0 + (S - s0) * u, zorder=4 + back, alpha=lv)
+    label = phase(s, 5.8, 6.2)
+    if label > 0:
+        ax.text(sx + 28 + S / 2, sy + S + 2 * 28 + 6, f"{CELL}\n{PLACE}", fontsize=T_LABEL - 2, fontweight="bold",
+                ha="center", va="top", linespacing=1.25, color=_lvl(label, INK))
+        qx = sx + S + 2 * 28 + 80
+        ax.add_patch(FancyBboxPatch((qx, sy), S, S, boxstyle="round,pad=0,rounding_size=12", facecolor=_lvl(label, PAGE),
+                                    edgecolor=_lvl(label, INK_2), linewidth=2.5, linestyle=(0, (6, 5)), zorder=3))
+        ax.text(qx + S / 2, sy + S / 2, "?", fontsize=S * 0.4 * 0.72, fontweight="bold", ha="center", va="center",
+                color=_lvl(label, INK_2), zorder=4)
+        ax.text(qx + S / 2, sy + S + 2 * 28 + 6, "Weather\nand climate", fontsize=T_LABEL - 2, fontweight="bold",
+                ha="center", va="top", linespacing=1.25, color=_lvl(label, INK_2))
+    # the sample counts, while the wall is whole
+    lv = phase(s, 1.0, 1.4) * (1 - phase(s, 4.4, 4.7))
+    if lv > 0:
+        cx, cy, colw = L["wall_counts"]
+        for i, (name, count) in enumerate(WALL_COUNTS.values()):
+            ax.text(cx + i * colw, cy, name, fontsize=T_LABEL - 6, color=_lvl(lv, INK_2), va="baseline")
+            ax.text(cx + i * colw, cy + 40, f"{count:,}", fontsize=T_LABEL + 2, fontweight="bold", color=_lvl(lv, INK),
+                    va="baseline")
+    # the two lines, one after the other, centred in the text box (x, y, w, h)
+    tx, ty, tw, th = L["grid_text"]
+    px = 72 if L["size"][0] < 1500 else 68
+    for text, level in ((GRID_LINES[0], phase(s, 0.3, 0.7) * (1 - phase(s, 4.3, 4.6))), (GRID_LINES[1], phase(s, 5.4, 5.8))):
+        if level <= 0:
+            continue
+        rows = _balanced(text, int(tw / (0.6 * px)))
+        y = ty + (th - 1.25 * px * len(rows)) / 2
+        for k, row in enumerate(rows):
+            ax.text(tx + tw / 2, y + 1.25 * px * (k + 0.8), row, fontsize=px * 0.72, fontweight="bold", ha="center",
+                    va="baseline", color=_lvl(level, INK))
+    return fig
+
+
 def _card(number: int, name: str, what: str, facts: str, s: float):
     from climate_figures import INK, INK_2
     from style import phase
@@ -831,7 +992,7 @@ SLIDES = {                                               # phrases by Miko; each
     "slide-raster": [("This one you can also explore in another new app", SLIDE_BIG), ("Raster Viewer", SLIDE_SMALL)],
     "slide-sources": [("Reanalysis, satellite and rain gauges.", SLIDE_BIG), ("Got them all!", SLIDE_SMALL)],
 }
-GRID_LINES = ("Major TOM has a lot of visual data in the Core dataset.",       # over the grid scene, one after the other
+GRID_LINES = ("Major TOM has a lot of visual data in the Core dataset.",       # over the wall scene, one after the other
               "But what about Weather and Climate context?")
 
 
@@ -1188,6 +1349,9 @@ def _quantities(ax, items, x: float, y: float, width: float, size: float, colour
     return cy
 
 
+SOURCES_BOTTOM = [0.0]                                  # lowest tile edge drawn, px (a fit check)
+
+
 def scene_sources(s: float):
     """The sources by kind of data (emoji, kind, what it is), each source a tile: name, producer, grid and record,
     its main quantities with emojis; the tiles fade in one by one. A tile's height follows its quantity lines."""
@@ -1200,9 +1364,9 @@ def scene_sources(s: float):
     bx, by, bw, _ = L["sources_box"]
     columns = L["sources_cols"]
     g_pt, n_pt, d_pt = L["sources_pt"]                                 # kind, source name, details (pt)
-    gap, pad = 24, 16
+    gap, pad = 28, 14
     cw = (bw - gap * (len(columns) - 1)) / len(columns)
-    line = d_pt * 1.39 * 1.45                                          # px between detail lines
+    line = d_pt * 1.39 * 1.35                                          # px between detail lines
     k = 0
     for c, groups in enumerate(columns):
         x, y = bx + c * (cw + gap), by
@@ -1213,7 +1377,7 @@ def scene_sources(s: float):
             gx = x + _emoji(ax, icon, x, base, g_pt, lv)
             ax.text(gx, base, group, fontsize=g_pt, fontweight="bold", color=_lvl(lv, INK), va="baseline")
             ax.text(x, base + line, about, fontsize=d_pt, color=_lvl(lv, INK_2), va="baseline")
-            y = base + line + 22
+            y = base + line + 16
             for name, producer, grid, items, _used in tiles:
                 u = ease((s - 0.3 - 0.35 * k) / 0.5)
                 k += 1
@@ -1226,8 +1390,9 @@ def scene_sources(s: float):
                 h = last + pad + 0.4 * d_pt * 1.39 - top
                 ax.add_patch(FancyBboxPatch((x, top), cw, h, boxstyle="round,pad=0,rounding_size=10",
                                             facecolor=_lvl(u, "#f1f0ec"), edgecolor=_lvl(u, "#dddbd5"), zorder=1))
-                y += h + 12
-            y += 26
+                y += h + 10
+                SOURCES_BOTTOM[0] = max(SOURCES_BOTTOM[0], top + h)      # checked against the canvas in previews
+            y += 20
     return fig
 
 
@@ -1257,11 +1422,12 @@ def scene_access(s: float):
     read = a.polars
     fig, ax = _canvas()
     _head(ax, "Reading one cell with Polars")
-    x, y, w, h = L["code"]
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=10", facecolor="#f1f0ec",
-                                edgecolor="#dddbd5", zorder=1))
+    x, y, w, _ = L["code"]
     size = min(L["code_pt"], (w - 44) / (max(len(row) for row in CODE) * CHAR_PX))   # the longest line fits
     step = size * 1.39 * 1.35
+    h = 22 + size * 1.39 + (len(CODE) - 1) * step + 24                             # the box holds the code
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=10", facecolor="#f1f0ec",
+                                edgecolor="#dddbd5", zorder=1))
     typed = int(np.clip((s - 0.2) / 2.2, 0, 1) * sum(len(row) for row in CODE))     # characters typed so far
     for i, row in enumerate(CODE):
         ax.text(x + 22, y + 22 + size * 1.39 + i * step, row[:max(0, typed)], fontsize=size, color=INK,
@@ -1540,7 +1706,7 @@ def scene_raster(s: float):
     return _app_scene("raster", s)
 
 
-DRAW = {"flag": scene_flag, "grid": scene_grid, "card1": scene_card1, "normals": scene_normals,
+DRAW = {"flag": scene_flag, "wall": scene_wall, "card1": scene_card1, "normals": scene_normals,
         "series": scene_series, "globe": scene_globe, "card2": scene_card2, "weather": scene_weather,
         "raster": scene_raster, "sources": scene_sources, "access": scene_access, "size": scene_size,
         "end": scene_end}
@@ -1578,7 +1744,7 @@ def frame(job: tuple[int, str]) -> Path:
 
 
 KEY_FRAMES = {"flag-fill": ("flag", 0.75), "flag-centre": ("flag", 1.65), "flag": ("flag", 6.2),
-              "grid-zoom": ("grid", 1.5), "card1": ("card1", 2.4), "normals": ("normals", 1.7),
+              "wall": ("wall", 3.0), "wall-stack": ("wall", 8.0), "card1": ("card1", 2.4), "normals": ("normals", 1.7),
               "normals-six": ("normals", 11.0), "card2": ("card2", 2.9)}   # (scene, s into it); the other scenes and slides: 0.4 s
 KEY_FRAMES.update({name: (name, d - 0.4) for name, d in ORDER if name not in KEY_FRAMES and name != "flag"})
 KEY_FRAMES["end"] = ("end", ORDER[-1][1] - 0.2)
@@ -1665,5 +1831,5 @@ def render(layout: str | None = None, only: str | None = None) -> None:
 
 if __name__ == "__main__":
     what = sys.argv[1]
-    {"logos": logos, "shapes": shapes, "emojis": emojis, "six": six, "prep": prep, "clips": clips,
+    {"logos": logos, "shapes": shapes, "emojis": emojis, "six": six, "prep": prep, "wall": wall, "clips": clips,
      "preview": lambda: preview(*sys.argv[2:4]), "thumbnail": thumbnail, "render": lambda: render(*sys.argv[2:4])}[what]()
