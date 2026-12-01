@@ -33,6 +33,26 @@ jobs:
         run: pip install huggingface_hub
       - if: steps.changed.outputs.upload == 'true'
         run: |
+          # the Space card without the repository's review lines (this checkout only; git keeps them)
+          python - <<'EOF'
+          import os
+          from pathlib import Path
+          card = Path(os.environ["FOLDER"]) / "README.md"
+          if card.exists():
+              lines = card.read_text().split("\n")
+              a = next((i for i, l in enumerate(lines) if l.startswith("> **CLAUDE-GENERATED")), None)
+              if a is not None:
+                  b = a
+                  while b < len(lines) and (lines[b].startswith(">") or not lines[b].strip()):
+                      b += 1
+                  card.write_text("\n".join(lines[:a] + lines[b:]))
+              text = card.read_text()
+              assert "CLAUDE-GENERATED" not in text and "Review status" not in text, f"{card}: review lines left"
+          EOF
+        env:
+          FOLDER: ${{ matrix.folder }}
+      - if: steps.changed.outputs.upload == 'true'
+        run: |
           python - <<'EOF'
           import os
           from huggingface_hub import HfApi
