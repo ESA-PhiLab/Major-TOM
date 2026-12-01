@@ -185,7 +185,9 @@ def raster(era5: dict) -> dict:
         theme, about, name, units = entry(column, era5)
         value.update(source=SOURCES[column.split("_", 1)[0]], theme=theme, name=name, unit=units, about=about)
     order = list(SOURCES.values())
-    keys = sorted(out, key=lambda c: (order.index(out[c]["source"]), rank[out[c]["theme"]], list(out).index(c)))
+    group = {text: i for i, text in enumerate([*EV.ABOUT.values(), *(e[1] for e in EXTRA.values())])}
+    keys = sorted(out, key=lambda c: (order.index(out[c]["source"]), rank[out[c]["theme"]],
+                                      group.get(out[c]["about"], len(group)), list(out).index(c)))   # as in globe()
     return {c: {k: out[c][k] for k in ("source", "theme", "name", "unit", "about", "hourly", "daily")} for c in keys}
 
 

@@ -10,6 +10,7 @@
 //   the shown image (the stored thumbnail, or a band or composite decoded from the image file, bands.js)
 //     -> full window (zoom, pan, value under the cursor) and on the map over its footprint (corners from its UTM centre)
 //   the sample's acquisition -> Core-Weather on source.coop, ±24 h and ±30 d (weather.js) -> charts in the panel
+//     + variables ticked under "More variables" (more.js, variables.json): one more read each, kept across cells
 //     -> downloads of the bands as stored (download.js)
 
 import * as maplibregl from 'https://cdn.jsdelivr.net/npm/maplibre-gl@6.14.0/dist/maplibre-gl.mjs'
@@ -20,7 +21,8 @@ import { placeLabels } from './labels.js'
 import { imageUrl, loadThumbnail } from './samples.js'
 import { bandNames, render, views } from './bands.js'
 import { newStats } from './parquet.js'
-import { loadWeather, weatherRows } from './weather.js'
+import { CHARTED, addedRows, loadColumns, loadWeather, weatherRows } from './weather.js'
+import { morePanel } from './more.js'
 import { loadViirs } from './viirs.js'
 import { aefCell, aefViews, aefWindow, renderAef } from './aef.js'
 import { aefSnippet, downloadAefTiff, downloadAll, downloadBand, downloadImage, downloadViirs, pythonSnippet, viirsSnippet }
@@ -197,12 +199,14 @@ const kb = bytes => (bytes >= 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : `${Math.r
 const secs = ms => `${(ms / 1000).toFixed(1)} s`
 const reqs = n => `${n} request${n === 1 ? '' : 's'}`
 
+/** One full-width row per dataset: a strip of its coverage colour (COLOURS), its name and Core name, its samples. */
 function buildDatasetList(datasets) {
   $('datasets').replaceChildren(...Object.entries(datasets).map(([name, d]) => {
     const label = document.createElement('label')
     label.className = 'option'
+    label.style.setProperty('--ds', `rgb(${(COLOURS[name] ?? [57, 181, 74]).join(',')})`)
     label.innerHTML = `<input type="radio" name="dataset" value="${name}"><span><b>${d.label}</b>` +
-      `<small>Core-${name} · ${d.samples.toLocaleString('en')} samples</small></span>`
+      `<small>Core-${name}</small></span><span class="count"><b>${d.samples.toLocaleString('en')}</b> samples</span>`
     label.querySelector('input').addEventListener('change', () => setDataset(name, datasets))
     return label
   }))
@@ -449,18 +453,64 @@ async function showWeather(sample, ticket) {
   $('weather').hidden = !at?.timestamp
   if ($('weather').hidden) return
   $('wx-from').textContent = from; $('wx-from').hidden = !from
-  $('wx-hourly').replaceChildren(); $('wx-daily').replaceChildren(); $('wx-stats').textContent = 'Loading Core-Weather…'
+  $('wx-hourly').replaceChildren(); $('wx-daily').replaceChildren(); $('wx-added').replaceChildren()
+  $('wx-added-head').hidden = true; $('wx-stats').textContent = 'Loading Core-Weather…'
+  wx.current = null
   try {
     const w = await loadWeather(pick.cell.name, at.timestamp)
     if (ticket !== pick.ticket) return
     $('wx-hourly').replaceChildren(...weatherRows(w.hourly, 'hourly'))
     $('wx-daily').replaceChildren(...weatherRows(w.daily, 'daily'))
-    $('wx-stats').textContent = (w.hourly || w.daily ? '' : 'No Core-Weather row for this acquisition · ') +
-      `Core-Weather: ${kb(w.stats.bytes)} in ${reqs(w.stats.requests)} · ${secs(w.stats.read)}`
+    wx.current = { ticket, ranges: w.ranges, stats: w.stats, empty: !(w.hourly || w.daily), loaded: new Map() }
+    showStats()
+    await showAdded()
   } catch (error) {
     if (ticket === pick.ticket) $('wx-stats').textContent = `Could not load Core-Weather: ${error.message}`
   }
 }
+
+// ---- "More variables": ticked variables (more.js) read for the shown acquisition, as charts under "Added" -----
+
+const wxVariables = fetch('variables.json').then(r => r.json())        // every Core-Weather variable (build_variables.py)
+const wx = { more: null, current: null }        // current: the shown acquisition's row ranges and read variables
+
+function showStats() {
+  const c = wx.current
+  $('wx-stats').textContent = (c.empty ? 'No Core-Weather row for this acquisition · ' : '') +
+    `Core-Weather: ${kb(c.stats.bytes)} in ${reqs(c.stats.requests)} · ${secs(c.stats.read)}`
+}
+
+/** Read what is ticked and not yet read for this acquisition, then draw every ticked variable, in ticked order. */
+async function showAdded() {
+  const c = wx.current, variables = await wxVariables
+  if (!c || !wx.more) return
+  for (const column of wx.more.added.filter(col => !c.loaded.has(col))) {
+    const info = { ...variables[column], column }
+    const [hourly, daily] = await Promise.all([
+      info.hourly && c.ranges.hourly ? loadColumns(c.ranges.hourly, [column], c.stats) : null,
+      c.ranges.daily ? loadColumns(c.ranges.daily, info.daily, c.stats) : null])
+    if (wx.current !== c) return                                    // another cell was clicked meanwhile
+    c.loaded.set(column, { info, hourly, daily })
+  }
+  const remove = column => () => {
+    wx.more.added.splice(wx.more.added.indexOf(column), 1)
+    const box = document.querySelector(`#wx-groups input[data-column="${column}"]`)
+    if (box) box.checked = false
+    const text = `${CHARTED.length + wx.more.added.length} of ${Object.keys(variables).length} charted`
+    $('wx-more-count').textContent = text; $('wx-dialog-count').textContent = text
+    showAdded()
+  }
+  $('wx-added').replaceChildren(...wx.more.added.flatMap(column => {
+    const { info, hourly, daily } = c.loaded.get(column)
+    return addedRows(info, hourly, daily, remove(column))
+  }))
+  $('wx-added-head').hidden = !wx.more.added.length
+  showStats()
+}
+
+wxVariables.then(variables => {
+  wx.more = morePanel({ variables, charted: CHARTED, onChange: () => showAdded() })
+})
 
 // ---- views: the stored thumbnail, composites and single bands ------------------------------------------------
 //   the menu lists the image file's band columns; a chosen view is decoded once and kept (renders)

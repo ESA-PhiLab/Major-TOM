@@ -64,12 +64,19 @@
   section { padding: 14px 18px 16px; border-bottom: 1px solid var(--line); }
   h2 { font-size: 13px; font-weight: 600; color: var(--ink-3); margin: 0 0 10px; }
 
-  .option { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line);
-    border-radius: 8px; margin-bottom: 6px; cursor: pointer; }
-  .option:has(input:checked) { border-color: var(--mt-blue); background: var(--tint); }
-  .option input { margin: 4px 0 0; accent-color: var(--mt-blue); }
-  .option b { display: block; font-weight: 600; }
+  /* datasets: full-width rows, a strip of the dataset's coverage colour (--ds, from COLOURS in app.js) on the left */
+  .option { position: relative; display: flex; gap: 12px; align-items: center; min-height: 52px; box-sizing: border-box;
+    padding: 8px 12px 8px 20px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; cursor: pointer;
+    overflow: hidden; }
+  .option::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--ds); }
+  .option:has(input:checked) { border: 2px solid var(--ds); padding: 7px 11px 7px 19px;
+    background: color-mix(in srgb, var(--ds) 8%, var(--surface)); }
+  .option input { margin: 0; accent-color: var(--ds); }
+  .option > span:first-of-type { flex: 1; }
+  .option b { display: block; font-size: 16px; font-weight: 700; }
   .option small { display: block; color: var(--ink-3); font-family: var(--mono); font-size: 12px; }
+  .option .count { font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+  .option .count b { display: inline; font-size: 14px; font-weight: 600; color: var(--ink); }
   .note { font-size: 13px; color: var(--ink-3); margin: 0; }
 
   .pick-head { display: flex; justify-content: space-between; align-items: baseline; }
@@ -136,6 +143,54 @@
   .wx-now { fill: var(--mt-orange); stroke: var(--surface); stroke-width: 1.5; }
   .wx-tick { font: 10px var(--mono); fill: var(--ink-3); text-anchor: end; }
   .wx-none { font: 11px var(--sans); fill: var(--ink-3); text-anchor: middle; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .wx-band { fill: var(--mt-blue); opacity: .18; }
+  .wx-remove { margin-left: 6px; width: 26px; height: 26px; border: 0; border-radius: 6px; background: none;
+    color: var(--ink-3); font-size: 16px; cursor: pointer; vertical-align: middle; }
+  .wx-remove:hover { background: var(--page); color: var(--ink); }
+  #wx-more-button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px;
+    margin-top: 14px; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 8px; background: var(--surface);
+    cursor: pointer; font: 600 14px var(--sans); color: var(--ink); text-align: left; }
+  #wx-more-count { font: 400 12px var(--mono); color: var(--ink-3); }
+  /* "More variables": a dialog over the map; sources and themes on the left, variables on the right */
+  #wx-dialog { width: min(820px, calc(100vw - 32px)); height: min(700px, calc(100vh - 64px)); padding: 0; border: 0;
+    border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.35); color: var(--ink); font-family: var(--sans); }
+  #wx-dialog[open] { display: flex; flex-direction: column; }
+  #wx-dialog::backdrop { background: rgba(17,24,39,.45); }
+  .wxd-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 20px 10px; }
+  .wxd-head h2 { margin: 0; font-size: 20px; font-weight: 700; color: var(--ink); }
+  .wxd-head p { margin: 2px 0 0; font-size: 13px; color: var(--ink-3); }
+  .wxd-tools { display: flex; align-items: center; gap: 12px; font: 13px var(--mono); color: var(--ink-3); white-space: nowrap; }
+  #wx-dialog-close { width: 36px; height: 36px; border: 0; border-radius: 8px; background: var(--page); font-size: 18px;
+    cursor: pointer; color: var(--ink); }
+  .wxd-search { padding: 0 20px 12px; }
+  #wx-search { display: block; width: 100%; box-sizing: border-box; min-height: 40px; padding: 8px 12px;
+    border: 1px solid #d1d5db; border-radius: 8px; font: 15px var(--sans); color: var(--ink); }
+  #wx-search:focus { outline: 2px solid var(--mt-blue); outline-offset: 1px; border-color: transparent; }
+  .wxd-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 250px minmax(0, 1fr); border-top: 1px solid var(--line); }
+  #wx-nav { overflow-y: auto; padding: 8px 0; border-right: 1px solid var(--line); }
+  #wx-nav button { display: flex; justify-content: space-between; gap: 8px; width: 100%; border: 0; background: none;
+    cursor: pointer; text-align: left; font: 14px var(--sans); color: var(--ink-2); }
+  #wx-nav button span { color: var(--ink-3); font-weight: 400; }
+  .wx-nav-source { padding: 7px 16px; font-weight: 700 !important; color: var(--ink) !important; }
+  .wx-nav-source[aria-pressed=true] { background: var(--tint); color: var(--mt-blue) !important; }
+  .wx-nav-theme { padding: 4px 16px 4px 28px; }
+  .wx-nav-theme[aria-pressed=true] { background: var(--page); color: var(--ink) !important; font-weight: 700 !important; }
+  #wx-groups { overflow-y: auto; padding: 12px 20px; }
+  .wx-heading { font-size: 17px; font-weight: 700; margin: 10px 0 2px; }
+  .wx-heading:first-child { margin-top: 0; }
+  .wx-heading span { font-weight: 400; color: var(--ink-3); }
+  .wx-about { margin: 8px 0 2px; font-size: 13px; font-style: italic; color: var(--ink-3); }
+  .wx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .wx-choice { display: flex; align-items: flex-start; gap: 8px; padding: 6px 4px; font-size: 15px; cursor: pointer; border-radius: 6px; }
+  .wx-choice:hover { background: var(--page); }
+  .wx-choice input { margin: 3px 0 0; width: 16px; height: 16px; flex: none; accent-color: var(--mt-blue); }
+  .wx-choice span:first-of-type { flex: 1; }
+  .wx-choice .unit { display: block; font: 11px var(--mono); color: var(--ink-3); }
+  .wxd-foot { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px;
+    border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+  #wx-dialog-done { min-height: 40px; padding: 8px 20px; border: 0; border-radius: 8px; background: var(--mt-blue);
+    color: #fff; font: 600 15px var(--sans); cursor: pointer; }
   .wx-axis { display: flex; justify-content: space-between; font: 10px var(--mono); color: var(--ink-3); margin: 4px 40px 0 0; padding-top: 3px; border-top: 1px solid var(--line); }
   .tiny { font: 11px/1.4 var(--mono); color: var(--ink-3); min-height: 1em; margin-top: 8px; }
   dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin: 0; font-size: 14px; }
@@ -233,6 +288,22 @@
         <p class="note" id="wx-from" hidden></p>
         <div class="wx-head">Hourly · 24 hours either side</div><div id="wx-hourly"></div>
         <div class="wx-head">Daily · 30 days either side</div><div id="wx-daily"></div>
+        <div class="wx-head" id="wx-added-head" hidden>Added</div><div id="wx-added"></div>
+        <button type="button" id="wx-more-button" aria-haspopup="dialog">More variables
+          <span id="wx-more-count"></span></button>
+        <dialog id="wx-dialog" aria-labelledby="wx-dialog-title">
+          <div class="wxd-head">
+            <div><h2 id="wx-dialog-title">Core-Weather variables</h2>
+              <p>Tick a variable to chart it at this acquisition, hourly ±24 h and daily ±30 d.</p></div>
+            <div class="wxd-tools"><span id="wx-dialog-count"></span>
+              <button type="button" id="wx-dialog-close" aria-label="Close">×</button></div>
+          </div>
+          <div class="wxd-search"><label for="wx-search" class="visually-hidden">Search Core-Weather variables</label>
+            <input id="wx-search" type="search" autocomplete="off"></div>
+          <div class="wxd-body"><nav id="wx-nav" aria-label="Sources and themes"></nav><div id="wx-groups"></div></div>
+          <div class="wxd-foot"><span>Charts appear in the panel as you tick.</span>
+            <button type="button" id="wx-dialog-done">Done</button></div>
+        </dialog>
         <div class="tiny" id="wx-stats"></div>
         <p class="note">Means over the 10 km cell, from Core-Weather on source.coop. Orange: the acquisition.</p>
       </div>

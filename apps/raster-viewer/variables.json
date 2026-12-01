@@ -23,6 +23,17 @@
    "era5_d2m_mean"
   ]
  },
+ "era5_skt": {
+  "source": "ERA5",
+  "theme": "Temperature and humidity near the ground",
+  "name": "skin temperature",
+  "unit": "K",
+  "about": "Temperature of the surface itself; comparable with satellite land surface temperature",
+  "hourly": true,
+  "daily": [
+   "era5_skt_mean"
+  ]
+ },
  "era5_mx2t": {
   "source": "ERA5",
   "theme": "Temperature and humidity near the ground",
@@ -43,17 +54,6 @@
   "hourly": true,
   "daily": [
    "era5_mn2t_min"
-  ]
- },
- "era5_skt": {
-  "source": "ERA5",
-  "theme": "Temperature and humidity near the ground",
-  "name": "skin temperature",
-  "unit": "K",
-  "about": "Temperature of the surface itself; comparable with satellite land surface temperature",
-  "hourly": true,
-  "daily": [
-   "era5_skt_mean"
   ]
  },
  "era5_u10": {
@@ -100,28 +100,6 @@
    "era5_v100_mean"
   ]
  },
- "era5_u10n": {
-  "source": "ERA5",
-  "theme": "Wind",
-  "name": "10m u component of neutral wind",
-  "unit": "m s⁻¹",
-  "about": "Wind as it would be in neutral air; matches wind measured by satellite scatterometers and SAR over the sea",
-  "hourly": true,
-  "daily": [
-   "era5_u10n_mean"
-  ]
- },
- "era5_v10n": {
-  "source": "ERA5",
-  "theme": "Wind",
-  "name": "10m v component of neutral wind",
-  "unit": "m s⁻¹",
-  "about": "Wind as it would be in neutral air; matches wind measured by satellite scatterometers and SAR over the sea",
-  "hourly": true,
-  "daily": [
-   "era5_v10n_mean"
-  ]
- },
  "era5_fg10": {
   "source": "ERA5",
   "theme": "Wind",
@@ -142,6 +120,28 @@
   "hourly": true,
   "daily": [
    "era5_i10fg_mean"
+  ]
+ },
+ "era5_u10n": {
+  "source": "ERA5",
+  "theme": "Wind",
+  "name": "10m u component of neutral wind",
+  "unit": "m s⁻¹",
+  "about": "Wind as it would be in neutral air; matches wind measured by satellite scatterometers and SAR over the sea",
+  "hourly": true,
+  "daily": [
+   "era5_u10n_mean"
+  ]
+ },
+ "era5_v10n": {
+  "source": "ERA5",
+  "theme": "Wind",
+  "name": "10m v component of neutral wind",
+  "unit": "m s⁻¹",
+  "about": "Wind as it would be in neutral air; matches wind measured by satellite scatterometers and SAR over the sea",
+  "hourly": true,
+  "daily": [
+   "era5_v10n_mean"
   ]
  },
  "era5_dwi": {
@@ -177,72 +177,6 @@
    "era5_sp_mean"
   ]
  },
- "era5_rhoao": {
-  "source": "ERA5",
-  "theme": "Pressure and the air column",
-  "name": "air density over the oceans",
-  "unit": "kg m⁻³",
-  "about": "Air density and convection over the sea, from the wave model",
-  "hourly": true,
-  "daily": [
-   "era5_rhoao_mean"
-  ]
- },
- "era5_blh": {
-  "source": "ERA5",
-  "theme": "Pressure and the air column",
-  "name": "boundary layer height",
-  "unit": "m",
-  "about": "Height of the lowest, well-mixed layer of air (air quality, haze)",
-  "hourly": true,
-  "daily": [
-   "era5_blh_mean"
-  ]
- },
- "era5_cape": {
-  "source": "ERA5",
-  "theme": "Pressure and the air column",
-  "name": "convective available potential energy",
-  "unit": "J kg⁻¹",
-  "about": "Energy available to rising air: the potential for thunderstorms",
-  "hourly": true,
-  "daily": [
-   "era5_cape_mean"
-  ]
- },
- "era5_cin": {
-  "source": "ERA5",
-  "theme": "Pressure and the air column",
-  "name": "convective inhibition",
-  "unit": "J kg⁻¹",
-  "about": "Further thunderstorm indices",
-  "hourly": true,
-  "daily": [
-   "era5_cin_mean"
-  ]
- },
- "era5_wstar": {
-  "source": "ERA5",
-  "theme": "Pressure and the air column",
-  "name": "free convective velocity over the oceans",
-  "unit": "m s⁻¹",
-  "about": "Air density and convection over the sea, from the wave model",
-  "hourly": true,
-  "daily": [
-   "era5_wstar_mean"
-  ]
- },
- "era5_kx": {
-  "source": "ERA5",
-  "theme": "Pressure and the air column",
-  "name": "k index",
-  "unit": "K",
-  "about": "Further thunderstorm indices",
-  "hourly": true,
-  "daily": [
-   "era5_kx_mean"
-  ]
- },
  "era5_msl": {
   "source": "ERA5",
   "theme": "Pressure and the air column",
@@ -252,6 +186,17 @@
   "hourly": true,
   "daily": [
    "era5_msl_mean"
+  ]
+ },
+ "era5_tcwv": {
+  "source": "ERA5",
+  "theme": "Pressure and the air column",
+  "name": "total column water vapour",
+  "unit": "kg m⁻²",
+  "about": "Water vapour in the whole air column; used to correct optical images and radar delays",
+  "hourly": true,
+  "daily": [
+   "era5_tcwv_mean"
   ]
  },
  "era5_tco3": {
@@ -265,6 +210,39 @@
    "era5_tco3_mean"
   ]
  },
+ "era5_blh": {
+  "source": "ERA5",
+  "theme": "Pressure and the air column",
+  "name": "boundary layer height",
+  "unit": "m",
+  "about": "Height of the lowest, well-mixed layer of air (air quality, haze)",
+  "hourly": true,
+  "daily": [
+   "era5_blh_mean"
+  ]
+ },
+ "era5_deg0l": {
+  "source": "ERA5",
+  "theme": "Pressure and the air column",
+  "name": "zero degree level",
+  "unit": "m",
+  "about": "Height of the 0 °C level (rain or snow in mountains)",
+  "hourly": true,
+  "daily": [
+   "era5_deg0l_mean"
+  ]
+ },
+ "era5_cape": {
+  "source": "ERA5",
+  "theme": "Pressure and the air column",
+  "name": "convective available potential energy",
+  "unit": "J kg⁻¹",
+  "about": "Energy available to rising air: the potential for thunderstorms",
+  "hourly": true,
+  "daily": [
+   "era5_cape_mean"
+  ]
+ },
  "era5_tcw": {
   "source": "ERA5",
   "theme": "Pressure and the air column",
@@ -276,15 +254,26 @@
    "era5_tcw_mean"
   ]
  },
- "era5_tcwv": {
+ "era5_cin": {
   "source": "ERA5",
   "theme": "Pressure and the air column",
-  "name": "total column water vapour",
-  "unit": "kg m⁻²",
-  "about": "Water vapour in the whole air column; used to correct optical images and radar delays",
+  "name": "convective inhibition",
+  "unit": "J kg⁻¹",
+  "about": "Further thunderstorm indices",
   "hourly": true,
   "daily": [
-   "era5_tcwv_mean"
+   "era5_cin_mean"
+  ]
+ },
+ "era5_kx": {
+  "source": "ERA5",
+  "theme": "Pressure and the air column",
+  "name": "k index",
+  "unit": "K",
+  "about": "Further thunderstorm indices",
+  "hourly": true,
+  "daily": [
+   "era5_kx_mean"
   ]
  },
  "era5_totalx": {
@@ -309,26 +298,26 @@
    "era5_vimd_sum"
   ]
  },
- "era5_deg0l": {
+ "era5_rhoao": {
   "source": "ERA5",
   "theme": "Pressure and the air column",
-  "name": "zero degree level",
-  "unit": "m",
-  "about": "Height of the 0 °C level (rain or snow in mountains)",
+  "name": "air density over the oceans",
+  "unit": "kg m⁻³",
+  "about": "Air density and convection over the sea, from the wave model",
   "hourly": true,
   "daily": [
-   "era5_deg0l_mean"
+   "era5_rhoao_mean"
   ]
  },
- "era5_cbh": {
+ "era5_wstar": {
   "source": "ERA5",
-  "theme": "Clouds",
-  "name": "cloud base height",
-  "unit": "m",
-  "about": "Height of the cloud base above the ground",
+  "theme": "Pressure and the air column",
+  "name": "free convective velocity over the oceans",
+  "unit": "m s⁻¹",
+  "about": "Air density and convection over the sea, from the wave model",
   "hourly": true,
   "daily": [
-   "era5_cbh_mean"
+   "era5_wstar_mean"
   ]
  },
  "era5_hcc": {
@@ -375,6 +364,17 @@
    "era5_tcc_mean"
   ]
  },
+ "era5_cbh": {
+  "source": "ERA5",
+  "theme": "Clouds",
+  "name": "cloud base height",
+  "unit": "m",
+  "about": "Height of the cloud base above the ground",
+  "hourly": true,
+  "daily": [
+   "era5_cbh_mean"
+  ]
+ },
  "era5_tciw": {
   "source": "ERA5",
   "theme": "Clouds",
@@ -395,6 +395,17 @@
   "hourly": true,
   "daily": [
    "era5_tclw_mean"
+  ]
+ },
+ "era5_tcslw": {
+  "source": "ERA5",
+  "theme": "Clouds",
+  "name": "total column supercooled liquid water",
+  "unit": "kg m⁻²",
+  "about": "Liquid cloud water below 0 °C, found in mixed-phase clouds",
+  "hourly": true,
+  "daily": [
+   "era5_tcslw_mean"
   ]
  },
  "era5_tcrw": {
@@ -419,17 +430,6 @@
    "era5_tcsw_mean"
   ]
  },
- "era5_tcslw": {
-  "source": "ERA5",
-  "theme": "Clouds",
-  "name": "total column supercooled liquid water",
-  "unit": "kg m⁻²",
-  "about": "Liquid cloud water below 0 °C, found in mixed-phase clouds",
-  "hourly": true,
-  "daily": [
-   "era5_tcslw_mean"
-  ]
- },
  "era5_tp": {
   "source": "ERA5",
   "theme": "Precipitation",
@@ -441,6 +441,28 @@
    "era5_tp_sum"
   ]
  },
+ "era5_ptype": {
+  "source": "ERA5",
+  "theme": "Precipitation",
+  "name": "precipitation type",
+  "unit": "code table (4.201)",
+  "about": "Type of precipitation: rain, snow, freezing rain and others (code table)",
+  "hourly": true,
+  "daily": [
+   "era5_ptype_mode"
+  ]
+ },
+ "era5_mxtpr": {
+  "source": "ERA5",
+  "theme": "Precipitation",
+  "name": "maximum total precipitation rate since previous post processing",
+  "unit": "kg m⁻² s⁻¹",
+  "about": "Highest precipitation rate within each hour (flash floods)",
+  "hourly": true,
+  "daily": [
+   "era5_mxtpr_max"
+  ]
+ },
  "era5_cp": {
   "source": "ERA5",
   "theme": "Precipitation",
@@ -450,6 +472,17 @@
   "hourly": true,
   "daily": [
    "era5_cp_sum"
+  ]
+ },
+ "era5_lsp": {
+  "source": "ERA5",
+  "theme": "Precipitation",
+  "name": "large scale precipitation",
+  "unit": "m",
+  "about": "Precipitation from showers and thunderstorms (convective) and from large weather systems",
+  "hourly": true,
+  "daily": [
+   "era5_lsp_sum"
   ]
  },
  "era5_crr": {
@@ -474,17 +507,6 @@
    "era5_ilspf_mean"
   ]
  },
- "era5_lsp": {
-  "source": "ERA5",
-  "theme": "Precipitation",
-  "name": "large scale precipitation",
-  "unit": "m",
-  "about": "Precipitation from showers and thunderstorms (convective) and from large weather systems",
-  "hourly": true,
-  "daily": [
-   "era5_lsp_sum"
-  ]
- },
  "era5_lspf": {
   "source": "ERA5",
   "theme": "Precipitation",
@@ -507,17 +529,6 @@
    "era5_lsrr_mean"
   ]
  },
- "era5_mxtpr": {
-  "source": "ERA5",
-  "theme": "Precipitation",
-  "name": "maximum total precipitation rate since previous post processing",
-  "unit": "kg m⁻² s⁻¹",
-  "about": "Highest precipitation rate within each hour (flash floods)",
-  "hourly": true,
-  "daily": [
-   "era5_mxtpr_max"
-  ]
- },
  "era5_mntpr": {
   "source": "ERA5",
   "theme": "Precipitation",
@@ -527,17 +538,6 @@
   "hourly": true,
   "daily": [
    "era5_mntpr_min"
-  ]
- },
- "era5_ptype": {
-  "source": "ERA5",
-  "theme": "Precipitation",
-  "name": "precipitation type",
-  "unit": "code table (4.201)",
-  "about": "Type of precipitation: rain, snow, freezing rain and others (code table)",
-  "hourly": true,
-  "daily": [
-   "era5_ptype_mode"
   ]
  },
  "era5_sf": {
@@ -560,6 +560,61 @@
   "hourly": true,
   "daily": [
    "era5_sd_mean"
+  ]
+ },
+ "era5_asn": {
+  "source": "ERA5",
+  "theme": "Snow",
+  "name": "snow albedo",
+  "unit": "0–1",
+  "about": "Snow falling, lying on the ground and melting",
+  "hourly": true,
+  "daily": [
+   "era5_asn_mean"
+  ]
+ },
+ "era5_rsn": {
+  "source": "ERA5",
+  "theme": "Snow",
+  "name": "snow density",
+  "unit": "kg m⁻³",
+  "about": "Snow falling, lying on the ground and melting",
+  "hourly": true,
+  "daily": [
+   "era5_rsn_mean"
+  ]
+ },
+ "era5_smlt": {
+  "source": "ERA5",
+  "theme": "Snow",
+  "name": "snowmelt",
+  "unit": "m of water equivalent",
+  "about": "Snow falling, lying on the ground and melting",
+  "hourly": true,
+  "daily": [
+   "era5_smlt_sum"
+  ]
+ },
+ "era5_es": {
+  "source": "ERA5",
+  "theme": "Snow",
+  "name": "snow evaporation",
+  "unit": "m of water equivalent",
+  "about": "Snow turning to vapour, and the temperature of the snowpack",
+  "hourly": true,
+  "daily": [
+   "era5_es_sum"
+  ]
+ },
+ "era5_tsn": {
+  "source": "ERA5",
+  "theme": "Snow",
+  "name": "temperature of snow layer",
+  "unit": "K",
+  "about": "Snow turning to vapour, and the temperature of the snowpack",
+  "hourly": true,
+  "daily": [
+   "era5_tsn_mean"
   ]
  },
  "era5_csf": {
@@ -606,61 +661,6 @@
    "era5_lssfr_mean"
   ]
  },
- "era5_asn": {
-  "source": "ERA5",
-  "theme": "Snow",
-  "name": "snow albedo",
-  "unit": "0–1",
-  "about": "Snow falling, lying on the ground and melting",
-  "hourly": true,
-  "daily": [
-   "era5_asn_mean"
-  ]
- },
- "era5_rsn": {
-  "source": "ERA5",
-  "theme": "Snow",
-  "name": "snow density",
-  "unit": "kg m⁻³",
-  "about": "Snow falling, lying on the ground and melting",
-  "hourly": true,
-  "daily": [
-   "era5_rsn_mean"
-  ]
- },
- "era5_es": {
-  "source": "ERA5",
-  "theme": "Snow",
-  "name": "snow evaporation",
-  "unit": "m of water equivalent",
-  "about": "Snow turning to vapour, and the temperature of the snowpack",
-  "hourly": true,
-  "daily": [
-   "era5_es_sum"
-  ]
- },
- "era5_smlt": {
-  "source": "ERA5",
-  "theme": "Snow",
-  "name": "snowmelt",
-  "unit": "m of water equivalent",
-  "about": "Snow falling, lying on the ground and melting",
-  "hourly": true,
-  "daily": [
-   "era5_smlt_sum"
-  ]
- },
- "era5_tsn": {
-  "source": "ERA5",
-  "theme": "Snow",
-  "name": "temperature of snow layer",
-  "unit": "K",
-  "about": "Snow turning to vapour, and the temperature of the snowpack",
-  "hourly": true,
-  "daily": [
-   "era5_tsn_mean"
-  ]
- },
  "era5_ssrd": {
   "source": "ERA5",
   "theme": "Sunlight and radiation at the ground",
@@ -672,59 +672,15 @@
    "era5_ssrd_sum"
   ]
  },
- "era5_cdir": {
+ "era5_strd": {
   "source": "ERA5",
   "theme": "Sunlight and radiation at the ground",
-  "name": "clear sky direct solar radiation at surface",
+  "name": "surface thermal radiation downwards",
   "unit": "J m⁻²",
-  "about": "Radiation as it would be without clouds; the difference is the effect of clouds",
+  "about": "Sunlight and heat radiation reaching the ground",
   "hourly": true,
   "daily": [
-   "era5_cdir_sum"
-  ]
- },
- "era5_uvb": {
-  "source": "ERA5",
-  "theme": "Sunlight and radiation at the ground",
-  "name": "downward uv radiation at the surface",
-  "unit": "J m⁻²",
-  "about": "Ultraviolet radiation reaching the ground",
-  "hourly": true,
-  "daily": [
-   "era5_uvb_sum"
-  ]
- },
- "era5_fal": {
-  "source": "ERA5",
-  "theme": "Sunlight and radiation at the ground",
-  "name": "forecast albedo",
-  "unit": "0–1",
-  "about": "Share of sunlight reflected by the surface, as used by the model",
-  "hourly": true,
-  "daily": [
-   "era5_fal_mean"
-  ]
- },
- "era5_alnid": {
-  "source": "ERA5",
-  "theme": "Sunlight and radiation at the ground",
-  "name": "near ir albedo for diffuse radiation",
-  "unit": "0–1",
-  "about": "Surface reflectance in UV-visible and near-infrared light, from the model's fixed background",
-  "hourly": true,
-  "daily": [
-   "era5_alnid_mean"
-  ]
- },
- "era5_alnip": {
-  "source": "ERA5",
-  "theme": "Sunlight and radiation at the ground",
-  "name": "near ir albedo for direct radiation",
-  "unit": "0–1",
-  "about": "Surface reflectance in UV-visible and near-infrared light, from the model's fixed background",
-  "hourly": true,
-  "daily": [
-   "era5_alnip_mean"
+   "era5_strd_sum"
   ]
  },
  "era5_ssr": {
@@ -738,17 +694,6 @@
    "era5_ssr_sum"
   ]
  },
- "era5_ssrc": {
-  "source": "ERA5",
-  "theme": "Sunlight and radiation at the ground",
-  "name": "surface net solar radiation clear sky",
-  "unit": "J m⁻²",
-  "about": "Radiation as it would be without clouds; the difference is the effect of clouds",
-  "hourly": true,
-  "daily": [
-   "era5_ssrc_sum"
-  ]
- },
  "era5_str": {
   "source": "ERA5",
   "theme": "Sunlight and radiation at the ground",
@@ -758,6 +703,50 @@
   "hourly": true,
   "daily": [
    "era5_str_sum"
+  ]
+ },
+ "era5_fdir": {
+  "source": "ERA5",
+  "theme": "Sunlight and radiation at the ground",
+  "name": "total sky direct solar radiation at surface",
+  "unit": "J m⁻²",
+  "about": "Direct sunlight, without the scattered part (shadows, solar energy)",
+  "hourly": true,
+  "daily": [
+   "era5_fdir_sum"
+  ]
+ },
+ "era5_fal": {
+  "source": "ERA5",
+  "theme": "Sunlight and radiation at the ground",
+  "name": "forecast albedo",
+  "unit": "0–1",
+  "about": "Share of sunlight reflected by the surface, as used by the model",
+  "hourly": true,
+  "daily": [
+   "era5_fal_mean"
+  ]
+ },
+ "era5_cdir": {
+  "source": "ERA5",
+  "theme": "Sunlight and radiation at the ground",
+  "name": "clear sky direct solar radiation at surface",
+  "unit": "J m⁻²",
+  "about": "Radiation as it would be without clouds; the difference is the effect of clouds",
+  "hourly": true,
+  "daily": [
+   "era5_cdir_sum"
+  ]
+ },
+ "era5_ssrc": {
+  "source": "ERA5",
+  "theme": "Sunlight and radiation at the ground",
+  "name": "surface net solar radiation clear sky",
+  "unit": "J m⁻²",
+  "about": "Radiation as it would be without clouds; the difference is the effect of clouds",
+  "hourly": true,
+  "daily": [
+   "era5_ssrc_sum"
   ]
  },
  "era5_strc": {
@@ -793,26 +782,37 @@
    "era5_strdc_sum"
   ]
  },
- "era5_strd": {
+ "era5_uvb": {
   "source": "ERA5",
   "theme": "Sunlight and radiation at the ground",
-  "name": "surface thermal radiation downwards",
+  "name": "downward uv radiation at the surface",
   "unit": "J m⁻²",
-  "about": "Sunlight and heat radiation reaching the ground",
+  "about": "Ultraviolet radiation reaching the ground",
   "hourly": true,
   "daily": [
-   "era5_strd_sum"
+   "era5_uvb_sum"
   ]
  },
- "era5_fdir": {
+ "era5_alnid": {
   "source": "ERA5",
   "theme": "Sunlight and radiation at the ground",
-  "name": "total sky direct solar radiation at surface",
-  "unit": "J m⁻²",
-  "about": "Direct sunlight, without the scattered part (shadows, solar energy)",
+  "name": "near ir albedo for diffuse radiation",
+  "unit": "0–1",
+  "about": "Surface reflectance in UV-visible and near-infrared light, from the model's fixed background",
   "hourly": true,
   "daily": [
-   "era5_fdir_sum"
+   "era5_alnid_mean"
+  ]
+ },
+ "era5_alnip": {
+  "source": "ERA5",
+  "theme": "Sunlight and radiation at the ground",
+  "name": "near ir albedo for direct radiation",
+  "unit": "0–1",
+  "about": "Surface reflectance in UV-visible and near-infrared light, from the model's fixed background",
+  "hourly": true,
+  "daily": [
+   "era5_alnip_mean"
   ]
  },
  "era5_aluvd": {
@@ -848,6 +848,17 @@
    "era5_tisr_sum"
   ]
  },
+ "era5_ttr": {
+  "source": "ERA5",
+  "theme": "Radiation at the top of the atmosphere",
+  "name": "top net thermal radiation",
+  "unit": "J m⁻²",
+  "about": "Heat radiation leaving the top of the atmosphere; low values mark tall storm clouds",
+  "hourly": true,
+  "daily": [
+   "era5_ttr_sum"
+  ]
+ },
  "era5_tsr": {
   "source": "ERA5",
   "theme": "Radiation at the top of the atmosphere",
@@ -870,17 +881,6 @@
    "era5_tsrc_sum"
   ]
  },
- "era5_ttr": {
-  "source": "ERA5",
-  "theme": "Radiation at the top of the atmosphere",
-  "name": "top net thermal radiation",
-  "unit": "J m⁻²",
-  "about": "Heat radiation leaving the top of the atmosphere; low values mark tall storm clouds",
-  "hourly": true,
-  "daily": [
-   "era5_ttr_sum"
-  ]
- },
  "era5_ttrc": {
   "source": "ERA5",
   "theme": "Radiation at the top of the atmosphere",
@@ -892,37 +892,26 @@
    "era5_ttrc_sum"
   ]
  },
- "era5_bld": {
+ "era5_slhf": {
   "source": "ERA5",
   "theme": "Heat, water and wind exchange at the surface",
-  "name": "boundary layer dissipation",
+  "name": "surface latent heat flux",
   "unit": "J m⁻²",
-  "about": "Momentum and energy the air loses to the ground, in the model",
+  "about": "Heat carried from the ground to the air by evaporation and by warming",
   "hourly": true,
   "daily": [
-   "era5_bld_sum"
+   "era5_slhf_sum"
   ]
  },
- "era5_lgws": {
+ "era5_sshf": {
   "source": "ERA5",
   "theme": "Heat, water and wind exchange at the surface",
-  "name": "eastward gravity wave surface stress",
-  "unit": "N m⁻² s",
-  "about": "Momentum and energy the air loses to the ground, in the model",
+  "name": "surface sensible heat flux",
+  "unit": "J m⁻²",
+  "about": "Heat carried from the ground to the air by evaporation and by warming",
   "hourly": true,
   "daily": [
-   "era5_lgws_sum"
-  ]
- },
- "era5_ewss": {
-  "source": "ERA5",
-  "theme": "Heat, water and wind exchange at the surface",
-  "name": "eastward turbulent surface stress",
-  "unit": "N m⁻² s",
-  "about": "Drag of the wind on the surface",
-  "hourly": true,
-  "daily": [
-   "era5_ewss_sum"
+   "era5_sshf_sum"
   ]
  },
  "era5_e": {
@@ -936,26 +925,26 @@
    "era5_e_sum"
   ]
  },
- "era5_flsr": {
+ "era5_pev": {
   "source": "ERA5",
   "theme": "Heat, water and wind exchange at the surface",
-  "name": "forecast logarithm of surface roughness for heat",
-  "unit": "~",
-  "about": "Momentum and energy the air loses to the ground, in the model",
+  "name": "potential evaporation",
+  "unit": "m",
+  "about": "Water evaporated, and water that could evaporate if it were available (drought)",
   "hourly": true,
   "daily": [
-   "era5_flsr_mean"
+   "era5_pev_sum"
   ]
  },
- "era5_fsr": {
+ "era5_ewss": {
   "source": "ERA5",
   "theme": "Heat, water and wind exchange at the surface",
-  "name": "forecast surface roughness",
-  "unit": "m",
-  "about": "Roughness of the surface, as felt by the wind",
+  "name": "eastward turbulent surface stress",
+  "unit": "N m⁻² s",
+  "about": "Drag of the wind on the surface",
   "hourly": true,
   "daily": [
-   "era5_fsr_mean"
+   "era5_ewss_sum"
   ]
  },
  "era5_zust": {
@@ -969,15 +958,26 @@
    "era5_zust_mean"
   ]
  },
- "era5_gwd": {
+ "era5_nsss": {
   "source": "ERA5",
   "theme": "Heat, water and wind exchange at the surface",
-  "name": "gravity wave dissipation",
-  "unit": "J m⁻²",
-  "about": "Momentum and energy the air loses to the ground, in the model",
+  "name": "northward turbulent surface stress",
+  "unit": "N m⁻² s",
+  "about": "Drag of the wind on the surface",
   "hourly": true,
   "daily": [
-   "era5_gwd_sum"
+   "era5_nsss_sum"
+  ]
+ },
+ "era5_fsr": {
+  "source": "ERA5",
+  "theme": "Heat, water and wind exchange at the surface",
+  "name": "forecast surface roughness",
+  "unit": "m",
+  "about": "Roughness of the surface, as felt by the wind",
+  "hourly": true,
+  "daily": [
+   "era5_fsr_mean"
   ]
  },
  "era5_iews": {
@@ -1024,6 +1024,50 @@
    "era5_ishf_mean"
   ]
  },
+ "era5_bld": {
+  "source": "ERA5",
+  "theme": "Heat, water and wind exchange at the surface",
+  "name": "boundary layer dissipation",
+  "unit": "J m⁻²",
+  "about": "Momentum and energy the air loses to the ground, in the model",
+  "hourly": true,
+  "daily": [
+   "era5_bld_sum"
+  ]
+ },
+ "era5_lgws": {
+  "source": "ERA5",
+  "theme": "Heat, water and wind exchange at the surface",
+  "name": "eastward gravity wave surface stress",
+  "unit": "N m⁻² s",
+  "about": "Momentum and energy the air loses to the ground, in the model",
+  "hourly": true,
+  "daily": [
+   "era5_lgws_sum"
+  ]
+ },
+ "era5_flsr": {
+  "source": "ERA5",
+  "theme": "Heat, water and wind exchange at the surface",
+  "name": "forecast logarithm of surface roughness for heat",
+  "unit": "~",
+  "about": "Momentum and energy the air loses to the ground, in the model",
+  "hourly": true,
+  "daily": [
+   "era5_flsr_mean"
+  ]
+ },
+ "era5_gwd": {
+  "source": "ERA5",
+  "theme": "Heat, water and wind exchange at the surface",
+  "name": "gravity wave dissipation",
+  "unit": "J m⁻²",
+  "about": "Momentum and energy the air loses to the ground, in the model",
+  "hourly": true,
+  "daily": [
+   "era5_gwd_sum"
+  ]
+ },
  "era5_mgws": {
   "source": "ERA5",
   "theme": "Heat, water and wind exchange at the surface",
@@ -1033,50 +1077,6 @@
   "hourly": true,
   "daily": [
    "era5_mgws_sum"
-  ]
- },
- "era5_nsss": {
-  "source": "ERA5",
-  "theme": "Heat, water and wind exchange at the surface",
-  "name": "northward turbulent surface stress",
-  "unit": "N m⁻² s",
-  "about": "Drag of the wind on the surface",
-  "hourly": true,
-  "daily": [
-   "era5_nsss_sum"
-  ]
- },
- "era5_pev": {
-  "source": "ERA5",
-  "theme": "Heat, water and wind exchange at the surface",
-  "name": "potential evaporation",
-  "unit": "m",
-  "about": "Water evaporated, and water that could evaporate if it were available (drought)",
-  "hourly": true,
-  "daily": [
-   "era5_pev_sum"
-  ]
- },
- "era5_slhf": {
-  "source": "ERA5",
-  "theme": "Heat, water and wind exchange at the surface",
-  "name": "surface latent heat flux",
-  "unit": "J m⁻²",
-  "about": "Heat carried from the ground to the air by evaporation and by warming",
-  "hourly": true,
-  "daily": [
-   "era5_slhf_sum"
-  ]
- },
- "era5_sshf": {
-  "source": "ERA5",
-  "theme": "Heat, water and wind exchange at the surface",
-  "name": "surface sensible heat flux",
-  "unit": "J m⁻²",
-  "about": "Heat carried from the ground to the air by evaporation and by warming",
-  "hourly": true,
-  "daily": [
-   "era5_sshf_sum"
   ]
  },
  "era5_swvl1": {
@@ -1090,26 +1090,37 @@
    "era5_swvl1_mean"
   ]
  },
- "era5_ro": {
+ "era5_swvl2": {
   "source": "ERA5",
   "theme": "Soil and runoff",
-  "name": "runoff",
-  "unit": "m",
-  "about": "Water running off: in all, over the surface and below it",
+  "name": "volumetric soil water layer 2",
+  "unit": "m³ m⁻³",
+  "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm",
   "hourly": true,
   "daily": [
-   "era5_ro_sum"
+   "era5_swvl2_mean"
   ]
  },
- "era5_src": {
+ "era5_swvl3": {
   "source": "ERA5",
   "theme": "Soil and runoff",
-  "name": "skin reservoir content",
-  "unit": "m of water equivalent",
-  "about": "Water held on leaves and on the surface after rain",
+  "name": "volumetric soil water layer 3",
+  "unit": "m³ m⁻³",
+  "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm",
   "hourly": true,
   "daily": [
-   "era5_src_mean"
+   "era5_swvl3_mean"
+  ]
+ },
+ "era5_swvl4": {
+  "source": "ERA5",
+  "theme": "Soil and runoff",
+  "name": "volumetric soil water layer 4",
+  "unit": "m³ m⁻³",
+  "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm",
+  "hourly": true,
+  "daily": [
+   "era5_swvl4_mean"
   ]
  },
  "era5_stl1": {
@@ -1156,6 +1167,17 @@
    "era5_stl4_mean"
   ]
  },
+ "era5_ro": {
+  "source": "ERA5",
+  "theme": "Soil and runoff",
+  "name": "runoff",
+  "unit": "m",
+  "about": "Water running off: in all, over the surface and below it",
+  "hourly": true,
+  "daily": [
+   "era5_ro_sum"
+  ]
+ },
  "era5_ssro": {
   "source": "ERA5",
   "theme": "Soil and runoff",
@@ -1178,37 +1200,15 @@
    "era5_sro_sum"
   ]
  },
- "era5_swvl2": {
+ "era5_src": {
   "source": "ERA5",
   "theme": "Soil and runoff",
-  "name": "volumetric soil water layer 2",
-  "unit": "m³ m⁻³",
-  "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm",
+  "name": "skin reservoir content",
+  "unit": "m of water equivalent",
+  "about": "Water held on leaves and on the surface after rain",
   "hourly": true,
   "daily": [
-   "era5_swvl2_mean"
-  ]
- },
- "era5_swvl3": {
-  "source": "ERA5",
-  "theme": "Soil and runoff",
-  "name": "volumetric soil water layer 3",
-  "unit": "m³ m⁻³",
-  "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm",
-  "hourly": true,
-  "daily": [
-   "era5_swvl3_mean"
-  ]
- },
- "era5_swvl4": {
-  "source": "ERA5",
-  "theme": "Soil and runoff",
-  "name": "volumetric soil water layer 4",
-  "unit": "m³ m⁻³",
-  "about": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm",
-  "hourly": true,
-  "daily": [
-   "era5_swvl4_mean"
+   "era5_src_mean"
   ]
  },
  "era5_lai_hv": {
@@ -1233,17 +1233,6 @@
    "era5_lai_lv_mean"
   ]
  },
- "era5_lblt": {
-  "source": "ERA5",
-  "theme": "Lakes",
-  "name": "lake bottom temperature",
-  "unit": "K",
-  "about": "Temperature at the lake bottom",
-  "hourly": true,
-  "daily": [
-   "era5_lblt_mean"
-  ]
- },
  "era5_licd": {
   "source": "ERA5",
   "theme": "Lakes",
@@ -1253,6 +1242,17 @@
   "hourly": true,
   "daily": [
    "era5_licd_mean"
+  ]
+ },
+ "era5_lmlt": {
+  "source": "ERA5",
+  "theme": "Lakes",
+  "name": "lake mix layer temperature",
+  "unit": "K",
+  "about": "Lake surface temperature and lake ice thickness",
+  "hourly": true,
+  "daily": [
+   "era5_lmlt_mean"
   ]
  },
  "era5_lict": {
@@ -1277,17 +1277,6 @@
    "era5_lmld_mean"
   ]
  },
- "era5_lmlt": {
-  "source": "ERA5",
-  "theme": "Lakes",
-  "name": "lake mix layer temperature",
-  "unit": "K",
-  "about": "Lake surface temperature and lake ice thickness",
-  "hourly": true,
-  "daily": [
-   "era5_lmlt_mean"
-  ]
- },
  "era5_ltlt": {
   "source": "ERA5",
   "theme": "Lakes",
@@ -1297,6 +1286,17 @@
   "hourly": true,
   "daily": [
    "era5_ltlt_mean"
+  ]
+ },
+ "era5_lblt": {
+  "source": "ERA5",
+  "theme": "Lakes",
+  "name": "lake bottom temperature",
+  "unit": "K",
+  "about": "Temperature at the lake bottom",
+  "hourly": true,
+  "daily": [
+   "era5_lblt_mean"
   ]
  },
  "era5_sst": {
@@ -1365,37 +1365,70 @@
    "era5_istl4_mean"
   ]
  },
- "era5_bfi": {
+ "era5_mwd": {
   "source": "ERA5",
   "theme": "Ocean waves",
-  "name": "benjamin feir index",
-  "unit": "dimensionless",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms",
+  "name": "mean wave direction",
+  "unit": "Degree true",
+  "about": "Height, period and direction of the waves (coasts, radar images of the sea)",
   "hourly": true,
   "daily": [
-   "era5_bfi_mean"
+   "era5_mwd_mean"
   ]
  },
- "era5_chnk": {
+ "era5_mwp": {
   "source": "ERA5",
   "theme": "Ocean waves",
-  "name": "charnock",
-  "unit": "~",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms",
+  "name": "mean wave period",
+  "unit": "s",
+  "about": "Height, period and direction of the waves (coasts, radar images of the sea)",
   "hourly": true,
   "daily": [
-   "era5_chnk_mean"
+   "era5_mwp_mean"
   ]
  },
- "era5_cdww": {
+ "era5_swh": {
   "source": "ERA5",
   "theme": "Ocean waves",
-  "name": "coefficient of drag with waves",
-  "unit": "dimensionless",
-  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms",
+  "name": "significant height of combined wind waves and swell",
+  "unit": "m",
+  "about": "Height, period and direction of the waves (coasts, radar images of the sea)",
   "hourly": true,
   "daily": [
-   "era5_cdww_mean"
+   "era5_swh_mean"
+  ]
+ },
+ "era5_shts": {
+  "source": "ERA5",
+  "theme": "Ocean waves",
+  "name": "significant height of total swell",
+  "unit": "m",
+  "about": "Height, period and direction of the waves (coasts, radar images of the sea)",
+  "hourly": true,
+  "daily": [
+   "era5_shts_mean"
+  ]
+ },
+ "era5_shww": {
+  "source": "ERA5",
+  "theme": "Ocean waves",
+  "name": "significant height of wind waves",
+  "unit": "m",
+  "about": "Height, period and direction of the waves (coasts, radar images of the sea)",
+  "hourly": true,
+  "daily": [
+   "era5_shww_mean"
+  ]
+ },
+ "era5_msqs": {
+  "source": "ERA5",
+  "theme": "Ocean waves",
+  "name": "mean square slope of waves",
+  "unit": "dimensionless",
+  "about": "Steepness of the sea surface; affects radar backscatter and sun glint in optical images",
+  "hourly": true,
+  "daily": [
+   "era5_msqs_mean"
   ]
  },
  "era5_hmax": {
@@ -1453,26 +1486,48 @@
    "era5_mpww_mean"
   ]
  },
- "era5_msqs": {
+ "era5_pp1d": {
   "source": "ERA5",
   "theme": "Ocean waves",
-  "name": "mean square slope of waves",
-  "unit": "dimensionless",
-  "about": "Steepness of the sea surface; affects radar backscatter and sun glint in optical images",
+  "name": "peak wave period",
+  "unit": "s",
+  "about": "Peak period, highest waves, and wind waves separated from swell",
   "hourly": true,
   "daily": [
-   "era5_msqs_mean"
+   "era5_pp1d_mean"
   ]
  },
- "era5_mwd": {
+ "era5_bfi": {
   "source": "ERA5",
   "theme": "Ocean waves",
-  "name": "mean wave direction",
-  "unit": "Degree true",
-  "about": "Height, period and direction of the waves (coasts, radar images of the sea)",
+  "name": "benjamin feir index",
+  "unit": "dimensionless",
+  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms",
   "hourly": true,
   "daily": [
-   "era5_mwd_mean"
+   "era5_bfi_mean"
+  ]
+ },
+ "era5_chnk": {
+  "source": "ERA5",
+  "theme": "Ocean waves",
+  "name": "charnock",
+  "unit": "~",
+  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms",
+  "hourly": true,
+  "daily": [
+   "era5_chnk_mean"
+  ]
+ },
+ "era5_cdww": {
+  "source": "ERA5",
+  "theme": "Ocean waves",
+  "name": "coefficient of drag with waves",
+  "unit": "dimensionless",
+  "about": "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms",
+  "hourly": true,
+  "daily": [
+   "era5_cdww_mean"
   ]
  },
  "era5_mwd1": {
@@ -1506,17 +1561,6 @@
   "hourly": true,
   "daily": [
    "era5_mwd3_mean"
-  ]
- },
- "era5_mwp": {
-  "source": "ERA5",
-  "theme": "Ocean waves",
-  "name": "mean wave period",
-  "unit": "s",
-  "about": "Height, period and direction of the waves (coasts, radar images of the sea)",
-  "hourly": true,
-  "daily": [
-   "era5_mwp_mean"
   ]
  },
  "era5_mp1": {
@@ -1651,17 +1695,6 @@
    "era5_tauoc_mean"
   ]
  },
- "era5_pp1d": {
-  "source": "ERA5",
-  "theme": "Ocean waves",
-  "name": "peak wave period",
-  "unit": "s",
-  "about": "Peak period, highest waves, and wind waves separated from swell",
-  "hourly": true,
-  "daily": [
-   "era5_pp1d_mean"
-  ]
- },
  "era5_tmax": {
   "source": "ERA5",
   "theme": "Ocean waves",
@@ -1671,39 +1704,6 @@
   "hourly": true,
   "daily": [
    "era5_tmax_mean"
-  ]
- },
- "era5_swh": {
-  "source": "ERA5",
-  "theme": "Ocean waves",
-  "name": "significant height of combined wind waves and swell",
-  "unit": "m",
-  "about": "Height, period and direction of the waves (coasts, radar images of the sea)",
-  "hourly": true,
-  "daily": [
-   "era5_swh_mean"
-  ]
- },
- "era5_shts": {
-  "source": "ERA5",
-  "theme": "Ocean waves",
-  "name": "significant height of total swell",
-  "unit": "m",
-  "about": "Height, period and direction of the waves (coasts, radar images of the sea)",
-  "hourly": true,
-  "daily": [
-   "era5_shts_mean"
-  ]
- },
- "era5_shww": {
-  "source": "ERA5",
-  "theme": "Ocean waves",
-  "name": "significant height of wind waves",
-  "unit": "m",
-  "about": "Height, period and direction of the waves (coasts, radar images of the sea)",
-  "hourly": true,
-  "daily": [
-   "era5_shww_mean"
   ]
  },
  "era5_swh1": {
@@ -1880,6 +1880,28 @@
   "hourly": true,
   "daily": [
    "era5_tplt_mean"
+  ]
+ },
+ "era5_viwve": {
+  "source": "ERA5",
+  "theme": "Air column totals and transport",
+  "name": "vertical integral of eastward water vapour flux",
+  "unit": "kg m⁻¹ s⁻¹",
+  "about": "Water vapour carried sideways through the air column (atmospheric rivers)",
+  "hourly": true,
+  "daily": [
+   "era5_viwve_mean"
+  ]
+ },
+ "era5_viwvn": {
+  "source": "ERA5",
+  "theme": "Air column totals and transport",
+  "name": "vertical integral of northward water vapour flux",
+  "unit": "kg m⁻¹ s⁻¹",
+  "about": "Water vapour carried sideways through the air column (atmospheric rivers)",
+  "hourly": true,
+  "daily": [
+   "era5_viwvn_mean"
   ]
  },
  "era5_viiwd": {
@@ -2069,17 +2091,6 @@
    "era5_vitee_mean"
   ]
  },
- "era5_viwve": {
-  "source": "ERA5",
-  "theme": "Air column totals and transport",
-  "name": "vertical integral of eastward water vapour flux",
-  "unit": "kg m⁻¹ s⁻¹",
-  "about": "Water vapour carried sideways through the air column (atmospheric rivers)",
-  "hourly": true,
-  "daily": [
-   "era5_viwve_mean"
-  ]
- },
  "era5_viec": {
   "source": "ERA5",
   "theme": "Air column totals and transport",
@@ -2210,17 +2221,6 @@
   "hourly": true,
   "daily": [
    "era5_viten_mean"
-  ]
- },
- "era5_viwvn": {
-  "source": "ERA5",
-  "theme": "Air column totals and transport",
-  "name": "vertical integral of northward water vapour flux",
-  "unit": "kg m⁻¹ s⁻¹",
-  "about": "Water vapour carried sideways through the air column (atmospheric rivers)",
-  "hourly": true,
-  "daily": [
-   "era5_viwvn_mean"
   ]
  },
  "era5_vipie": {
@@ -2368,17 +2368,6 @@
    "era5land_sf_sum"
   ]
  },
- "era5land_snowc": {
-  "source": "ERA5-Land",
-  "theme": "Snow",
-  "name": "snow cover",
-  "unit": "%",
-  "about": "Share of the cell covered by snow",
-  "hourly": true,
-  "daily": [
-   "era5land_snowc_mean"
-  ]
- },
  "era5land_sd": {
   "source": "ERA5-Land",
   "theme": "Snow",
@@ -2390,17 +2379,6 @@
    "era5land_sd_mean"
   ]
  },
- "era5land_sde": {
-  "source": "ERA5-Land",
-  "theme": "Snow",
-  "name": "snow depth",
-  "unit": "m",
-  "about": "Depth of the snow, in metres",
-  "hourly": true,
-  "daily": [
-   "era5land_sde_mean"
-  ]
- },
  "era5land_rsn": {
   "source": "ERA5-Land",
   "theme": "Snow",
@@ -2410,17 +2388,6 @@
   "hourly": true,
   "daily": [
    "era5land_rsn_mean"
-  ]
- },
- "era5land_tsn": {
-  "source": "ERA5-Land",
-  "theme": "Snow",
-  "name": "temperature of snow layer",
-  "unit": "K",
-  "about": "Snow turning to vapour, and the temperature of the snowpack",
-  "hourly": true,
-  "daily": [
-   "era5land_tsn_mean"
   ]
  },
  "era5land_asn": {
@@ -2445,6 +2412,17 @@
    "era5land_smlt_sum"
   ]
  },
+ "era5land_tsn": {
+  "source": "ERA5-Land",
+  "theme": "Snow",
+  "name": "temperature of snow layer",
+  "unit": "K",
+  "about": "Snow turning to vapour, and the temperature of the snowpack",
+  "hourly": true,
+  "daily": [
+   "era5land_tsn_mean"
+  ]
+ },
  "era5land_es": {
   "source": "ERA5-Land",
   "theme": "Snow",
@@ -2456,6 +2434,28 @@
    "era5land_es_sum"
   ]
  },
+ "era5land_snowc": {
+  "source": "ERA5-Land",
+  "theme": "Snow",
+  "name": "snow cover",
+  "unit": "%",
+  "about": "Share of the cell covered by snow",
+  "hourly": true,
+  "daily": [
+   "era5land_snowc_mean"
+  ]
+ },
+ "era5land_sde": {
+  "source": "ERA5-Land",
+  "theme": "Snow",
+  "name": "snow depth",
+  "unit": "m",
+  "about": "Depth of the snow, in metres",
+  "hourly": true,
+  "daily": [
+   "era5land_sde_mean"
+  ]
+ },
  "era5land_ssrd": {
   "source": "ERA5-Land",
   "theme": "Sunlight and radiation at the ground",
@@ -2465,6 +2465,17 @@
   "hourly": true,
   "daily": [
    "era5land_ssrd_sum"
+  ]
+ },
+ "era5land_strd": {
+  "source": "ERA5-Land",
+  "theme": "Sunlight and radiation at the ground",
+  "name": "surface thermal radiation downwards",
+  "unit": "J m⁻²",
+  "about": "Sunlight and heat radiation reaching the ground",
+  "hourly": true,
+  "daily": [
+   "era5land_strd_sum"
   ]
  },
  "era5land_ssr": {
@@ -2489,17 +2500,6 @@
    "era5land_str_sum"
   ]
  },
- "era5land_strd": {
-  "source": "ERA5-Land",
-  "theme": "Sunlight and radiation at the ground",
-  "name": "surface thermal radiation downwards",
-  "unit": "J m⁻²",
-  "about": "Sunlight and heat radiation reaching the ground",
-  "hourly": true,
-  "daily": [
-   "era5land_strd_sum"
-  ]
- },
  "era5land_fal": {
   "source": "ERA5-Land",
   "theme": "Sunlight and radiation at the ground",
@@ -2509,17 +2509,6 @@
   "hourly": true,
   "daily": [
    "era5land_fal_mean"
-  ]
- },
- "era5land_e": {
-  "source": "ERA5-Land",
-  "theme": "Heat, water and wind exchange at the surface",
-  "name": "evaporation",
-  "unit": "m of water equivalent",
-  "about": "Water evaporated, and water that could evaporate if it were available (drought)",
-  "hourly": true,
-  "daily": [
-   "era5land_e_sum"
   ]
  },
  "era5land_slhf": {
@@ -2544,6 +2533,17 @@
    "era5land_sshf_sum"
   ]
  },
+ "era5land_e": {
+  "source": "ERA5-Land",
+  "theme": "Heat, water and wind exchange at the surface",
+  "name": "evaporation",
+  "unit": "m of water equivalent",
+  "about": "Water evaporated, and water that could evaporate if it were available (drought)",
+  "hourly": true,
+  "daily": [
+   "era5land_e_sum"
+  ]
+ },
  "era5land_pev": {
   "source": "ERA5-Land",
   "theme": "Heat, water and wind exchange at the surface",
@@ -2564,6 +2564,17 @@
   "hourly": true,
   "daily": [
    "era5land_evabs_sum"
+  ]
+ },
+ "era5land_evaow": {
+  "source": "ERA5-Land",
+  "theme": "Heat, water and wind exchange at the surface",
+  "name": "evaporation from open water surfaces excluding oceans",
+  "unit": "m of water equivalent",
+  "about": "Water evaporating from open water surfaces, excluding oceans",
+  "hourly": true,
+  "daily": [
+   "era5land_evaow_sum"
   ]
  },
  "era5land_evatc": {
@@ -2588,17 +2599,6 @@
    "era5land_evavt_sum"
   ]
  },
- "era5land_evaow": {
-  "source": "ERA5-Land",
-  "theme": "Heat, water and wind exchange at the surface",
-  "name": "evaporation from open water surfaces excluding oceans",
-  "unit": "m of water equivalent",
-  "about": "Water evaporating from open water surfaces, excluding oceans",
-  "hourly": true,
-  "daily": [
-   "era5land_evaow_sum"
-  ]
- },
  "era5land_swvl1": {
   "source": "ERA5-Land",
   "theme": "Soil and runoff",
@@ -2608,17 +2608,6 @@
   "hourly": true,
   "daily": [
    "era5land_swvl1_mean"
-  ]
- },
- "era5land_ro": {
-  "source": "ERA5-Land",
-  "theme": "Soil and runoff",
-  "name": "runoff",
-  "unit": "m",
-  "about": "Water running off: in all, over the surface and below it",
-  "hourly": true,
-  "daily": [
-   "era5land_ro_sum"
   ]
  },
  "era5land_swvl2": {
@@ -2698,6 +2687,17 @@
    "era5land_stl4_mean"
   ]
  },
+ "era5land_ro": {
+  "source": "ERA5-Land",
+  "theme": "Soil and runoff",
+  "name": "runoff",
+  "unit": "m",
+  "about": "Water running off: in all, over the surface and below it",
+  "hourly": true,
+  "daily": [
+   "era5land_ro_sum"
+  ]
+ },
  "era5land_sro": {
   "source": "ERA5-Land",
   "theme": "Soil and runoff",
@@ -2753,17 +2753,6 @@
    "era5land_lai_lv_mean"
   ]
  },
- "era5land_lblt": {
-  "source": "ERA5-Land",
-  "theme": "Lakes",
-  "name": "lake bottom temperature",
-  "unit": "K",
-  "about": "Temperature at the lake bottom",
-  "hourly": true,
-  "daily": [
-   "era5land_lblt_mean"
-  ]
- },
  "era5land_licd": {
   "source": "ERA5-Land",
   "theme": "Lakes",
@@ -2773,6 +2762,17 @@
   "hourly": true,
   "daily": [
    "era5land_licd_mean"
+  ]
+ },
+ "era5land_lmlt": {
+  "source": "ERA5-Land",
+  "theme": "Lakes",
+  "name": "lake mix layer temperature",
+  "unit": "K",
+  "about": "Lake surface temperature and lake ice thickness",
+  "hourly": true,
+  "daily": [
+   "era5land_lmlt_mean"
   ]
  },
  "era5land_lict": {
@@ -2797,17 +2797,6 @@
    "era5land_lmld_mean"
   ]
  },
- "era5land_lmlt": {
-  "source": "ERA5-Land",
-  "theme": "Lakes",
-  "name": "lake mix layer temperature",
-  "unit": "K",
-  "about": "Lake surface temperature and lake ice thickness",
-  "hourly": true,
-  "daily": [
-   "era5land_lmlt_mean"
-  ]
- },
  "era5land_ltlt": {
   "source": "ERA5-Land",
   "theme": "Lakes",
@@ -2817,6 +2806,17 @@
   "hourly": true,
   "daily": [
    "era5land_ltlt_mean"
+  ]
+ },
+ "era5land_lblt": {
+  "source": "ERA5-Land",
+  "theme": "Lakes",
+  "name": "lake bottom temperature",
+  "unit": "K",
+  "about": "Temperature at the lake bottom",
+  "hourly": true,
+  "daily": [
+   "era5land_lblt_mean"
   ]
  },
  "cams_pm1": {
@@ -3116,17 +3116,6 @@
    "s5p_o3"
   ]
  },
- "s5p_ch4": {
-  "source": "Sentinel-5P",
-  "theme": "Gases from Sentinel-5P",
-  "name": "Methane",
-  "unit": "ppb",
-  "about": "Methane measured from orbit once a day around 13:30 local time; gaps under cloud",
-  "hourly": false,
-  "daily": [
-   "s5p_ch4"
-  ]
- },
  "s5p_so2": {
   "source": "Sentinel-5P",
   "theme": "Gases from Sentinel-5P",
@@ -3147,6 +3136,17 @@
   "hourly": false,
   "daily": [
    "s5p_hcho"
+  ]
+ },
+ "s5p_ch4": {
+  "source": "Sentinel-5P",
+  "theme": "Gases from Sentinel-5P",
+  "name": "Methane",
+  "unit": "ppb",
+  "about": "Methane measured from orbit once a day around 13:30 local time; gaps under cloud",
+  "hourly": false,
+  "daily": [
+   "s5p_ch4"
   ]
  },
  "s5p_aer_ai": {

@@ -206,6 +206,35 @@ def test_weather_at_acquisition(page):
     assert page.locator("#wx-hourly path.wx-line").first.get_attribute("d").count("L") == 48   # 49 hours, no gap
 
 
+def test_more_variables(page):
+    """Daily temperature with its min-max band; "More variables": tick snow depth -> its hourly and daily charts,
+    one more read; remove it again."""
+    thumbnail(page, "S2L2A")
+    page.wait_for_function("document.getElementById('wx-stats').textContent.startsWith('Core-Weather:')", timeout=60_000)
+    assert page.locator("#wx-daily path.wx-band").count() >= 1                       # min-max around the mean
+    assert page.text_content("#wx-more-count") == "5 of 287 charted"
+    requests = lambda: int(page.text_content("#wx-stats").split(" in ")[1].split()[0])  # noqa: E731
+    before = requests()
+    page.click("#wx-more-button")
+    assert page.is_visible("#wx-dialog")
+    assert page.text_content("#wx-nav .wx-nav-source") == "ERA5207"                  # sources with their counts
+    page.click("#wx-nav .wx-nav-theme:has-text('Snow')")                               # a theme, without searching
+    assert page.locator("#wx-groups input[data-column=era5_sd]").count() == 1
+    page.fill("#wx-search", "era5_sd")
+    page.check("input[data-column=era5_sd]")
+    page.wait_for_function("document.querySelectorAll('#wx-added .wx-row').length === 2", timeout=60_000)
+    page.click("#wx-dialog-done")
+    assert page.is_hidden("#wx-dialog")
+    labels = page.eval_on_selector_all("#wx-added .wx-label", "l => l.map(e => e.textContent)")
+    assert labels[0].startswith("Snow depth") and "hourly" in labels[0] and "daily mean" in labels[1]
+    assert page.locator("#wx-added path.wx-line").first.get_attribute("d").count("L") == 48   # 49 hours
+    assert page.text_content("#wx-more-count") == "6 of 287 charted"
+    assert requests() > before
+    page.click("#wx-added .wx-remove")
+    page.wait_for_function("document.querySelectorAll('#wx-added .wx-row').length === 0")
+    assert page.text_content("#wx-more-count") == "5 of 287 charted"
+
+
 def view(page, view_id, label):
     page.select_option("#view", view_id)
     page.wait_for_function(f"document.getElementById('pick-stats').textContent.startsWith({label!r})", timeout=120_000)
