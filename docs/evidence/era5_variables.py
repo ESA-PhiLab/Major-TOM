@@ -195,6 +195,109 @@ THEMES: dict[str, list[tuple[str, str, list[str]]]] = {
     ],
 }
 
+# For the apps (apps/build_variables.py): each group's note above -> a plain description for users, and plain theme
+# names. The notes above record the keep / skip decision and stay as reviewed; these do not change ERA5_VARIABLES.md.
+ABOUT = {
+    "basic weather state": "Air temperature and dew point 2 m above the ground",
+    "radiative surface temperature, comparable with satellite land surface temperature":
+        "Temperature of the surface itself; comparable with satellite land surface temperature",
+    "true extremes within each hour (better than min/max of hourly snapshots)":
+        "Highest and lowest 2 m temperature within each hour, not only at the hour",
+    "basic wind state": "Wind 10 m above the ground, as its eastward (u) and northward (v) parts",
+    "hub-height wind (energy, vegetation stress)": "Wind 100 m above the ground, at wind-turbine height",
+    "strongest gust in the hour (storm damage)": "Strongest gust within each hour (storm damage)",
+    "instantaneous gust at the stamp; the hourly maximum above usually serves better":
+        "Gust at the moment of the time stamp; the hourly maximum gust is usually more useful",
+    "neutral-stability wind, matches scatterometer and SAR wind retrievals over sea":
+        "Wind as it would be in neutral air; matches wind measured by satellite scatterometers and SAR over the sea",
+    "wave-model wind (ocean only)": "Wind used by the ocean wave model; over the sea only",
+    "synoptic situation": "Air pressure at the surface and reduced to sea level (weather systems)",
+    "atmospheric correction of optical data; radar path delay":
+        "Water vapour in the whole air column; used to correct optical images and radar delays",
+    "atmospheric correction (ozone absorption)": "Ozone in the whole air column; used to correct optical images",
+    "mixing height (air quality, haze)": "Height of the lowest, well-mixed layer of air (air quality, haze)",
+    "freezing level (rain vs snow in mountains)": "Height of the 0 °C level (rain or snow in mountains)",
+    "convective potential (storms)": "Energy available to rising air: the potential for thunderstorms",
+    "all water in the column (vapour, cloud, precipitation)": "All water in the air column: vapour, cloud, rain and snow",
+    "storm indices, overlapping with CAPE": "Further thunderstorm indices",
+    "column moisture convergence (heavy rain setups)": "Moisture converging into the air column (heavy rain)",
+    "ocean-only diagnostics of the wave model": "Air density and convection over the sea, from the wave model",
+    "cloudiness at the time of an optical image":
+        "Share of the sky covered by cloud: in all, and at low, medium and high levels",
+    "height of the cloud base": "Height of the cloud base above the ground",
+    "cloud water and ice (cloud thickness, radar and microwave effects)": "Liquid water and ice in clouds (cloud thickness)",
+    "supercooled liquid water: marks mixed-phase clouds, which drive precipitation formation and the radiation budget, "
+    "and change optical, thermal and microwave signatures": "Liquid cloud water below 0 °C, found in mixed-phase clouds",
+    "falling rain and snow in the column": "Rain and snow falling through the air column",
+    "amount in the hour ending at the stamp": "Rain and snow reaching the ground",
+    "rain, snow, freezing rain, ... at the stamp (code table)":
+        "Type of precipitation: rain, snow, freezing rain and others (code table)",
+    "peak intensity within the hour (flash floods)": "Highest precipitation rate within each hour (flash floods)",
+    "convective vs large-scale split of precipitation":
+        "Precipitation from showers and thunderstorms (convective) and from large weather systems",
+    "instantaneous rates and fractions duplicating the accumulations":
+        "Precipitation rates at the moment of the time stamp; they repeat the totals",
+    "snowfall and snowpack": "Snow falling, lying on the ground and melting",
+    "sublimation and snowpack temperature": "Snow turning to vapour, and the temperature of the snowpack",
+    "convective / large-scale split of snowfall and instantaneous rates":
+        "Snowfall from showers and from large weather systems, as totals and rates",
+    "incoming sunlight and sky radiation": "Sunlight and heat radiation reaching the ground",
+    "net radiation (energy balance)": "Radiation absorbed by the ground: incoming minus outgoing (energy balance)",
+    "direct beam (shadows, solar energy)": "Direct sunlight, without the scattered part (shadows, solar energy)",
+    "surface albedo used by the model": "Share of sunlight reflected by the surface, as used by the model",
+    "clear-sky counterparts: the cloud effect is the difference":
+        "Radiation as it would be without clouds; the difference is the effect of clouds",
+    "UV dose": "Ultraviolet radiation reaching the ground",
+    "spectral albedos (model background, not observed)":
+        "Surface reflectance in UV-visible and near-infrared light, from the model's fixed background",
+    "incoming sunlight (day length, season)": "Sunlight arriving at the top of the atmosphere (day length, season)",
+    "outgoing longwave: a proxy for deep convective cloud":
+        "Heat radiation leaving the top of the atmosphere; low values mark tall storm clouds",
+    "other top-of-atmosphere budget terms": "Further radiation terms at the top of the atmosphere",
+    "latent and sensible heat (evaporation, heating)": "Heat carried from the ground to the air by evaporation and by warming",
+    "actual and potential evaporation (drought)":
+        "Water evaporated, and water that could evaporate if it were available (drought)",
+    "wind stress on the surface": "Drag of the wind on the surface",
+    "aerodynamic roughness": "Roughness of the surface, as felt by the wind",
+    "instantaneous duplicates of the accumulated fluxes":
+        "Heat, moisture and wind-stress fluxes at the moment of the time stamp; they repeat the totals",
+    "model momentum and dissipation terms": "Momentum and energy the air loses to the ground, in the model",
+    "soil water at 0-7, 7-28, 28-100, 100-289 cm": "Water in the soil at 0–7, 7–28, 28–100 and 100–289 cm",
+    "soil temperature at the same depths": "Soil temperature at 0–7, 7–28, 28–100 and 100–289 cm",
+    "runoff, total and its surface / sub-surface parts": "Water running off: in all, over the surface and below it",
+    "water held on leaves and the surface (interception)": "Water held on leaves and on the surface after rain",
+    "leaf area index: a fixed seasonal cycle in ERA5, not observed year to year":
+        "Leaf area: a fixed yearly cycle in ERA5, the same every year",
+    "lake surface temperature and ice": "Lake surface temperature and lake ice thickness",
+    "further lake model state": "Further lake temperatures and the depth of the mixed layer",
+    "lake bottom temperature (model internal)": "Temperature at the lake bottom",
+    "sea surface temperature and sea ice": "Sea surface temperature and sea ice cover",
+    "sea ice temperature profile": "Temperature inside the sea ice, in four layers",
+    "wave height, period and direction (SAR sea clutter, coasts)":
+        "Height, period and direction of the waves (coasts, radar images of the sea)",
+    "sea-surface slope: drives radar backscatter and sun glint in optical images":
+        "Steepness of the sea surface; affects radar backscatter and sun glint in optical images",
+    "peak period, extremes and the wind-wave / swell split": "Peak period, highest waves, and wind waves separated from swell",
+    "swell partitions, spectral moments and shape, wave-model coupling terms":
+        "Further wave measures: swell components, wave spectrum shape and wave-model coupling terms",
+    "radio refractivity layers": "Layers of air that bend radio waves (radar and radio propagation)",
+    "water vapour transport (atmospheric rivers)": "Water vapour carried sideways through the air column (atmospheric rivers)",
+    "other column budgets of mass, energy, ozone and cloud water":
+        "Further budgets of the air column: mass, energy, ozone and cloud water",
+    "terrain and land surface description": "Terrain height, land and sea, soil and vegetation types",
+    "sub-grid terrain": "Roughness and slope of the terrain within each ERA5 grid box",
+    "lakes and sea floor": "Lakes, and the depth of the sea floor",
+}
+THEME_LABELS = {                                    # themes not listed keep their name
+    "Near-surface temperature and humidity": "Temperature and humidity near the ground",
+    "Pressure and atmospheric column": "Pressure and the air column",
+    "Radiation at the surface": "Sunlight and radiation at the ground",
+    "Surface heat, water and momentum fluxes": "Heat, water and wind exchange at the surface",
+    "Radio propagation (ducting)": "Radio propagation",
+    "Vertical integrals": "Air column totals and transport",
+    "Static fields (one-off table per cell)": "Fixed surface fields",
+}
+
 
 def classify(names: list[str]) -> dict[str, tuple[str, str, str]]:
     """variable -> (theme, recommendation, reason); the two catch-all groups take mean_* and vertical_integral_*."""

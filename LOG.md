@@ -1,5 +1,6 @@
 # Log
 
+- 2026-12-01 App variable themes and descriptions: apps/build_variables.py -> variables.json for Climate Globe (294) and Raster Viewer (287); reviewed texts in docs/evidence/app_variable_texts.md
 - 2026-11-30 Spaces renamed to Major-TOM/Climate-Globe and Major-TOM/Raster-Viewer: deploy workflow, apps README, notebook 00, animation links
 - 2026-11-30 Intro animation: six large-type slides introducing each segment; normals and series slowed; 103.7 s
 - 2026-11-30 Intro animation: Climate Globe and Raster Viewer scenes from recordings of the live apps (docs/animations/capture_apps.py); Polars read figures; 5,961,727 Core samples
